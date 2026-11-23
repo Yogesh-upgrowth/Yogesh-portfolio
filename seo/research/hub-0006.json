@@ -123,9 +123,9 @@
     },
     {
       "url": "https://leanexperiments.substack.com/p/sample-size-calculation-for-ab-tests",
-      "status": 200,
+      "status": 403,
       "used": true,
-      "why": "GET returned 200"
+      "why": "refused automated access (GET 403; HEAD 403)"
     },
     {
       "url": "https://linkrunner.io/tools/cost-per-install-benchmark",

@@ -137,9 +137,9 @@
     },
     {
       "url": "https://ppc.land/the-app-middle-class-is-dying-and-revenuecats-data-shows-exactly-how-fast/",
-      "status": 200,
+      "status": 403,
       "used": true,
-      "why": "GET returned 200"
+      "why": "refused automated access (GET 403; HEAD 403)"
     },
     {
       "url": "https://www.darkroomagency.com/observatory/cac-payback-period",

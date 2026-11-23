@@ -117,9 +117,9 @@
     },
     {
       "url": "https://ppc.land/adjusts-2026-mobile-app-report-finance-sessions-up-21-gaming-cpi-jumps-30/",
-      "status": 200,
+      "status": 403,
       "used": true,
-      "why": "GET returned 200"
+      "why": "refused automated access (GET 403; HEAD 403)"
     },
     {
       "url": "https://semnexus.com/aso-conversion-rate-benchmarks-by-category-2026",

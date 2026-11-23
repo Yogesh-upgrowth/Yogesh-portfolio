@@ -304,9 +304,9 @@
   "fetch_log": [
     {
       "url": "https://pmyogesh.com/case-study/ai-recommendation-engine",
-      "status": 200,
+      "status": 503,
       "used": true,
-      "why": "GET returned 200"
+      "why": "GET returned 503"
     }
   ],
   "block_coverage": {
