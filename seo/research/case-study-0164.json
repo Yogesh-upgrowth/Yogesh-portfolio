@@ -598,9 +598,9 @@
   "fetch_log": [
     {
       "url": "https://pmyogesh.com/case-study/carinfo-45m-mau",
-      "status": 503,
+      "status": 200,
       "used": true,
-      "why": "GET returned 503"
+      "why": "GET returned 200"
     }
   ],
   "block_coverage": {
