@@ -123,9 +123,9 @@
     },
     {
       "url": "https://firstpagesage.com/reports/freemium-conversion-rate-benchmarks/",
-      "status": 404,
+      "status": 403,
       "used": true,
-      "why": "GET returned 404"
+      "why": "refused automated access (GET 403; HEAD 403)"
     },
     {
       "url": "https://www.revenuecat.com/state-of-subscription-apps",
