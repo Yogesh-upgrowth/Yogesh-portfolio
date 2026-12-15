@@ -123,9 +123,9 @@
     },
     {
       "url": "https://firstpagesage.com/reports/freemium-conversion-rate-benchmarks/",
-      "status": 403,
+      "status": 404,
       "used": true,
-      "why": "refused automated access (GET 403; HEAD 403)"
+      "why": "GET returned 404"
     },
     {
       "url": "https://linkrunner.io/tools/cost-per-install-benchmark",

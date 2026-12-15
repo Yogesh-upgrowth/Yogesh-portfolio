@@ -111,9 +111,9 @@
   "fetch_log": [
     {
       "url": "https://optif.ai/learn/questions/b2b-saas-churn-rate-benchmark/",
-      "status": 200,
+      "status": 404,
       "used": true,
-      "why": "GET returned 200"
+      "why": "GET returned 404"
     },
     {
       "url": "https://semnexus.com/aso-conversion-rate-benchmarks-by-category-2026",
