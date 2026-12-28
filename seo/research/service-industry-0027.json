@@ -129,9 +129,9 @@
     },
     {
       "url": "https://www.cxodigitalpulse.com/phonepes-upi-scale-trails-paytms-monetisation-in-fy26-results/",
-      "status": 0,
+      "status": 200,
       "used": true,
-      "why": "refused automated access (GET URLError; HEAD URLError)"
+      "why": "GET returned 200"
     }
   ],
   "block_coverage": {
