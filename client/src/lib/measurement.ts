@@ -1,0 +1,67 @@
+import { SITE_URL, getAllRoutePaths } from "@shared/seo-data";
+import { OFFERS } from "@shared/services";
+
+const id = import.meta.env.VITE_GA_MEASUREMENT_ID as string | undefined;
+export const preference = "pmyogesh.analytics";
+const routes = new Set(getAllRoutePaths());
+let active = false;
+let current = "";
+let calculated = false;
+
+type TaggedWindow = Window & {
+  dataLayer?: unknown[];
+  gtag?: (...args: unknown[]) => void;
+};
+
+export function available() {
+  return typeof window !== "undefined" && location.origin === SITE_URL && /^G-[A-Z0-9]+$/.test(id ?? "");
+}
+
+export function startMeasurement() {
+  if (!available() || active) return;
+  active = true;
+  const w = window as TaggedWindow;
+  w.dataLayer = w.dataLayer || [];
+  w.gtag = function() { w.dataLayer!.push(arguments); };
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+  document.head.appendChild(script);
+  w.gtag("js", new Date());
+  w.gtag("config", id, { send_page_view:false, allow_google_signals:false, allow_ad_personalization_signals:false });
+  document.addEventListener("click", e => {
+    const link = e.target instanceof Element ? e.target.closest("a") : null;
+    if (!link || link.origin !== SITE_URL) return;
+    if (link.pathname.startsWith("/downloads/")) event("template_download", { resource:link.pathname });
+    if (link.pathname === "/contact") {
+      const key = new URL(link.href).searchParams.get("offer");
+      const offer = key && /^\d+$/.test(key) ? OFFERS[Number(key)] : null;
+      event("contact_click", { offer:offer?.name ?? "general" });
+    }
+  });
+}
+
+type Action = "page_view" | "template_download" | "calculator_complete" | "contact_click" | "diagnostic_start" | "diagnostic_complete" | "email_draft_request";
+export function event(name: Action, detail: { offer?:string; resource?:string } = {}) {
+  if (!active || !routes.has(location.pathname)) return;
+  const path = location.pathname;
+  const group = /^\/blog\/(become-product|product-manager-interview|building-pm-portfolio|pm-career)/.test(path) ?
+    "careers" : path.split("/")[1] || "home";
+  (window as TaggedWindow).gtag?.("event", name, {
+    page_location: SITE_URL + path, content_group:group, ...detail,
+  });
+}
+
+export function measurePage(path:string) {
+  if (!active || current === path) return;
+  current = path;
+  calculated = false;
+  event("page_view");
+}
+
+export function calculatedOnce() {
+  if (active && !calculated) {
+    calculated = true;
+    event("calculator_complete");
+  }
+}
