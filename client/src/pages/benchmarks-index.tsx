@@ -2,7 +2,7 @@ import { Link } from "wouter";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
-import { METRICS, INDUSTRIES, DATA, benchmarkRoutes } from "@shared/benchmarks";
+import { METRICS, INDUSTRIES, DATA, benchmarkRoutes, fmt } from "@shared/benchmarks";
 import { SITE_URL } from "@shared/seo-data";
 import { getPageSeo } from "@shared/seo-meta";
 import { Seo, breadcrumbSchema, getModifiedDate } from "@/lib/seo";
@@ -40,7 +40,7 @@ export default function BenchmarksIndex() {
           <Breadcrumbs items={[{ name: "Benchmarks", href: "/benchmarks" }]} />
 
           <h1 className="text-4xl md:text-5xl font-serif font-bold mt-6 mb-6">
-            Product &amp; App Growth Benchmarks
+            Mobile App Retention Benchmarks by Industry
           </h1>
           <div className="space-y-4 mb-12">
             <p className="text-lg text-muted-foreground">
@@ -48,19 +48,23 @@ export default function BenchmarksIndex() {
               figure traced to the publisher that reported it.
             </p>
             <p className="text-muted-foreground">
-              The reason these pages exist in this form: published benchmarks
-              disagree, often severely. Day 30 retention for fintech is
-              reported at 11.6% by one source and 2% by another — a gap wider
-              than the difference between a healthy app and a dying one.
-              Almost every page answering these questions picks one figure and
-              states it with confidence it has not earned.
+              Compare D1, D7 and D30 returns for the same install cohort. The table uses UXCam’s 2026 category medians. The publisher does not split these figures by country in this table.
             </p>
-            <p className="text-muted-foreground">
-              These pages show every published figure, who published it, and
-              why they differ. Where {disputed} of the cells below carry
-              sources that contradict each other, the contradiction is the
-              finding.
-            </p>
+            <table className="w-full text-left tabular-nums">
+              <caption className="text-sm text-left pb-3">
+                <a className="text-primary underline" href="https://uxcam.com/blog/mobile-app-retention-benchmarks/">UXCam category medians</a> · checked December 2026
+              </caption>
+              <thead><tr><th scope="col">Category</th>{[1,7,30].map(d=><th key={d} scope="col">D{d}</th>)}</tr></thead>
+              <tbody>{INDUSTRIES.filter(i=>["fintech","gaming","ecommerce"].includes(i.slug)).map(i=>
+                <tr key={i.slug} className="border-t"><th className="py-3" scope="row">{i.name}</th>
+                  {[1,7,30].map(d=>{
+                    const key = `d${d}-retention/${i.slug}`;
+                    const item = DATA[key].find(p=>p.source.publisher === "UXCam");
+                    return <td key={key}><Link className="text-primary underline" href={`/benchmarks/${key}`}>{item ? fmt(item) : "—"}</Link></td>;
+                  })}</tr>)}</tbody>
+            </table>
+            <Link className="text-primary underline" href="/tools/retention-rate-calculator">Calculate retention for your app →</Link>
+            <p className="text-muted-foreground">{disputed} categories below have more than one observation. Check each source’s method before comparing them.</p>
             <p className="text-sm text-muted-foreground">
               Currently {datapoints} datapoints across {routes.length} pages.
               Figures marked as taken from a publisher&rsquo;s summary have not
@@ -80,11 +84,6 @@ export default function BenchmarksIndex() {
                 <ul className="space-y-3">
                   {cells.map((industry) => {
                     const points = DATA[`${metric.slug}/${industry.slug}`];
-                    const all = points.flatMap((p) =>
-                      Array.isArray(p.value) ? p.value : [p.value]
-                    );
-                    const lo = Math.min(...all);
-                    const hi = Math.max(...all);
                     return (
                       <li key={industry.slug} className="flex flex-wrap items-baseline gap-x-3">
                         <Link
@@ -94,13 +93,8 @@ export default function BenchmarksIndex() {
                           {industry.name}
                         </Link>
                         <span className="font-bold tabular-nums">
-                          {lo === hi ? `${lo}%` : `${lo}–${hi}%`}
+                          {points.map(p=>[fmt(p), p.basis].filter(Boolean).join(" ")).join(" · ")}
                         </span>
-                        {points.length > 1 && (
-                          <span className="text-sm text-muted-foreground">
-                            {points.length} sources, disagreeing
-                          </span>
-                        )}
                       </li>
                     );
                   })}

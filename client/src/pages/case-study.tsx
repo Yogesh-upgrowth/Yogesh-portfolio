@@ -1,3 +1,4 @@
+import { Example } from "@/components/Example";
 import { useEffect, useState, lazy, Suspense } from "react";
 import { Link, useParams } from "wouter";
 import Navbar from "@/components/layout/Navbar";
@@ -547,6 +548,11 @@ export default function CaseStudyDetail() {
               ) : (
                 <ComingSoonContent study={study} />
               )}
+              {slug === "rank-1-fintech-keywords" && <Example label="Evidence and limitations" data={{
+                title:"What the fintech ranking shows", rows:[],
+                note:"The insurance comparison query started at position four and reached first place in months seven and eight. The case records a historical outcome for a high-intent search. Content changes, links and technical updates overlapped, so their individual contributions cannot be isolated.",
+                links:[["Compare SEO case studies","/case-studies/seo"],["Explore fintech consulting","/consulting/fintech-product-consultant"]]
+              }} />}
               <RelatedCaseStudies currentSlug={slug} />
               <TopicalLinks
                 signals={[study.title, study.description, study.category, ...study.tags]}

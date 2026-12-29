@@ -1,3 +1,4 @@
+import GuideExample from "@/components/GuideExample";
 import { useRoute, Link } from "wouter";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -190,6 +191,8 @@ export default function BlogPost() {
               />
             </div>
           </header>
+
+          <GuideExample key={post.slug} slug={post.slug} />
 
           {/* Article Content */}
           <div className="article-content prose prose-lg prose-slate max-w-none prose-a:text-primary prose-img:rounded-xl">

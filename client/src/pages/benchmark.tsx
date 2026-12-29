@@ -14,18 +14,8 @@ import { SITE_URL } from "@shared/seo-data";
 import { servicePath } from "@shared/services";
 import { Seo, breadcrumbSchema, getModifiedDate } from "@/lib/seo";
 
-function unitize(n: number, unit: Datapoint["unit"]): string {
-  if (unit === "percent") return `${n}%`;
-  if (unit === "usd") return `$${n}`;
-  if (unit === "inr") return `₹${n}`;
-  return `${n}×`;
-}
-
-function fmt(d: Datapoint): string {
-  return Array.isArray(d.value)
-    ? `${unitize(d.value[0], d.unit)}–${unitize(d.value[1], d.unit)}`
-    : unitize(d.value, d.unit);
-}
+import { getPageSeo } from "@shared/seo-meta";
+import { unitize, fmt } from "@shared/benchmarks";
 
 /** Widest span across all reported figures — the honest headline. */
 function spread(points: Datapoint[]): [number, number] {
@@ -44,18 +34,21 @@ export default function BenchmarkPage() {
   const path = `/benchmarks/${key}`;
   const [lo, hi] = spread(points);
   const unit = points[0].unit;
-  const headline = lo === hi ? unitize(lo, unit) : `${unitize(lo, unit)}–${unitize(hi, unit)}`;
+  const primary = points.find(p => p.qualifier?.startsWith("Category median"));
+  const headline = primary ? fmt(primary) : lo === hi ? unitize(lo, unit) : `${unitize(lo, unit)}–${unitize(hi, unit)}`;
   // Mixed units in one cell (e.g. monthly and annual ARPU) make a single span
   // meaningless, so the headline is suppressed rather than quietly misleading.
   const mixedUnits =
     new Set(points.map((p) => p.unit)).size > 1 ||
     new Set(points.map((p) => p.basis ?? "")).size > 1;
   const disputed = points.length > 1;
-  const title = `${metric.name} benchmark for ${industry.name} apps`;
-  const description = `Published ${metric.name.toLowerCase()} benchmarks for ${industry.name.toLowerCase()} apps${mixedUnits ? " are reported on different bases" : ` range ${headline}`}${
-    disputed ? " across sources that disagree" : ""
-  } — with every figure traced to its publisher.`;
-
+  const { title, description } = getPageSeo(path)!;
+  const day = metric.slug.split("-")[0].slice(1);
+  const scenario: Record<string,string> = {
+    "1": "Of 1,000 Monday installs, 280 unique users opened the app on Tuesday in the same time zone. That gives 28% Day 1 retention. Split by verification status before changing the welcome screen.",
+    "7": "If 120 of 1,000 Monday installers return the following Monday, D7 is 12%. Count each user once. A weekly payment reminder can lift opens, so compare completed payments alongside the return rate.",
+    "30": "If 70 of 1,000 people who installed on 1 March returned on 31 March, D30 is 7%. Compare a payments app with repeat transactions. For a lender, also check repayment milestones, since a borrower might only return on a due date.",
+  };
   const dataset = {
     "@context": "https://schema.org",
     "@type": "Dataset",
@@ -69,8 +62,8 @@ export default function BenchmarkPage() {
   return (
     <div className="min-h-screen font-sans text-foreground bg-background flex flex-col">
       <Seo
-        title={`${title} (2026)`}
-        description={description}
+        title={title}
+        description={description!}
         path={path}
         modifiedAt={getModifiedDate(path)}
         schema={[
@@ -98,48 +91,38 @@ export default function BenchmarkPage() {
 
           <div className="rounded-2xl border border-primary/20 bg-primary/5 p-8 mb-10">
             <p className="text-sm font-bold uppercase tracking-widest text-primary mb-2">
-              Published range
+              {primary ? "UXCam category median" : "Published figures"}
             </p>
-            <p className="text-5xl font-serif font-bold mb-3">
+            <p className="text-3xl sm:text-5xl font-serif font-bold mb-3">
               {mixedUnits ? "Not comparable" : headline}
             </p>
             <p className="text-muted-foreground">
-              {disputed
-                ? `Across ${points.length} published sources, which do not agree. The spread is the finding.`
-                : "From a single published source. Treat one source as an indication, not a benchmark."}
+              {disputed ? "Check the population, measurement window and denominator for each figure below before comparing." : "One publication reports this figure. Check the definition before applying it to your app."}
             </p>
           </div>
-
-          {disputed && (
-            <section aria-labelledby="disagree-heading" className="mb-12">
-              <h2 id="disagree-heading" className="text-2xl font-serif font-bold mb-3">
-                Why the published figures disagree
-              </h2>
-              <p className="text-muted-foreground mb-6">
-                Most pages answering this question state one number. That is
-                misleading here: the sources below differ by more than the gap
-                between a healthy app and a failing one, and the difference is
-                almost entirely methodology — which apps were in the sample,
-                whether installs were paid or organic, and how the day window
-                was counted.
-              </p>
-              <p className="text-muted-foreground">
-                Comparing your own figure against the wrong one of these
-                produces the wrong decision, which is the practical reason this
-                page lists all of them instead of averaging.
-              </p>
+          {metric.slug.endsWith("-retention") && (
+            <section className="mb-10">
+              <h2 className="text-2xl font-serif font-bold mb-3">How to calculate Day {day} retention</h2>
+              <p>Divide unique users returning on calendar day {day} by the original install cohort. Keep the install day as day zero and wait for a full observation window.</p>
+              {industry.slug === "fintech" && <p className="mt-3">Worked example — {scenario[day]}</p>}
+              <div className="flex gap-4 flex-wrap mt-5 text-primary underline">
+                <Link href="/tools/retention-rate-calculator">Calculate app retention</Link>
+                {["1","7","30"].filter(d => d !== day && DATA[`d${d}-retention/${industry.slug}`]).map(d =>
+                  <Link key={d} href={`/benchmarks/d${d}-retention/${industry.slug}`}>Day {d} benchmark</Link>)}
+                {industry.slug === "fintech" && <Link href="/consulting/fintech-product-consultant">Review a banking onboarding funnel</Link>}
+              </div>
             </section>
           )}
 
           <section aria-labelledby="figures-heading" className="mb-12">
             <h2 id="figures-heading" className="text-2xl font-serif font-bold mb-6">
-              Every published figure
+              Figures by source
             </h2>
             <ul className="space-y-6">
               {points.map((p, i) => (
                 <li key={i} className="border-l-2 border-border pl-5">
                   <p className="text-2xl font-serif font-bold text-primary mb-1">
-                    {fmt(p)}
+                    {fmt(p)} {p.basis ?? ""}
                   </p>
                   {p.qualifier && (
                     <p className="text-muted-foreground mb-2">{p.qualifier}</p>
