@@ -1,3 +1,4 @@
+import { Example } from "@/components/Example";
 import { Link, useRoute } from "wouter";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -198,6 +199,12 @@ export default function CaseStudyTopic() {
             ))}
           </div>
 
+          {topic.slug === "seo" && <Example label="Published results" data={{
+            title:"SEO case studies with comparable baselines",
+            rows:[["Case","At launch","Reported outcome"],["Programmatic content","Zero organic sessions","100K+ monthly sessions by month 14"],["Insurance comparison","Position 4","Position 1 in months 7–8"]],
+            note:"The first case tracks site traffic. The second follows a single commercial search term. Neither result predicts performance for a different domain.",
+            links:[["Programmatic pages","/case-study/seo-0-to-100k"],["Fintech rankings","/case-study/rank-1-fintech-keywords"],["Product growth work","/work"]]
+          }} />}
           <section aria-labelledby="themes-heading" className="mb-14">
             <h2 id="themes-heading" className="text-2xl font-serif font-bold mb-6">
               What these studies have in common

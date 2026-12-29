@@ -1,3 +1,4 @@
+import { Example } from "@/components/Example";
 import { useState } from "react";
 import { Link } from "wouter";
 import Navbar from "@/components/layout/Navbar";
@@ -160,6 +161,14 @@ export default function CaseStudies() {
           </div>
         </div>
       </section>
+      <div className="container mx-auto max-w-5xl px-4">
+        <Example label="Published cases" data={{
+          title:"Product management case studies by challenge",
+          rows:[["Problem","Change","Result"],["Insurance payment exits","Redesigned the purchase flow","39% to 71% completion in a 12-month programme"],["High blended CAC","Reallocated channel spend","₹340 to ₹238 over six months"],["Organic discovery","Built intent-specific pages","0 to 100K+ monthly sessions by month 14"]],
+          note:"Open the individual cases for the initial conditions, constraints and measurements behind each result.",
+          links:[["Fintech insurance","/case-study/insurance-funnel-1200-growth"],["Acquisition cost","/case-study/user-acquisition-cac-30"],["SEO","/case-studies/seo"],["Growth","/case-studies/growth"],["Product","/case-studies/product"],["Machine learning","/case-studies/machine-learning"],["Design","/case-studies/design"],["Consulting","/work"]]
+        }} />
+      </div>
 
       {/* Filter tabs */}
       <section className="border-y border-border bg-background/95 sticky top-16 z-30 backdrop-blur-md">

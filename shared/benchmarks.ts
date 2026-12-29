@@ -154,10 +154,11 @@ export const DATA: Record<string, Datapoint[]> = {
   ],
   "d1-retention/fintech": [
     {
-      value: [22, 30],
+      value: 28,
       unit: "percent",
+      qualifier: "Category median across the publisher’s sample. No India-only breakout.",
       source: { publisher: "UXCam", url: "https://uxcam.com/blog/mobile-app-retention-benchmarks/", asOf: "2026" },
-      needsPrimaryCheck: true,
+      needsPrimaryCheck: false,
     },
     {
       value: 15,
@@ -169,10 +170,11 @@ export const DATA: Record<string, Datapoint[]> = {
   ],
   "d7-retention/fintech": [
     {
-      value: 17.6,
+      value: 12,
       unit: "percent",
+      qualifier: "Category median across the publisher’s sample. No India-only breakout.",
       source: { publisher: "UXCam", url: "https://uxcam.com/blog/mobile-app-retention-benchmarks/", asOf: "2026" },
-      needsPrimaryCheck: true,
+      needsPrimaryCheck: false,
     },
   ],
   "d30-retention/fintech": [
@@ -183,10 +185,11 @@ export const DATA: Record<string, Datapoint[]> = {
       needsPrimaryCheck: true,
     },
     {
-      value: 11.6,
+      value: 7,
       unit: "percent",
+      qualifier: "Category median across the publisher’s sample. No India-only breakout.",
       source: { publisher: "UXCam", url: "https://uxcam.com/blog/mobile-app-retention-benchmarks/", asOf: "2026" },
-      needsPrimaryCheck: true,
+      needsPrimaryCheck: false,
     },
     {
       value: 2,
@@ -198,18 +201,20 @@ export const DATA: Record<string, Datapoint[]> = {
   ],
   "d1-retention/ecommerce": [
     {
-      value: [18, 24.5],
+      value: 18,
       unit: "percent",
+      qualifier: "Category median across the publisher’s sample. No India-only breakout.",
       source: { publisher: "UXCam", url: "https://uxcam.com/blog/mobile-app-retention-benchmarks/", asOf: "2026" },
-      needsPrimaryCheck: true,
+      needsPrimaryCheck: false,
     },
   ],
   "d7-retention/ecommerce": [
     {
-      value: 10.7,
+      value: 5,
       unit: "percent",
+      qualifier: "Category median across the publisher’s sample. No India-only breakout.",
       source: { publisher: "UXCam", url: "https://uxcam.com/blog/mobile-app-retention-benchmarks/", asOf: "2026" },
-      needsPrimaryCheck: true,
+      needsPrimaryCheck: false,
     },
   ],
   "d30-retention/ecommerce": [
@@ -220,28 +225,29 @@ export const DATA: Record<string, Datapoint[]> = {
       needsPrimaryCheck: true,
     },
     {
-      value: [4.8, 5],
+      value: 2,
       unit: "percent",
+      qualifier: "Category median across the publisher’s sample. No India-only breakout.",
       source: { publisher: "UXCam", url: "https://uxcam.com/blog/mobile-app-retention-benchmarks/", asOf: "2026" },
-      needsPrimaryCheck: true,
+      needsPrimaryCheck: false,
     },
   ],
   "d1-retention/gaming": [
     {
-      value: 33,
+      value: 32,
       unit: "percent",
-      qualifier: "Hyper-casual titles; mid-core sits nearer 45%",
+      qualifier: "Category median across the publisher’s sample. No India-only breakout.",
       source: { publisher: "UXCam", url: "https://uxcam.com/blog/mobile-app-retention-benchmarks/", asOf: "2026" },
-      needsPrimaryCheck: true,
+      needsPrimaryCheck: false,
     },
   ],
   "d7-retention/gaming": [
     {
-      value: 12,
+      value: 8,
       unit: "percent",
-      qualifier: "Hyper-casual; mid-core nearer 22%",
+      qualifier: "Category median across the publisher’s sample. No India-only breakout.",
       source: { publisher: "UXCam", url: "https://uxcam.com/blog/mobile-app-retention-benchmarks/", asOf: "2026" },
-      needsPrimaryCheck: true,
+      needsPrimaryCheck: false,
     },
   ],
   "d30-retention/gaming": [
@@ -252,11 +258,11 @@ export const DATA: Record<string, Datapoint[]> = {
       needsPrimaryCheck: true,
     },
     {
-      value: 4,
+      value: 3,
       unit: "percent",
-      qualifier: "Hyper-casual; mid-core nearer 10%",
+      qualifier: "Category median across the publisher’s sample. No India-only breakout.",
       source: { publisher: "UXCam", url: "https://uxcam.com/blog/mobile-app-retention-benchmarks/", asOf: "2026" },
-      needsPrimaryCheck: true,
+      needsPrimaryCheck: false,
     },
   ],
   "d1-retention/health-fitness": [
@@ -310,9 +316,9 @@ export const RETENTION_CONTEXT = [
     source: { publisher: "Business of Apps", url: "https://www.businessofapps.com/data/finance-app-benchmarks/", asOf: "2026" },
   },
   {
-    finding: "The all-category median is roughly 4% and tells you nothing",
+    finding: "Day 30 retention depends on the category",
     detail:
-      "Retention varies four to five times across industries, so a global average is not a benchmark, it is an artefact of whichever mix of apps the sample contained.",
+      "The reported all-category median is 4% on Day 30. Compare like-for-like apps first. A shopping trip and a daily game have different return cycles.",
     source: { publisher: "UXCam", url: "https://uxcam.com/blog/mobile-app-retention-benchmarks/", asOf: "2026" },
   },
   {
@@ -336,3 +342,16 @@ export function benchmarkRoutes(): { metric: BenchmarkMetric; industry: Benchmar
 }
 
 export const BENCHMARK_PATHS = benchmarkRoutes().map((r) => `/benchmarks/${r.key}`);
+
+export function unitize(n: number, unit: Datapoint["unit"]): string {
+  if (unit === "percent") return `${n}%`;
+  if (unit === "usd") return `$${n}`;
+  if (unit === "inr") return `₹${n}`;
+  return `${n}×`;
+}
+
+export function fmt(d: Datapoint): string {
+  return Array.isArray(d.value)
+    ? `${unitize(d.value[0], d.unit)}–${unitize(d.value[1], d.unit)}`
+    : unitize(d.value, d.unit);
+}

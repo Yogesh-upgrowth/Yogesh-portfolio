@@ -1,7 +1,11 @@
+import AnalyticsChoice from "@/components/AnalyticsChoice";
 import { Switch, Route } from "wouter";
 import { Toaster } from "@/components/ui/toaster";
 import NotFound from "@/pages/not-found";
 import { Suspense, lazy } from "react";
+
+import { resources } from "@shared/resources";
+const ResourcePage = lazy(() => import("@/pages/resource"));
 
 // Lazy load pages for performance
 const Home = lazy(() => import("@/pages/home"));
@@ -45,6 +49,11 @@ function Router() {
       <Route path="/about-yogesh-yadav" component={() => <Suspense fallback={<PageLoader />}><About /></Suspense>} />
       <Route path="/product-growth-score" component={() => <Suspense fallback={<PageLoader />}><GrowthScore /></Suspense>} />
       <Route path="/consulting/:slug" component={() => <Suspense fallback={<PageLoader />}><ServicePage /></Suspense>} />
+      {resources.map(r => (
+        <Route key={r.path} path={r.path}>
+          <Suspense fallback={<PageLoader />}><ResourcePage resource={r} /></Suspense>
+        </Route>
+      ))}
       <Route component={NotFound} />
     </Switch>
   );
@@ -55,6 +64,7 @@ function App() {
     <>
       <Toaster />
       <Router />
+      <AnalyticsChoice />
     </>
   );
 }

@@ -1,3 +1,4 @@
+import { resources } from "./resources";
 // Centralized slug + date registry for sitemap.xml and SEO metadata.
 // Safe to import from both server (Node) and client (browser) — contains no asset imports.
 
@@ -19,6 +20,7 @@ export const STATIC_ROUTES: { path: string; priority: number; changefreq: string
   { path: "/contact",     priority: 0.7, changefreq: "yearly" },
   { path: "/product-growth-score", priority: 0.8, changefreq: "monthly" },
   { path: "/about-yogesh-yadav", priority: 0.9, changefreq: "monthly" },
+  ...resources.map(({ path }) => ({ path, priority: 0.8, changefreq: "monthly" })),
   { path: "/benchmarks", priority: 0.8, changefreq: "weekly" },
 ];
 

@@ -1,3 +1,4 @@
+import { resources } from "@shared/resources";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { Link } from "wouter";
@@ -275,6 +276,12 @@ export default function Blog() {
                 </div>
               )}
             </div>
+          </div>
+        </section>
+        <section className="container mx-auto max-w-6xl px-5 py-10" aria-label="Free tools and templates">
+          <h2 className="font-serif font-bold text-3xl mb-5">Free product tools and templates</h2>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {resources.map(r=><Link key={r.id} className="text-primary font-medium hover:underline" href={r.path}>{r.title.split(" | ")[0]} →</Link>)}
           </div>
         </section>
 

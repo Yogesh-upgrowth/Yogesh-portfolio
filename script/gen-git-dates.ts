@@ -1,3 +1,4 @@
+import { resources } from "../shared/resources";
 /**
  * Build-time generator for shared/git-dates.json — a map of route path -> the
  * ISO commit date of that page's source/content file, used for sitemap <lastmod>,
@@ -25,6 +26,7 @@ const PAGES = "client/src/pages";
 const LIB = "client/src/lib";
 
 const STATIC_SOURCE: Record<string, string> = {
+  ...Object.fromEntries(resources.map(r => [r.path, `${PAGES}/resource.tsx`])),
   "/": `${PAGES}/home.tsx`,
   "/work": `${PAGES}/work.tsx`,
   "/case-studies": `${PAGES}/case-studies.tsx`,

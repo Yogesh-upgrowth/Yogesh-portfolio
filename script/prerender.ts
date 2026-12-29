@@ -50,8 +50,8 @@ function outputFileFor(routePath: string): string {
 
 function buildHtml(template: string, r: RenderResult): string {
   let html = template
-    .replace("<!--ssr-head-->", r.head)
-    .replace("<!--ssr-outlet-->", r.html);
+    .replace("<!--ssr-head-->", () => r.head)
+    .replace("<!--ssr-outlet-->", () => r.html);
   if (r.bodyAttributes) {
     html = html.replace("<body>", `<body ${r.bodyAttributes}>`);
   }

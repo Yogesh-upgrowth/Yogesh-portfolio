@@ -5,7 +5,7 @@ import { useInView } from "@/hooks/useInView";
 // came from and fails the build if two pages disagree.
 const metrics = proofStats([
   "years-experience",
-  "daily-transactions",
+  "monthly-transactions",
   "mau-scaled",
   "team-led",
 ]);

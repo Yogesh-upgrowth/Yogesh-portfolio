@@ -1,3 +1,5 @@
+import { Example } from "@/components/Example";
+import { event } from "@/lib/measurement";
 import { useState, useMemo } from "react";
 import { Link } from "wouter";
 import Navbar from "@/components/layout/Navbar";
@@ -52,7 +54,7 @@ export default function GrowthScore() {
           <Breadcrumbs items={[{ name: "Product Growth Score", href: PATH }]} />
 
           <h1 className="text-4xl md:text-5xl font-serif font-bold mt-6 mb-6">
-            Product Growth Score
+            Product Growth Score and Digital Product Audit Checklist
           </h1>
           <div className="space-y-4 mb-10">
             <p className="text-lg text-muted-foreground">
@@ -63,12 +65,17 @@ export default function GrowthScore() {
               rather than something known about and ignored.
             </p>
             <p className="text-muted-foreground">
-              Nothing is sent anywhere. The score is worked out in your browser
+              Your answers stay in your browser. The score is calculated locally
               as you answer, and the result points at the case study that dealt
               with the same problem.
             </p>
           </div>
 
+          <Example label="Sample checklist" data={{
+            title:"Can you see which channels pay back?",rows:[],
+            note:"If you know blended CAC but cannot split it by channel, choose Partly. Start by matching acquisition costs with first-time payers for each channel over the same window. Compare gross profit before increasing spend.",
+            links:[["Check CAC by channel","/tools/customer-acquisition-cost-calculator"],["Calculate LTV","/tools/customer-lifetime-value-calculator"]]
+          }} />
           <form
             aria-label="Product growth diagnostic"
             onSubmit={(e) => e.preventDefault()}
@@ -107,9 +114,11 @@ export default function GrowthScore() {
                                   name={q.id}
                                   value={a}
                                   checked={checked}
-                                  onChange={() =>
-                                    setAnswers((prev) => ({ ...prev, [q.id]: a }))
-                                  }
+                                  onChange={() => {
+                                    if (answeredCount === 0) event("diagnostic_start");
+                                    if (!answers[q.id] && answeredCount + 1 === QUESTIONS.length) event("diagnostic_complete");
+                                    setAnswers((prev) => ({ ...prev, [q.id]: a }));
+                                  }}
                                   className="sr-only"
                                 />
                                 {ANSWER_LABELS[a]}

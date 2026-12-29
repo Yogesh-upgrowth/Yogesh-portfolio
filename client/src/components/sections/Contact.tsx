@@ -7,7 +7,10 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { useToast } from "@/hooks/use-toast";
+import { event } from "@/lib/measurement";
+import { CONTACT_EMAIL } from "@/lib/seo";
+import { useState, useEffect } from "react";
+import { OFFERS } from "@shared/services";
 import { useInView } from "@/hooks/useInView";
 
 const formSchema = z.object({
@@ -17,7 +20,7 @@ const formSchema = z.object({
 });
 
 export default function Contact() {
-  const { toast } = useToast();
+  const [status, setStatus] = useState("");
   const { ref: leftRef, inView: leftVisible } = useInView<HTMLDivElement>();
   const { ref: rightRef, inView: rightVisible } = useInView<HTMLDivElement>();
 
@@ -26,12 +29,37 @@ export default function Contact() {
     defaultValues: { name: "", email: "", message: "" },
   });
 
-  function onSubmit(_values: z.infer<typeof formSchema>) {
-    toast({
-      title: "Message Sent!",
-      description: "Thanks for reaching out. I'll get back to you soon.",
-    });
-    form.reset();
+  useEffect(() => {
+    const key = new URLSearchParams(window.location.search).get("offer");
+    const offer = key && /^\d+$/.test(key) ? OFFERS[Number(key)] : undefined;
+    if (offer && !form.getValues("message")) {
+      form.setValue("message", "I would like to discuss the " + offer.name + ". ");
+    }
+  }, [form]);
+
+  function draft(values: z.infer<typeof formSchema>) {
+    return [values.message, "", values.name, values.email].join("\r\n");
+  }
+
+  function onSubmit(values: z.infer<typeof formSchema>) {
+    const body = encodeURIComponent(draft(values));
+    const url = `mailto:${CONTACT_EMAIL}?subject=Product%20consulting%20enquiry&body=${body}`;
+    if (url.length > 1900) {
+      setStatus("This message may be too long for your email app. Copy your draft below and send it to " + CONTACT_EMAIL);
+      return;
+    }
+    setStatus("Send the draft from your email app. If no app opened, copy the draft and email " + CONTACT_EMAIL);
+    event("email_draft_request");
+    window.location.href = url;
+  }
+
+  async function copyDraft() {
+    try {
+      await navigator.clipboard.writeText(draft(form.getValues()));
+      setStatus("Draft copied. Paste it into an email to " + CONTACT_EMAIL);
+    } catch {
+      setStatus("Copy the message manually and email " + CONTACT_EMAIL);
+    }
   }
 
   return (
@@ -57,7 +85,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <div className="text-sm font-medium text-muted-foreground">Email Me</div>
-                  <div className="font-semibold">yogesh.productmanager@gmail.com</div>
+                  <div className="font-semibold break-all">yogesh.productmanager@gmail.com</div>
                 </div>
               </a>
               
@@ -80,7 +108,7 @@ export default function Contact() {
             style={{ animationName: rightVisible ? "fade-in-right" : undefined }}
           >
             <Card className="border-none shadow-xl">
-              <CardContent className="p-8">
+              <CardContent className="p-5 sm:p-8">
                 <Form {...form}>
                   <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
                     <FormField
@@ -126,9 +154,12 @@ export default function Contact() {
                         </FormItem>
                       )}
                     />
+                    <p className="text-sm text-muted-foreground">This opens your email app. You can review and send the message there.</p>
                     <Button type="submit" size="lg" className="w-full text-lg font-semibold h-12 hover-press">
-                      Send Message
+                      Open email draft
                     </Button>
+                    <button type="button" className="text-primary underline" onClick={copyDraft}>Copy draft</button>
+                    <p aria-live="polite" className="text-sm break-words">{status}</p>
                   </form>
                 </Form>
               </CardContent>

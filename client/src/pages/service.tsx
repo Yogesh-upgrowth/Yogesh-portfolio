@@ -1,3 +1,4 @@
+import { ServiceExample } from "@/components/ConsultingExamples";
 import { Link, useRoute } from "wouter";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -53,6 +54,7 @@ export default function ServicePage() {
           <h1 className="text-4xl md:text-5xl font-serif font-bold mt-6 mb-6">
             {service.heading}
           </h1>
+          <ServiceExample slug={service.slug} />
           <div className="space-y-4 mb-14">
             {service.intro.map((p) => (
               <p key={p.slice(0, 40)} className="text-lg text-muted-foreground">

@@ -78,7 +78,9 @@ export function Seo({
   const ogImage =
     image && image.startsWith("http")
       ? image
-      : ogImageUrl(canonicalPath) || DEFAULT_OG_IMAGE;
+      : /^\/(blog|case-studies|work|contact|case-study)(\/|$)/.test(canonicalPath) || canonicalPath === "/"
+        ? ogImageUrl(canonicalPath)
+        : DEFAULT_OG_IMAGE;
 
   const schemaArray = schema
     ? Array.isArray(schema)

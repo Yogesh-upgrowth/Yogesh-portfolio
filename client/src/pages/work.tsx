@@ -1,3 +1,4 @@
+import { Offers } from "@/components/ConsultingExamples";
 import { proofStats } from "@shared/proof";
 import { useRef, useEffect, useState } from "react";
 import Navbar from "@/components/layout/Navbar";
@@ -200,13 +201,11 @@ export default function Work() {
                 </div>
 
                 <h1 className="wv d1 text-4xl md:text-5xl lg:text-[3.5rem] font-serif font-bold leading-[1.1] text-foreground mb-6">
-                  Product Growth &amp; Monetisation<br />
-                  Consulting for <span className="text-primary">Fintech,<br />
-                  SaaS &amp; Consumer Internet</span>
+                  Product Management Consultant for <span className="text-primary">Founders and Growth Teams</span>
                 </h1>
 
                 <p className="wv d2 text-lg text-muted-foreground mb-8 max-w-lg leading-relaxed">
-                  I work with founders and leadership teams who are past the honeymoon phase — you have users and momentum, but cracks are showing in execution. You need fewer, better decisions.
+                  If signups are growing but revenue is flat, I trace the loss from acquisition to payment. Start with a written diagnosis of the largest constraint or choose an audit below.
                 </p>
 
                 <div className="wv d3 flex flex-col sm:flex-row items-start sm:items-center gap-4">
@@ -250,6 +249,7 @@ export default function Work() {
             </div>
           </div>
         </section>
+        <Offers />
 
         {/* ── WHO THIS IS FOR ─────────────────────────────────── */}
         <section className="py-24 bg-muted/25 border-y border-border/50">
