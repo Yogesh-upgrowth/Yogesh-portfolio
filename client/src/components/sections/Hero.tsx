@@ -61,7 +61,7 @@ export default function Hero() {
             {/* CTA Buttons */}
             <div className="hero-cta flex flex-col sm:flex-row gap-3 justify-center md:justify-start pt-2 pb-2">
               <Button size="lg" className="text-base px-6 py-5 rounded-full hover-press" asChild>
-                <Link href="/contact">Work with me <ArrowRight className="ml-2 h-5 w-5" /></Link>
+                <Link href="/work">Work with me <ArrowRight className="ml-2 h-5 w-5" /></Link>
               </Button>
               <Button variant="outline" size="lg" className="text-base px-6 py-5 rounded-full hover-press" asChild>
                 <Link href="/blog">Read my thinking</Link>
