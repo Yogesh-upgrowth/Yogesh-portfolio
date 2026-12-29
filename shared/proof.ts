@@ -89,14 +89,10 @@ export const PROOF: ProofClaim[] = [
     note: "Scaled from 3.8M. This is monthly actives, not daily \u2014 do not relabel as DAU.",
   },
   {
-    id: "daily-transactions",
-    value: "10K+",
-    label: "Daily Transactions",
-    source: {
-      kind: "unsourced",
-      reason:
-        "Shown on the homepage. Note the CRM case study documents 180K+ monthly transactions, which is a different and larger claim.",
-    },
+    id: "monthly-transactions",
+    value: "180K+",
+    label: "Monthly Transactions",
+    source: { kind: "case-study", slug: "crm-180k-transactions" },
   },
   {
     id: "team-led",
