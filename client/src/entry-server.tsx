@@ -48,17 +48,29 @@ export async function render(url: string): Promise<RenderResult> {
   const helmetContext: { helmet?: HelmetServerState } = {};
 
   const { prelude } = await prerenderToNodeStream(
-    <HelmetProvider context={helmetContext}>
-      <Router ssrPath={url}>
-        <App />
-      </Router>
-    </HelmetProvider>
+    // React 19 hoists metadata into the document head. Rendering a fragment
+    // puts the same tags at the start of the app body instead.
+    <html lang="en">
+      <head />
+      <body>
+        <HelmetProvider context={helmetContext}>
+          <Router ssrPath={url}>
+            <App />
+          </Router>
+        </HelmetProvider>
+      </body>
+    </html>
   );
 
-  const html = await streamToString(prelude as unknown as Readable);
+  const document = await streamToString(prelude as unknown as Readable);
+  const parts = document.match(/<head>([\s\S]*?)<\/head><body>([\s\S]*)<\/body>/);
+  if (!parts) throw new Error(`Incomplete prerender for ${url}`);
+  const [, nativeHead, html] = parts;
   const h = helmetContext.helmet;
 
   const head = [
+    nativeHead,
+    h?.priority?.toString() ?? "",
     h?.title?.toString() ?? "",
     h?.meta?.toString() ?? "",
     h?.link?.toString() ?? "",
@@ -66,6 +78,17 @@ export async function render(url: string): Promise<RenderResult> {
   ]
     .filter(Boolean)
     .join("\n    ");
+
+  for (const [tag, pattern] of [
+    ["title", /<title[\s>]/g],
+    ["description", /<meta [^>]*name="description"/g],
+    ["canonical", /<link [^>]*rel="canonical"/g],
+    ["robots", /<meta [^>]*name="robots"/g],
+  ] as const) {
+    if (head.match(pattern)?.length !== 1 || html.match(pattern)) {
+      throw new Error(`Expected one ${tag} in the head for ${url}`);
+    }
+  }
 
   return {
     html,
