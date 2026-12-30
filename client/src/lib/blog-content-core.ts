@@ -9,7 +9,7 @@ export const BLOG_CONTENT: Record<string, string> = {
       </p>
 
       <p>
-        After 9+ years of building and scaling consumer and B2B platforms across fintech, mobility, SaaS, marketplaces, and e-commerce, I've learned something uncomfortable but freeing:
+        After building and scaling consumer and B2B platforms across fintech, mobility, SaaS, marketplaces, and e-commerce, I've learned something uncomfortable but freeing:
       </p>
 
       <blockquote class="border-l-4 border-primary pl-6 my-8 italic text-xl">
@@ -324,7 +324,7 @@ export const BLOG_CONTENT: Record<string, string> = {
         They look beautiful on a slide deck. The "Double Diamond," the "Kano Model," the "Hooked Model." But when you're in the trenches, dealing with a server outage, a furious key customer, and a sales team demanding a new feature by Friday, those diamonds tend to look more like scribbles.
       </p>
       <p>
-        However, frameworks <em>are</em> useful when they are stripped down to their utility. Over 9 years of scaling products, I've abandoned 90% of them and kept the 10% that actually help me move faster. Here they are.
+        However, frameworks <em>are</em> useful when they are stripped down to their utility. In my work on consumer products, I've abandoned 90% of them and kept the 10% that actually help me move faster. Here they are.
       </p>
 
       <h2>1. The "Working Backwards" (Amazon Style)</h2>

@@ -53,8 +53,8 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     id: "featured-1",
     slug: "how-i-think-about-product-framework",
-    title: "How I Think About Product: A Product Thinking Framework Built Over 9 Years",
-    description: "A senior product leader shares a practical product thinking framework built over 9 years of scaling real products across growth, monetisation, and operations.",
+    title: "How I Think About Product: A Product Thinking Framework for Real Decisions",
+    description: "A senior product leader shares a practical product thinking framework for making decisions across growth, monetisation, and operations.",
     category: "Founder Notes",
     date: "2025-01-15",
     readTime: "5 min read",
