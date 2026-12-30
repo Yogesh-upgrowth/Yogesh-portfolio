@@ -3,7 +3,7 @@ import type { Reading } from "./ReadingNote";
 export const notes: Record<string, Reading> = {
   "/work/loanwiser": {
     "heading": "How do you audit a loan approval funnel across lenders?",
-    "body": "Yogesh Yadav worked on matching Loanwiser applicants to lenders. A single application can go to more than one bank. Measure applicants receiving at least one approval separately from approvals per bank submission. Then compare disbursements per approved applicant. This separates a routing improvement from a change in eligibility or funding.",
+    "body": "Yogesh Yadav worked on matching Loanwiser applicants to lenders. A single application can go to more than one bank. Measure applicants receiving at least one approval separately from approvals per bank submission. Then compare disbursements per approved applicant. For example, suppose 100 applicants generate 150 submissions. If 70 submissions are approved for 60 distinct applicants, the bank approval rate is 46.7% while 60% of applicants received an approval. These illustrative rates answer different questions.",
     "links": [
       [
         "/consulting/fintech-product-consultant",
@@ -103,7 +103,7 @@ export const notes: Record<string, Reading> = {
     "links": [
       [
         "/work/carinfo",
-        "CarInfo growth story"
+        "Compare daily and monthly figures with public CarInfo sources"
       ],
       [
         "/blog/metrics-that-matter-product-managers",
@@ -121,16 +121,16 @@ export const notes: Record<string, Reading> = {
     ]
   },
   "/case-study/insurance-funnel-1200-growth": {
-    "heading": "Reading the insurance payment result",
+    "heading": "How do you diagnose payment failures in an insurance app?",
     "body": "Moving from 39 to 71 completed payments for every 100 eligible starts is a 32 percentage point gain, or about 82% relative growth. It cannot explain the full revenue change alone. Compare the number reaching payment, the number of policies actually issued and the amount per policy in the same period. To diagnose a payment failure, match the order ID to the attempt, callback and final policy state. Resolve successful charges without a policy before asking anyone to retry.",
     "links": [
       [
         "/blog/funnel-analysis-product-managers",
-        "Conversion rate calculator"
+        "Work through a conversion funnel"
       ],
       [
         "/consulting/fintech-product-consultant",
-        "Review a fintech funnel"
+        "Check payment attempts against paid orders"
       ],
       [
         "/work/carinfo",
@@ -138,8 +138,8 @@ export const notes: Record<string, Reading> = {
       ]
     ],
     "source": [
-      "https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service",
-      "GOV.UK · setting performance metrics"
+      "https://razorpay.com/docs/webhooks/payments",
+      "Razorpay · payment events and states"
     ],
     "label": "Measurement notes"
   },
@@ -319,7 +319,7 @@ export const notes: Record<string, Reading> = {
     ]
   },
   "/case-study/insurance-cta-2x-growth": {
-    "heading": "Did more insurance clicks affect app retention?",
+    "heading": "How can a team test insurance cross-sell without losing repeat users?",
     "body": "The measured result is a change in insurance clicks. It does not establish a retention effect. To test that separately, randomise eligible drivers after they finish their vehicle check. Compare issued policies, opt-outs and the share who complete another vehicle task within 30 days. Keep the original task available even when someone dismisses the offer.",
     "links": [
       [
@@ -366,7 +366,7 @@ export const notes: Record<string, Reading> = {
     "links": [
       [
         "/blog/funnel-analysis-product-managers",
-        "Conversion rate calculator"
+        "Work through a conversion funnel"
       ],
       [
         "/case-study/reduce-cognitive-load",
