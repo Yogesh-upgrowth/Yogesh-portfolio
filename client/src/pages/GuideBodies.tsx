@@ -10,7 +10,7 @@ function body(load: () => Promise<Record<string,string>>) {
   });
 }
 
-const Group0 = body(() => import("@/lib/blog-content").then(m=>m.BLOG_CONTENT));
+const Group0 = body(() => import("@/lib/blog-content-core").then(m=>m.BLOG_CONTENT));
 const Group1 = body(() => import("@/lib/blog-content-ai-pm").then(m=>m.AI_PM_CONTENT));
 const Group2 = body(() => import("@/lib/blog-content-career").then(m=>m.CAREER_CONTENT));
 const Group3 = body(() => import("@/lib/blog-content-data-driven").then(m=>m.DATA_DRIVEN_CONTENT));
