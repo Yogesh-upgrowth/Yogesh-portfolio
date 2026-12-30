@@ -7,7 +7,7 @@ import { Link } from "wouter";
 import {
   Seo,
   breadcrumbSchema,
-  professionalServiceSchema,
+  contactSchema,
   faqSchema,
 } from "@/lib/seo";
 import { getPageSeo } from "@shared/seo-meta";
@@ -52,7 +52,7 @@ const FAQ = [
   {
     question: "What kind of companies do you work with?",
     answer:
-      "Mostly Fintech, Mobility, Marketplaces and consumer internet products — the categories I have spent 9+ years building in. The work travels well to any product with a measurable funnel and a monetisation question, whether that is a consumer app at scale or an early team trying to find its first repeatable revenue loop.",
+      "I work with fintech, mobility, marketplace and consumer internet teams. The work travels well to any product with a measurable funnel and a monetisation question, whether that is a consumer app at scale or an early team trying to find its first repeatable revenue loop.",
   },
   {
     question: "How do engagements usually work?",
@@ -79,7 +79,7 @@ export default function ContactPage() {
         description={meta.description!}
         path="/contact"
         schema={[
-          professionalServiceSchema(),
+          contactSchema(meta.title, meta.description!),
           faqSchema(FAQ),
           breadcrumbSchema([
             { name: "Home", path: "/" },
@@ -108,8 +108,7 @@ export default function ContactPage() {
             What I help with
           </h2>
           <p className="text-muted-foreground mb-10 max-w-2xl">
-            Nine years building Fintech, Mobility, Marketplace and consumer
-            internet products, across four areas that tend to arrive together.
+            My work spans fintech, mobility, marketplace and consumer products. Start with the decision your team needs to make.
           </p>
           <div className="grid gap-8 md:grid-cols-2">
             {SERVICES.map((s) => (

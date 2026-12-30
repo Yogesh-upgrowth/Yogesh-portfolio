@@ -37,10 +37,10 @@ export interface ProofClaim {
 export const PROOF: ProofClaim[] = [
   {
     id: "years-experience",
-    value: "9+",
+    value: "10+",
     label: "Years Experience",
     source: { kind: "biographical" },
-    note: "His resume (2026-09-30) says 10+ years and the site says 9+. Left at 9+ as the conservative figure until he confirms — understating is survivable, overstating is not. Logged as C6 in DECISIONS.md.",
+    note: "Total professional experience, confirmed by Yogesh Yadav in December 2026.",
   },
   {
     id: "industries",
@@ -78,15 +78,20 @@ export const PROOF: ProofClaim[] = [
     note: "Lender approval rate on routed applications, not a disbursement rate. Source: resume, Loanwiser 2019-2021.",
   },
   {
-    // Was "1.2M+ DAU", registered unsourced because no case study or work story
-    // carried it — while services.ts, caseStudies.ts and seo-meta.ts all said
-    // 45M+ MAU. Yogesh confirmed MAU is the correct framing (2026-09-28), so
-    // the claim now points at the case study whose metrics already state it.
+    // Confirmed separately by Yogesh on 30 Dec 2026. The two windows
+    // cannot be paired to infer a DAU/MAU ratio.
+    id: "dau-scaled",
+    value: "1.2M+",
+    label: "Daily Active Users",
+    source: { kind: "work-story", slug: "carinfo", quote: "At CarInfo, the team grew daily active users from about 350,000 to over 1.2 million." },
+    note: "CarInfo grew from about 350,000 daily users. Self-reported team result.",
+  },
+  {
     id: "mau-scaled",
     value: "45M+",
     label: "Monthly Active Users",
     source: { kind: "case-study", slug: "carinfo-45m-mau" },
-    note: "Scaled from 3.8M. This is monthly actives, not daily \u2014 do not relabel as DAU.",
+    note: "CarInfo grew from 3.8 million monthly users. Self-reported separately from daily usage.",
   },
   {
     id: "monthly-transactions",

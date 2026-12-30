@@ -24,7 +24,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" 
   <rect x="82" y="340" width="120" height="8" rx="4" fill="#2563EB"/>
   <text x="80" y="430" font-family="Segoe UI, Arial, sans-serif" font-size="52" font-weight="600" fill="#E2E8F0">Product Growth &amp; Monetisation</text>
   <text x="80" y="498" font-family="Segoe UI, Arial, sans-serif" font-size="52" font-weight="600" fill="#E2E8F0">Consultant</text>
-  <text x="80" y="580" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="400" fill="#94A3B8">Fintech &#183; Mobility &#183; Consumer Internet &#183; 9+ years</text>
+  <text x="80" y="580" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="400" fill="#94A3B8">Fintech &#183; Mobility &#183; Consumer Internet &#183; 10+ years</text>
 </svg>`;
 
 const resvg = new Resvg(svg, {

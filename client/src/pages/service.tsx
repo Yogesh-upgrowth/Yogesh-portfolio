@@ -1,3 +1,4 @@
+import { ConsultingReview, LendingFunnel } from "./ConsultingReview";
 import { ReadingNote } from "./ReadingNote";
 import { notes } from "./CoreNotes";
 import { ServiceExample } from "@/components/ConsultingExamples";
@@ -15,7 +16,7 @@ import { getPageSeo } from "@shared/seo-meta";
 import {
   Seo,
   breadcrumbSchema,
-  professionalServiceSchema,
+  serviceSchema,
   getModifiedDate,
 } from "@/lib/seo";
 
@@ -41,7 +42,7 @@ export default function ServicePage() {
         path={path}
         modifiedAt={getModifiedDate(path)}
         schema={[
-          professionalServiceSchema(),
+          serviceSchema(path, service.heading, meta.description!),
           breadcrumbSchema([
             { name: "Home", path: "/" },
             { name: service.heading, path },
@@ -56,7 +57,9 @@ export default function ServicePage() {
           <h1 className="text-4xl md:text-5xl font-serif font-bold mt-6 mb-6">
             {service.heading}
           </h1>
+          <ConsultingReview slug={service.slug} />
           <ServiceExample slug={service.slug} />
+          {service.slug === "fintech-product-consultant" && <LendingFunnel />}
           <ReadingNote note={notes[path]} />
           <div className="space-y-4 mb-14">
             {service.intro.map((p) => (

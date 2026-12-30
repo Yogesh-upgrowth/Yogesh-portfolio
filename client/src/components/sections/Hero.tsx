@@ -55,7 +55,7 @@ export default function Hero() {
 
             {/* Subtext */}
             <p className="hero-sub text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto md:mx-0 leading-relaxed">
-              <strong className="text-foreground">Yogesh Yadav</strong> — Product Leader with 9+ years across Fintech, Mobility, SaaS & Marketplaces.
+              <strong className="text-foreground">Yogesh Yadav</strong> · 10+ years of professional experience across fintech, mobility, SaaS and marketplaces.
             </p>
 
             {/* CTA Buttons */}

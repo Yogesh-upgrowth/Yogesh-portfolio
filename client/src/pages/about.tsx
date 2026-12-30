@@ -36,7 +36,7 @@ const ROLES = [
     role: "Senior Product Manager",
     field: "Consumer · Mobility",
     slug: "carinfo",
-    body: "A consumer vehicle-information utility that grew from 3.8M to 45M+ monthly active users. Programmatic organic pages, engagement loops and referral did the work; the insurance revenue line grew on the back of the traffic rather than alongside it.",
+    body: "I worked on bringing drivers back for vehicle information and reducing repeated data entry between an insurance quote and purchase.",
   },
   {
     company: "KNIPEX Tools",
@@ -117,19 +117,21 @@ export default function About() {
           </h1>
           <div className="space-y-4 mb-14">
             <p className="text-lg text-muted-foreground">
-              I am a product growth and monetisation consultant. For the last
-              nine years I have worked on consumer and fintech products in
-              India — the kind with large user numbers, thin margins per user,
-              and a revenue line that only works if the funnel underneath it
-              does.
+              I’m Yogesh Yadav, a product growth and monetisation consultant in India.
+              I have 10+ years of professional experience. I work with founders on
+              lending applications, app retention, insurance checkout and pricing.
             </p>
             <p className="text-muted-foreground">
-              This page exists partly so search engines can resolve who writes
-              everything else here, and partly because anyone considering
-              working with me should be able to check the claims. Every figure
-              on this site is recorded against its source, and where a number
-              has no evidence published behind it, the site says so rather than
-              quietly using it anyway.
+              As Senior Product Manager at CarInfo, I worked on acquisition, activation and repeat use.
+              Our team grew daily active users from about 350,000 to over 1.2 million.
+              Separately, monthly active users grew from 3.8 million to over 45 million.
+              These are self-reported team results. The{" "}
+              <Link href="/work/carinfo" className="text-primary underline">CarInfo account</Link>{" "}
+              explains the work and the limits of the numbers.
+            </p>
+            <p>
+              <a href="https://peekwire.com/article/fintech-growth-consultants-top-5" className="text-primary underline">Peekwire’s fintech growth consultant roundup</a>{" "}
+              lists me for hands-on product growth and monetisation.
             </p>
           </div>
 

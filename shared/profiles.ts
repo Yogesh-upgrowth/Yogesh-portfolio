@@ -47,12 +47,20 @@ export interface OffsiteProfile {
   };
 }
 
-/**
- * Empty until profiles actually exist. Populating this before submission would
- * put dead URLs into sameAs, which is worse than an absent one: it tells Google
- * the entity claims identities it cannot demonstrate.
- */
-export const OFFSITE_PROFILES: OffsiteProfile[] = [];
+/** First-party identity checks, 30 Dec 2026. The reciprocal link is
+ * recorded separately from ownership and from search engine inclusion. */
+export const OFFSITE_PROFILES: OffsiteProfile[] = [
+  {
+    platform: "Peerlist", url: "https://peerlist.io/productmanager/resume",
+    status: "live", visibility: "public", category: "JOB", tier: 1,
+    linkVerified: { present: false, rel: "", status: "verified", indexable: "yes", checkedAt: "2026-12-30" },
+  },
+  {
+    platform: "Topmate", url: "https://topmate.io/pmyogesh",
+    status: "live", visibility: "public", category: "1:1", tier: 1,
+    linkVerified: { present: true, rel: "ugc nofollow noopener noreferrer", status: "verified", indexable: "yes", checkedAt: "2026-12-30" },
+  },
+];
 
 /**
  * sameAs is built only from rows that reached `verified` with indexable = yes.

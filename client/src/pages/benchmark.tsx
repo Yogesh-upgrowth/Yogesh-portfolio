@@ -38,7 +38,8 @@ export default function BenchmarkPage() {
     name: title,
     description,
     url: `${SITE_URL}${path}`,
-    creator: { "@id": `${SITE_URL}/#person` },
+    "@id": SITE_URL + path + "#dataset",
+    creator: { "@type": "Person", "@id": SITE_URL + "/#person", name: "Yogesh Yadav", url: SITE_URL + "/about-yogesh-yadav" },
     citation: Array.from(new Set(points.map((p) => p.source.url))),
   };
 
@@ -97,6 +98,24 @@ export default function BenchmarkPage() {
             </section>
           )}
 
+          {industry.slug === "fintech" && metric.slug.endsWith("-retention") &&
+            <section className="mb-10" data-retention-comparison="">
+              <h2 className="text-2xl font-serif font-bold mb-3">How do fintech app returns compare on days 1, 7 and 30?</h2>
+              <p>Read each day as a share of the original install cohort. These category medians come from a published compilation. Its table does not give an India-only sample or identify a single cohort followed for all three dates.</p>
+              <dl className="grid sm:grid-cols-3 gap-3 my-5">
+                {[1,7,30].map(n=>{
+                  const route = "d"+n+"-retention/fintech";
+                  const row = DATA[route]?.find(r=>r.measure==="Category median");
+                  if (!row) return null;
+                  return <div key={n} className="p-4 border rounded-xl">
+                    <dt>{String(n) === day ? "Day "+n : <Link className="underline text-primary" href={"/benchmarks/"+route}>Day {n}</Link>}</dt>
+                    <dd className="text-2xl font-bold">{fmt(row)}</dd>
+                    <dd><a className="text-sm underline text-primary" href={row.source.url}>{row.source.publisher} · {row.source.asOf}</a></dd>
+                  </div>;
+                })}
+              </dl>
+              <p>A weekly return can include any day in that week. Exact-day retention counts only the specified day. For a lending product, measure repayment when due separately from opening the app.</p>
+            </section>}
           <ReadingNote note={notes[path]} />
           <section aria-labelledby="figures-heading" className="mb-12">
             <h2 id="figures-heading" className="text-2xl font-serif font-bold mb-6">

@@ -27,7 +27,7 @@ export const PM_FUNDAMENTALS_CONTENT: Record<string, string> = {
 
   <p>These aren't wrong. But they're also not the job. They're the activities. The job is the thing underneath these activities — the actual value a good PM creates that a mediocre one doesn't.</p>
 
-  <p>Here's what I've come to believe after nine years of doing this: <strong>a PM's actual job is to reduce the cost of uncertainty for their team.</strong> Every decision a team makes without a PM happens with more uncertainty — about what users want, about which bets are worth taking, about what success looks like. A PM's job is to narrow that uncertainty, not eliminate it (that's impossible), but make it tractable enough that the team can make confident decisions.</p>
+  <p>Here's what I've come to believe from working with product teams: <strong>a PM's actual job is to reduce the cost of uncertainty for their team.</strong> Every decision a team makes without a PM happens with more uncertainty — about what users want, about which bets are worth taking, about what success looks like. A PM's job is to narrow that uncertainty, not eliminate it (that's impossible), but make it tractable enough that the team can make confident decisions.</p>
 
   <p>Everything else — the roadmaps, the PRDs, the discovery sessions, the stakeholder updates — is in service of that. When I write a PRD, I'm not writing a document. I'm eliminating ambiguity before it costs engineering sprint cycles. When I do user research, I'm not being customer-centric for the sake of it. I'm reducing the odds that we build the wrong thing. When I run a prioritization session, I'm not playing politics. I'm forcing clarity about trade-offs before they become emergencies.</p>
 
@@ -167,7 +167,7 @@ export const PM_FUNDAMENTALS_CONTENT: Record<string, string> = {
 
   <div class="bg-primary/5 p-8 rounded-2xl border border-primary/10 mt-12">
     <h3 class="text-xl font-bold mb-3">Ready to go deeper?</h3>
-    <p class="text-muted-foreground mb-4">I've spent 9 years figuring out what great product management actually looks like at scale. If you're building a product and want hands-on help with strategy, discovery, or execution, let's talk.</p>
+    <p class="text-muted-foreground mb-4">I’ve worked with teams to understand what great product management actually looks like at scale. If you're building a product and want hands-on help with strategy, discovery, or execution, let's talk.</p>
     <a href="/contact" class="inline-flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-full font-semibold hover:bg-primary/90 transition-colors">Work with Yogesh →</a>
   </div>
 `,
@@ -672,7 +672,7 @@ export const PM_FUNDAMENTALS_CONTENT: Record<string, string> = {
 
   <div class="bg-primary/5 p-8 rounded-2xl border border-primary/10 mt-12">
     <h3 class="text-xl font-bold mb-3">Struggling with competing priorities?</h3>
-    <p class="text-muted-foreground mb-4">I've spent nine years navigating business, tech, and UX tensions in real products at every stage. If your team is stuck in the middle of competing forces, let's talk about what's actually driving the conflict.</p>
+    <p class="text-muted-foreground mb-4">I’ve navigated business, tech, and UX tensions in real products at every stage. If your team is stuck in the middle of competing forces, let's talk about what's actually driving the conflict.</p>
     <a href="/contact" class="inline-flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-full font-semibold hover:bg-primary/90 transition-colors">Work with Yogesh →</a>
   </div>
 `,
@@ -682,7 +682,7 @@ export const PM_FUNDAMENTALS_CONTENT: Record<string, string> = {
     Product management is one of the most written-about functions in tech — and one of the most misunderstood. The myths aren't just held by outsiders. Many of the most damaging misconceptions are held by PMs themselves. Let's clear them up.
   </p>
 
-  <p>I collected these misconceptions over nine years of working in product, hiring PMs, being managed by PMs, and watching teams struggle with expectations that didn't match reality. Some of them I held myself until experience corrected me. All of them cause real damage when they go unchallenged.</p>
+  <p>I collected these misconceptions while working in product, hiring PMs and watching teams navigate unclear expectations. Some of them I held myself until experience corrected me. All of them cause real damage when they go unchallenged.</p>
 
   <hr class="my-12 border-border/50" />
 

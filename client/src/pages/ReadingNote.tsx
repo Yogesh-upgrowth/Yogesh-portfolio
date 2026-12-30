@@ -15,7 +15,7 @@ export function ReadingNote({ note, children }: { note: Reading; children?: Reac
     <h2 className="font-serif text-2xl font-bold mb-3">{note.heading}</h2>
     <p className="leading-7">{note.body}</p>
     {children}
-    {note.source && <p className="text-sm text-muted-foreground mt-4">Further reading · <a className="underline underline-offset-4" href={note.source[0]} rel="noopener noreferrer" target="_blank">{note.source[1]}</a></p>}
+    {note.source && <p className="text-sm text-muted-foreground mt-4">{note.label === "Measurement notes" || note.label === "How to read the case" ? "Method reference only" : "Further reading"} · <a className="underline underline-offset-4" href={note.source[0]} rel="noopener noreferrer" target="_blank">{note.source[1]}</a></p>}
     <ul className="flex flex-wrap gap-x-5 gap-y-3 mt-5 text-sm font-semibold text-primary">
       {note.links.map(([url, name]) => <li key={url}><Link href={url} className="underline underline-offset-4">{name}</Link></li>)}
     </ul>

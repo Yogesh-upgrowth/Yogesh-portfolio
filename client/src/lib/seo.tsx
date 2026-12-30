@@ -1,7 +1,7 @@
 import { Helmet } from "react-helmet-async";
 import { SITE_URL, DEFAULT_OG_IMAGE, OG_IMAGE_ALT, ogImageUrl } from "@shared/seo-data";
 import gitDates from "@shared/git-dates.json";
-import { profileSameAs, LIVE_PUBLIC_PROFILES } from "@shared/profiles";
+import { profileSameAs } from "@shared/profiles";
 
 /** Stable @id for the single Person node, referenced as author across the site. */
 export const PERSON_ID = `${SITE_URL}/#person`;
@@ -84,9 +84,19 @@ export function Seo({
 
   const schemaArray = schema
     ? Array.isArray(schema)
-      ? schema
+      ? [...schema]
       : [schema]
     : [];
+
+  const collection = ["/work", "/blog", "/case-studies"].includes(canonicalPath);
+  if (collection) {
+    schemaArray.unshift({
+      "@context": "https://schema.org", "@type": "CollectionPage",
+      "@id": url + "#collection", url, name: title, description,
+      isPartOf: { "@id": SITE_URL + "/#website" },
+      publisher: { "@id": PERSON_ID },
+    });
+  }
 
   return (
     <Helmet prioritizeSeoTags>
@@ -148,12 +158,13 @@ export function personSchema() {
     "@type": "Person",
     "@id": PERSON_ID,
     name: "Yogesh Yadav",
+    alternateName: "PM Yogesh",
     url: `${SITE_URL}${AUTHOR_PROFILE_PATH}`,
     mainEntityOfPage: `${SITE_URL}${AUTHOR_PROFILE_PATH}`,
     image: DEFAULT_OG_IMAGE,
     jobTitle: "Product Growth & Monetisation Consultant",
     description:
-      "Product Growth & Monetisation Consultant with 9+ years scaling Fintech, Mobility, Marketplaces and consumer internet products.",
+      "Product growth and monetisation consultant in India with 10+ years of professional experience. Yogesh Yadav works on fintech onboarding, consumer app retention and payment conversion.",
     email: `mailto:${CONTACT_EMAIL}`,
     nationality: "Indian",
     knowsAbout: [
@@ -189,7 +200,6 @@ export function organizationSchema() {
     url: `${SITE_URL}/`,
     logo: DEFAULT_OG_IMAGE,
     founder: { "@id": PERSON_ID },
-    sameAs: SAME_AS,
   };
 }
 
@@ -259,6 +269,8 @@ export function articleSchema(opts: {
   return {
     "@context": "https://schema.org",
     "@type": "Article",
+    "@id": SITE_URL + opts.path + "#article",
+    url: SITE_URL + opts.path,
     headline: opts.title,
     description: opts.description,
     image:
@@ -272,19 +284,12 @@ export function articleSchema(opts: {
       "@type": "Person",
       "@id": PERSON_ID,
       name: opts.author || "Yogesh Yadav",
+      sameAs: SAME_AS,
       // Google recommends an author URL pointing at a dedicated profile page,
       // not the site root, so the author resolves to one entity.
       url: `${SITE_URL}${AUTHOR_PROFILE_PATH}`,
     },
-    publisher: {
-      "@type": "Person",
-      name: "Yogesh Yadav",
-      url: SITE_URL,
-      logo: {
-        "@type": "ImageObject",
-        url: DEFAULT_OG_IMAGE,
-      },
-    },
+    publisher: { "@id": PERSON_ID, "@type": "Person", name: "Yogesh Yadav", url: SITE_URL + AUTHOR_PROFILE_PATH },
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": `${SITE_URL}${opts.path}`,
@@ -307,26 +312,30 @@ export function faqSchema(items: { question: string; answer: string }[]) {
   };
 }
 
-export function professionalServiceSchema() {
+export function serviceSchema(path: string, heading: string, description: string) {
+  const url = SITE_URL + path;
   return {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "@id": `${SITE_URL}/#service`,
-    name: "Yogesh Yadav — Product Growth & Monetisation Consulting",
-    url: `${SITE_URL}/contact`,
-    serviceType: [
-      "Product Strategy Consulting",
-      "Growth Consulting",
-      "Monetisation Consulting",
-      "SEO Strategy",
-      "Fintech Product Advisory",
-    ],
+    "@type": "Service",
+    "@id": url + "#service",
+    name: heading,
+    serviceType: heading,
+    description, url,
+    mainEntityOfPage: url,
     areaServed: "India",
     provider: {
-      "@type": "Person",
-      "@id": PERSON_ID,
-      name: "Yogesh Yadav",
-      url: `${SITE_URL}/`,
+      "@type": "Person", "@id": PERSON_ID,
+      name: "Yogesh Yadav", url: SITE_URL + AUTHOR_PROFILE_PATH, sameAs: SAME_AS,
     },
+  };
+}
+
+export function contactSchema(title: string, description: string) {
+  return {
+    "@context": "https://schema.org", "@type": "ContactPage",
+    "@id": SITE_URL + "/contact#contact", url: SITE_URL + "/contact",
+    name: title, description,
+    mainEntity: { "@type": "Person", "@id": PERSON_ID, name: "Yogesh Yadav", url: SITE_URL + AUTHOR_PROFILE_PATH },
+    isPartOf: { "@id": SITE_URL + "/#website" },
   };
 }

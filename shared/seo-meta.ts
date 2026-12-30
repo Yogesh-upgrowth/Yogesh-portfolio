@@ -51,7 +51,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     keyword: "Yogesh Yadav product consultant",
     title: "About Yogesh Yadav \u2014 Product Growth Consultant",
     description:
-      "Nine years on consumer and fintech products in India \u2014 Loanwiser, CarInfo, KNIPEX and UpGrowth. What I work on, how I work, and where every figure on this site comes from.",
+      "Yogesh Yadav, product growth consultant in India with 10+ years of professional experience. Explore CarInfo growth, Loanwiser onboarding and his role in each.",
   },
   "/benchmarks": {
     keyword: "mobile app retention benchmarks",
@@ -68,7 +68,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   "/consulting/fintech-product-consultant": {
     keyword: "fintech product consultant",
     title: "Fintech Product Consultant for Lending and App Growth",
-    description: "Follow a sample KYC funnel from consent to first payment, see an insurance case study and review a three-week growth funnel audit for fintech teams.",
+    description: "Check KYC and payment drop-off with a free lending funnel calculator. Review a fintech onboarding audit, insurance checkout results and fees.",
   },
   "/consulting/consumer-app-growth-consultant": {
     keyword: "app growth consultant",
@@ -131,9 +131,9 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   },
   "/work/carinfo": {
     keyword: "carinfo product growth story",
-    title: "CarInfo: 45M Users & 1200% Revenue | Yogesh Yadav",
+    title: "CarInfo Growth to 1.2M+ DAU and 45M+ MAU | Yogesh Yadav",
     description:
-      "45M users and 1200% revenue growth: the CarInfo / AppFlix product strategy that scaled a consumer mobility app nobody saw coming.",
+      "Yogesh Yadav reports how the CarInfo team grew daily active users from about 350K to 1.2M+ and monthly active users from 3.8M to 45M+. See his role and limits.",
   },
   "/work/knipex": {
     keyword: "product lessons selling in india",
@@ -274,9 +274,9 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   /* ── Blog posts ───────────────────────────────────────────── */
   "/blog/how-i-think-about-product-framework": {
     keyword: "product thinking framework",
-    title: "A Product Thinking Framework Built Over 9 Years",
+    title: "A Product Thinking Framework for Real Decisions",
     description:
-      "A practical product thinking framework built over 9 years of scaling real products across growth, monetisation and operations.",
+      "A practical product thinking framework for making decisions across growth, monetisation and operations.",
   },
   "/blog/how-ai-is-changing-product-decisions": {
     keyword: "AI in product decisions",

@@ -2,8 +2,8 @@ import type { Reading } from "./ReadingNote";
 
 export const notes: Record<string, Reading> = {
   "/work/loanwiser": {
-    "heading": "Follow one application through the lender handoff",
-    "body": "Start with a unique application. Record when eligibility was checked, when a lender responded and whether a document had to be requested twice. A second bank submission can add another rejection to the event log for the same person. Count applicants and submission attempts separately before judging a routing change.",
+    "heading": "How do you audit a loan approval funnel across lenders?",
+    "body": "Yogesh Yadav worked on matching Loanwiser applicants to lenders. A single application can go to more than one bank. Measure applicants receiving at least one approval separately from approvals per bank submission. Then compare disbursements per approved applicant. This separates a routing improvement from a change in eligibility or funding.",
     "links": [
       [
         "/consulting/fintech-product-consultant",
@@ -18,11 +18,15 @@ export const notes: Record<string, Reading> = {
         "About Yogesh Yadav"
       ]
     ],
-    "label": "How to read the case"
+    "label": "How to read the case",
+    "source": [
+      "https://www.gov.uk/service-manual/measuring-success/measuring-completion-rate",
+      "GOV.UK · measuring task completion"
+    ]
   },
   "/work/carinfo": {
-    "heading": "Separate audience growth from insurance growth",
-    "body": "A driver may check a vehicle repeatedly but buy cover only once a year. Deduplicate daily and monthly activity separately. Then follow eligible renewals through quote, payment and issue. A change in renewal season can move purchases even when the share of eligible drivers buying stays flat.",
+    "heading": "How should a team reconcile active-user growth?",
+    "body": "At CarInfo, the team grew daily active users from about 350,000 to over 1.2 million. Monthly active users grew from 3.8 million to over 45 million. When checking growth, count a driver only once in each reporting window, even if they open several vehicle records. Check changes to identifiers and event definitions before attributing an increase to a new feature.",
     "links": [
       [
         "/case-study/carinfo-45m-mau",
@@ -35,9 +39,17 @@ export const notes: Record<string, Reading> = {
       [
         "/case-study/user-acquisition-cac-30",
         "Reducing acquisition cost"
+      ],
+      [
+        "/consulting/consumer-app-growth-consultant",
+        "Plan a retention review"
       ]
     ],
-    "label": "How to read the case"
+    "label": "How to read the case",
+    "source": [
+      "https://support.google.com/analytics/answer/12253918?hl=en",
+      "Google Analytics · defining user counts"
+    ]
   },
   "/work/knipex": {
     "heading": "How to test a distribution assumption in India",
@@ -52,7 +64,11 @@ export const notes: Record<string, Reading> = {
         "Product strategy framework"
       ]
     ],
-    "label": "How to read the case"
+    "label": "How to read the case",
+    "source": [
+      "https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service",
+      "GOV.UK · setting performance metrics"
+    ]
   },
   "/work/upgrowth": {
     "heading": "Decisions across a product portfolio",
@@ -75,11 +91,15 @@ export const notes: Record<string, Reading> = {
         "About Yogesh Yadav"
       ]
     ],
-    "label": "How to read the case"
+    "label": "How to read the case",
+    "source": [
+      "https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service",
+      "GOV.UK · setting performance metrics"
+    ]
   },
   "/case-study/carinfo-45m-mau": {
-    "heading": "How to reconcile a monthly active user increase",
-    "body": "Separate people active in consecutive months, first-time users and people returning after an absence. A returning driver must appear in only one group. The total should reconcile to the monthly active count. Check whether a change in identification or tracking moved that count before attributing growth to a channel.",
+    "heading": "What did CarInfo’s monthly growth measure?",
+    "body": "The 3.8M to 45M+ figure counts monthly active users. Yogesh Yadav separately reports growth from about 350K to 1.2M+ daily active users. To check monthly growth, separate continuing, returning and newly active drivers, then deduplicate each person within the month. A one-day audience count measures a different behaviour.",
     "links": [
       [
         "/work/carinfo",
@@ -94,11 +114,15 @@ export const notes: Record<string, Reading> = {
         "About Yogesh Yadav"
       ]
     ],
-    "label": "How to read the case"
+    "label": "Measurement notes",
+    "source": [
+      "https://support.google.com/analytics/answer/12253918?hl=en",
+      "Google Analytics · defining user counts"
+    ]
   },
   "/case-study/insurance-funnel-1200-growth": {
     "heading": "Reading the insurance payment result",
-    "body": "Moving from 39 to 71 completed payments for every 100 eligible starts is a 32 percentage point gain, or about 82% relative growth. It cannot explain the full revenue change alone. Compare the number reaching payment, the number of policies actually issued and the amount per policy in the same period.",
+    "body": "Moving from 39 to 71 completed payments for every 100 eligible starts is a 32 percentage point gain, or about 82% relative growth. It cannot explain the full revenue change alone. Compare the number reaching payment, the number of policies actually issued and the amount per policy in the same period. To diagnose a payment failure, match the order ID to the attempt, callback and final policy state. Resolve successful charges without a policy before asking anyone to retry.",
     "links": [
       [
         "/blog/funnel-analysis-product-managers",
@@ -117,7 +141,7 @@ export const notes: Record<string, Reading> = {
       "https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service",
       "GOV.UK · setting performance metrics"
     ],
-    "label": "How to read the case"
+    "label": "Measurement notes"
   },
   "/case-study/crm-180k-transactions": {
     "heading": "Why 180,000 transactions is not a load test",
@@ -132,7 +156,11 @@ export const notes: Record<string, Reading> = {
         "Scaling case studies"
       ]
     ],
-    "label": "How to read the case"
+    "label": "Measurement notes",
+    "source": [
+      "https://web.dev/articles/vitals",
+      "web.dev · measuring web performance"
+    ]
   },
   "/case-study/user-acquisition-cac-30": {
     "heading": "Check the cost per retained buyer",
@@ -151,7 +179,11 @@ export const notes: Record<string, Reading> = {
         "Growth case studies"
       ]
     ],
-    "label": "Illustrative example"
+    "label": "Measurement notes",
+    "source": [
+      "https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service",
+      "GOV.UK · setting performance metrics"
+    ]
   },
   "/case-study/ml-insurance-prediction": {
     "heading": "When to act on an insurance purchase score",
@@ -170,7 +202,7 @@ export const notes: Record<string, Reading> = {
       "https://developers.google.com/machine-learning/guides/rules-of-ml",
       "Google · rules of machine learning"
     ],
-    "label": "How to read the case"
+    "label": "Measurement notes"
   },
   "/case-study/predict-high-ltv-users-ml": {
     "heading": "Testing a lifetime value prediction",
@@ -189,7 +221,7 @@ export const notes: Record<string, Reading> = {
       "https://developers.google.com/machine-learning/guides/rules-of-ml",
       "Google · rules of machine learning"
     ],
-    "label": "How to read the case"
+    "label": "Measurement notes"
   },
   "/case-study/real-time-intent-scoring-engine": {
     "heading": "When an intent signal expires",
@@ -208,7 +240,7 @@ export const notes: Record<string, Reading> = {
       "https://developers.google.com/machine-learning/guides/rules-of-ml",
       "Google · rules of machine learning"
     ],
-    "label": "How to read the case"
+    "label": "Measurement notes"
   },
   "/case-study/ml-reduce-cac-segmentation": {
     "heading": "Budget savings versus better targeting",
@@ -227,7 +259,7 @@ export const notes: Record<string, Reading> = {
       "https://developers.google.com/machine-learning/guides/rules-of-ml",
       "Google · rules of machine learning"
     ],
-    "label": "How to read the case"
+    "label": "Measurement notes"
   },
   "/case-study/predict-user-dropoff-churn-model": {
     "heading": "Separate prediction from prevention",
@@ -246,7 +278,7 @@ export const notes: Record<string, Reading> = {
       "https://developers.google.com/machine-learning/guides/rules-of-ml",
       "Google · rules of machine learning"
     ],
-    "label": "How to read the case"
+    "label": "Measurement notes"
   },
   "/case-study/ml-user-clustering-insurance": {
     "heading": "A useful test for an insurance segment",
@@ -265,7 +297,7 @@ export const notes: Record<string, Reading> = {
       "https://developers.google.com/machine-learning/guides/rules-of-ml",
       "Google · rules of machine learning"
     ],
-    "label": "How to read the case"
+    "label": "Measurement notes"
   },
   "/case-study/scaling-moneyratefinder-growth": {
     "heading": "Where a remittance visit becomes useful",
@@ -280,11 +312,15 @@ export const notes: Record<string, Reading> = {
         "Building a comparison platform"
       ]
     ],
-    "label": "How to read the case"
+    "label": "Measurement notes",
+    "source": [
+      "https://developers.google.com/search/docs/monitor-debug/search-console-start",
+      "Google Search · measuring search performance"
+    ]
   },
   "/case-study/insurance-cta-2x-growth": {
-    "heading": "Which clicks deserve credit?",
-    "body": "A button labelled “See my price” should land on a price or make any missing input explicit. Track quotes reached per eligible visitor as well as button clicks. If the second screen loses all of the additional visitors, the apparent gain may reflect a promise the product could not keep.",
+    "heading": "Did more insurance clicks affect app retention?",
+    "body": "The measured result is a change in insurance clicks. It does not establish a retention effect. To test that separately, randomise eligible drivers after they finish their vehicle check. Compare issued policies, opt-outs and the share who complete another vehicle task within 30 days. Keep the original task available even when someone dismisses the offer.",
     "links": [
       [
         "/case-study/microcopy-ctr-increase",
@@ -293,9 +329,17 @@ export const notes: Record<string, Reading> = {
       [
         "/blog/ab-testing-product-decisions",
         "Plan an A/B test"
+      ],
+      [
+        "/consulting/product-monetisation-consultant",
+        "Evaluate cross-sell contribution"
       ]
     ],
-    "label": "How to read the case"
+    "label": "Measurement notes",
+    "source": [
+      "https://firebase.google.com/docs/ab-testing/abtest-config",
+      "Firebase · setting up a controlled experiment"
+    ]
   },
   "/case-study/growth-loop-repeat-users": {
     "heading": "Where a repeat-use loop can break",
@@ -310,7 +354,11 @@ export const notes: Record<string, Reading> = {
         "Notification delivery"
       ]
     ],
-    "label": "How to read the case"
+    "label": "Measurement notes",
+    "source": [
+      "https://support.google.com/analytics/answer/9670133?hl=en",
+      "Google Analytics · comparing cohorts"
+    ]
   },
   "/case-study/funnel-dropoff-ux-optimization": {
     "heading": "Which step should the team fix first?",
@@ -325,7 +373,11 @@ export const notes: Record<string, Reading> = {
         "Simplifying a choice"
       ]
     ],
-    "label": "How to read the case"
+    "label": "Measurement notes",
+    "source": [
+      "https://www.gov.uk/service-manual/measuring-success/measuring-completion-rate",
+      "GOV.UK · measuring task completion"
+    ]
   },
   "/case-study/zero-cost-growth-engine": {
     "heading": "Where the cost goes when paid media stops",
@@ -340,7 +392,11 @@ export const notes: Record<string, Reading> = {
         "Growth loops"
       ]
     ],
-    "label": "Illustrative example"
+    "label": "Measurement notes",
+    "source": [
+      "https://developers.google.com/search/docs/monitor-debug/search-console-start",
+      "Google Search · measuring search performance"
+    ]
   },
   "/case-study/cab-fare-comparison-engine": {
     "heading": "What if the lower fare has expired?",
@@ -355,7 +411,11 @@ export const notes: Record<string, Reading> = {
         "Marketplace consulting"
       ]
     ],
-    "label": "How to read the case"
+    "label": "Measurement notes",
+    "source": [
+      "https://www.nngroup.com/articles/usability-testing-101/",
+      "Nielsen Norman Group · usability testing"
+    ]
   },
   "/case-study/comparison-platform-india": {
     "heading": "How to review a comparison table",
@@ -370,7 +430,11 @@ export const notes: Record<string, Reading> = {
         "Remittance comparisons"
       ]
     ],
-    "label": "How to read the case"
+    "label": "Measurement notes",
+    "source": [
+      "https://www.nngroup.com/articles/usability-testing-101/",
+      "Nielsen Norman Group · usability testing"
+    ]
   },
   "/case-study/scalable-notification-system": {
     "heading": "Preventing a duplicate notification",
@@ -385,7 +449,11 @@ export const notes: Record<string, Reading> = {
         "Repeat-use growth loop"
       ]
     ],
-    "label": "How to read the case"
+    "label": "Measurement notes",
+    "source": [
+      "https://developer.android.com/develop/ui/views/notifications/notification-permission",
+      "Android · notification permission"
+    ]
   },
   "/case-study/finance-calculator-app-retention": {
     "heading": "What counts as a return to a calculator?",
@@ -400,7 +468,11 @@ export const notes: Record<string, Reading> = {
         "Calculate retention and churn"
       ]
     ],
-    "label": "How to read the case"
+    "label": "Measurement notes",
+    "source": [
+      "https://support.google.com/analytics/answer/9670133?hl=en",
+      "Google Analytics · comparing cohorts"
+    ]
   },
   "/case-study/mvp-in-7-days": {
     "heading": "Minimum viable product in seven days",
@@ -415,7 +487,11 @@ export const notes: Record<string, Reading> = {
         "Product strategy framework"
       ]
     ],
-    "label": "How to read the case"
+    "label": "Measurement notes",
+    "source": [
+      "https://www.nngroup.com/articles/usability-testing-101/",
+      "Nielsen Norman Group · usability testing"
+    ]
   },
   "/case-study/ux-redesign-conversion-28": {
     "heading": "Reading a relative conversion lift",
@@ -430,7 +506,11 @@ export const notes: Record<string, Reading> = {
         "Plan an A/B test"
       ]
     ],
-    "label": "Illustrative example"
+    "label": "Measurement notes",
+    "source": [
+      "https://firebase.google.com/docs/ab-testing/abtest-config",
+      "Firebase · setting up a controlled experiment"
+    ]
   },
   "/case-study/fintech-trust-ui-patterns": {
     "heading": "Designing the uncertain payment state",
@@ -449,7 +529,7 @@ export const notes: Record<string, Reading> = {
       "https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html",
       "W3C · identifying form errors"
     ],
-    "label": "How to read the case"
+    "label": "Measurement notes"
   },
   "/case-study/microcopy-ctr-increase": {
     "heading": "A microcopy test with an observable outcome",
@@ -468,7 +548,7 @@ export const notes: Record<string, Reading> = {
       "https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html",
       "W3C · identifying form errors"
     ],
-    "label": "How to read the case"
+    "label": "Measurement notes"
   },
   "/case-study/reduce-cognitive-load": {
     "heading": "How much comparison detail should stay visible?",
@@ -487,7 +567,7 @@ export const notes: Record<string, Reading> = {
       "https://www.nngroup.com/articles/which-ux-research-methods/",
       "Nielsen Norman Group · choosing a research method"
     ],
-    "label": "How to read the case"
+    "label": "Measurement notes"
   },
   "/case-study/seo-0-to-100k": {
     "heading": "What the 100K figure measures",
@@ -506,7 +586,7 @@ export const notes: Record<string, Reading> = {
       "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
       "Google Search Central · useful, reliable content"
     ],
-    "label": "How to read the case"
+    "label": "Measurement notes"
   },
   "/case-study/seo-moat-remittance": {
     "heading": "A remittance comparison that answers the query",
@@ -525,7 +605,7 @@ export const notes: Record<string, Reading> = {
       "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
       "Google Search Central · useful, reliable content"
     ],
-    "label": "Illustrative example"
+    "label": "Measurement notes"
   },
   "/case-study/rank-1-fintech-keywords": {
     "heading": "How to check a fintech keyword result",
@@ -544,7 +624,7 @@ export const notes: Record<string, Reading> = {
       "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
       "Google Search Central · useful, reliable content"
     ],
-    "label": "How to read the case"
+    "label": "Measurement notes"
   },
   "/case-study/programmatic-seo-calculators": {
     "heading": "What a useful calculator page changes",
@@ -567,7 +647,7 @@ export const notes: Record<string, Reading> = {
       "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
       "Google Search Central · useful, reliable content"
     ],
-    "label": "How to read the case"
+    "label": "Measurement notes"
   },
   "/case-study/ai-recommendation-engine": {
     "heading": "When a recommendation should disappear",
@@ -586,7 +666,7 @@ export const notes: Record<string, Reading> = {
       "https://developers.google.com/machine-learning/guides/rules-of-ml",
       "Google · rules of machine learning"
     ],
-    "label": "How to read the case"
+    "label": "Measurement notes"
   },
   "/case-study/ml-ux-growth-3x-conversion": {
     "heading": "Separating the contributions to a conversion result",
@@ -609,6 +689,6 @@ export const notes: Record<string, Reading> = {
       "https://developers.google.com/machine-learning/guides/rules-of-ml",
       "Google · rules of machine learning"
     ],
-    "label": "How to read the case"
+    "label": "Measurement notes"
   },
 };

@@ -44,13 +44,17 @@ export default function Home() {
           <div className="grid md:grid-cols-3 gap-6">
             {[
               ["Fintech onboarding","Payment completion rose from 39% to 71% in the insurance funnel.","fintech-product-consultant"],
-              ["Consumer app growth","CarInfo grew from 3.8M to 45M+ monthly active users.","consumer-app-growth-consultant"],
+              ["Consumer app growth","At CarInfo our team grew daily active users from about 350K to 1.2M+. Monthly active users grew separately from 3.8M to 45M+.","consumer-app-growth-consultant"],
               ["Product monetisation","Blended acquisition cost fell from ₹340 to ₹238 in the CAC case.","product-monetisation-consultant"],
             ].map(([name,proof,slug])=><div key={slug} className="border-t py-4">
               <Link className="text-lg text-primary font-semibold hover:underline" href={"/consulting/"+slug}>{name} →</Link>
               <p className="text-muted-foreground mt-2">{proof}</p></div>)}
           </div>
           <Link className="text-primary underline" href="/work">Compare consulting packages and fees</Link>
+          <p className="mt-4 text-sm text-muted-foreground">These are self-reported team outcomes. Read the{" "}
+            <Link className="text-primary underline" href="/work/carinfo">CarInfo growth story</Link> or{" "}
+            <Link className="text-primary underline" href="/about-yogesh-yadav">check my role and measurement notes</Link>.
+          </p>
         </section>
         <Suspense fallback={<SectionLoader />}>
           <TrustStack />
