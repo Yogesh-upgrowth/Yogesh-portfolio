@@ -114,6 +114,12 @@ export default function BenchmarkPage() {
                   </div>;
                 })}
               </dl>
+              {day === "1" && (
+                <div className="mb-4">
+                  <h3 className="font-bold mb-1">Why a bank app can beat Day 1 and trail Day 30</h3>
+                  <p>For an illustrative cohort of 10,000 installs, 3,100 users returning on Day 1 gives 31%. If 550 return on Day 30, retention is 5.5%. Against the figures above, the gaps are +3 and −1.5 percentage points. Split early returns into verification retries and completed tasks. A retry can increase opens while the customer is still blocked.</p>
+                </div>
+              )}
               <p>A weekly return can include any day in that week. Exact-day retention counts only the specified day. For a lending product, measure repayment when due separately from opening the app.</p>
             </section>}
           <ReadingNote note={notes[path]} />

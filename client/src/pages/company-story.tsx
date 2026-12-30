@@ -303,7 +303,7 @@ export default function CompanyStoryPage() {
             <main id="main-content" className="flex-1 min-w-0" style={{ fontSize: "17px", lineHeight: "1.9" }}>
               {slug === "carinfo" && (
                 <section className="mb-8 p-5 border border-border rounded-2xl" aria-labelledby="active-window">
-                  <h2 id="active-window" className="font-serif text-2xl font-bold mb-3">What did the CarInfo team grow?</h2>
+                  <h2 id="active-window" className="font-serif text-2xl font-bold mb-3">How many daily and monthly users did CarInfo reach?</h2>
                   <p>As Senior Product Manager at CarInfo, I worked on how drivers found the app, completed their first vehicle check and returned. These are the team results I report for that work.</p>
                   <table className="w-full text-left text-sm sm:text-base my-5">
                     <caption className="sr-only">CarInfo user counts by measurement window</caption>
@@ -313,6 +313,14 @@ export default function CompanyStoryPage() {
                       <tr className="border-t"><th scope="row" className="py-3">Monthly (MAU)</th><td>3.8M</td><td>45M+</td></tr>
                     </tbody>
                   </table>
+                  <h3 className="text-lg font-bold mb-2">Which figures can a reader verify?</h3>
+                  <p className="mb-3">
+                    <a className="text-primary underline" href="https://www.carinfo.app/insurance/">CarInfo’s insurance page</a>{" "}
+                    reports 10 lakh or more daily active users. In his{" "}
+                    <a className="text-primary underline" href="https://sahilkapoor.com/carinfo/">account of building CarInfo</a>,
+                    co-founder Sahil Kapoor describes one million daily users and around ten million monthly users.
+                    Those accounts support the million-daily-user milestone. Neither gives matching dates for the figures in my table or attributes growth to me personally.
+                  </p>
                   <p className="text-sm text-muted-foreground">I report the daily figure on <a href="https://topmate.io/pmyogesh" rel="me" className="underline">Topmate</a>. The <Link href="/case-study/carinfo-45m-mau" className="underline">monthly case study</Link> covers a separate measure. I have not published matched dates or underlying logs. These self-reported totals cannot establish a daily-to-monthly ratio or isolate the effect of a single release.</p>
                 </section>
               )}

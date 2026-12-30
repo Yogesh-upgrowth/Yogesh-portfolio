@@ -9,7 +9,7 @@ type Guide = {
 
 const offers: Record<string, Guide> = {
   "fintech-product-consultant": {
-    summary: "I’m Yogesh Yadav. I help Indian lending and insurance teams find where applicants get stuck between consent, verification, approval and first payment. A product review gives you a prioritised drop-off analysis, an event map and a recovery test.",
+    summary: "I’m Yogesh Yadav. I audit KYC drop-off and payment conversion for Indian lending and insurance apps. At Loanwiser, I worked on routing applications to lenders. I trace a lost application from consent through verification and approval to first payment, then identify the team responsible and the first test to run.",
     questions: [
       ["How can I tell whether KYC abandonment is recoverable?", "Group unique applicants by the last verification outcome. Separate document errors and provider timeouts from pending manual reviews and eligibility decisions. Inspect the recovery rate among timed-out applicants before redesigning the entire form."],
       ["What should we check when payment success falls?", "Reconcile one order across payment attempts, provider callbacks and the final order state. If the provider reports success but the app shows pending, check reconciliation before changing the pay button. A security, statutory or compliance audit requires a qualified specialist."],
@@ -18,7 +18,7 @@ const offers: Record<string, Guide> = {
     proof: ["/work/loanwiser", "How Loanwiser routed applications to lenders"],
   },
   "consumer-app-growth-consultant": {
-    summary: "I’m Yogesh Yadav. I help consumer app teams identify the first action that predicts repeat use and design an experiment around it. At CarInfo, our team grew daily active users from about 350K to 1.2M+. We separately recorded monthly growth from 3.8M to 45M+. These are self-reported team outcomes.",
+    summary: "I’m Yogesh Yadav. I work with consumer apps in India on retention, activation and insurance cross-sell. I identify the first completed task that predicts repeat use and design an experiment around it. At CarInfo, our team grew daily active users from about 350K to 1.2M+. We separately recorded monthly growth from 3.8M to 45M+. These are self-reported team outcomes.",
     questions: [
       ["Should we hire a retention consultant or a full-time growth lead?", "Choose a diagnostic when your team can ship changes but disagrees on the cause of churn. Hire an owner when the missing work is ongoing experiment delivery, release planning and coordination across teams."],
       ["What makes a return visit valuable?", "Select a completed task, such as retrieving a saved vehicle or renewing a policy. Compare repeat completion by signup week and acquisition source. Exclude repeated opens caused by a failed transaction."],
@@ -27,7 +27,7 @@ const offers: Record<string, Guide> = {
     proof: ["/work/carinfo", "CarInfo daily and monthly activity, with measurement notes"],
   },
   "product-monetisation-consultant": {
-    summary: "I’m Yogesh Yadav. I help teams earning too little from a popular app compare advertising, subscriptions and partner offers using contribution per active user after refunds and lost renewals.",
+    summary: "I’m Yogesh Yadav. I help high-traffic free apps in India compare advertising, subscriptions and partner offers using contribution per active user after refunds and lost renewals.",
     questions: [
       ["How should a free app choose a revenue model?", "Ad inventory needs frequent sessions. Subscriptions need repeated value that users can recognise in advance. A partner offer suits an occasional task with clear purchase intent. Test the least disruptive option first."],
       ["When should we stop a paywall experiment?", "Follow the same eligible cohorts through renewal. Count reversals, support costs and retained customers as well as first purchases. Stop if incremental contribution turns negative or an agreed retention floor is breached."],
@@ -64,6 +64,18 @@ const inspect = [
   "Check the payment window and reconcile successful provider events against the order state. Separate pending payments from abandoned ones.",
 ];
 
+// Export only locally validated aggregate counts and fixed labels.
+function auditCsv(values: number[]) {
+  const rows = [["From", "To", "Started", "Reached", "Lost", "Step conversion (%)", "First check"]];
+  for (let i = 1; i < steps.length; i++) {
+    const from = values[i - 1], to = values[i];
+    rows.push([steps[i - 1], steps[i], String(from), String(to), String(from - to),
+      from ? (100 * to / from).toFixed(2) : "", inspect[i - 1]]);
+  }
+  const text = rows.map(row => row.map(cell => '"' + cell.replace(/"/g, '""') + '"').join(",")).join("\r\n");
+  return "data:text/csv;charset=utf-8," + encodeURIComponent("\uFEFF" + text);
+}
+
 export function LendingFunnel() {
   const [counts, setCounts] = useState(initial);
   const values = counts.map(Number);
@@ -72,8 +84,8 @@ export function LendingFunnel() {
   const losses = values.slice(1).map((v, i) => values[i] - v);
   const max = Math.max(...losses);
   return <section className="my-8 rounded-2xl border border-border bg-muted/30 p-5 sm:p-7" data-funnel="">
-    <h2 className="font-serif font-bold text-2xl mb-3">Where do lending applicants drop out?</h2>
-    <p id="funnel-help">Replace the example with counts of unique applicants from one week. Use the same seven-day follow-up window for everyone. Each step must be a subset of the previous step. The calculation runs in your browser.</p>
+    <h2 className="font-serif font-bold text-2xl mb-3">Indian fintech funnel audit example</h2>
+    <p id="funnel-help">Where do lending applicants drop out? Replace the example with counts of unique applicants from one week. Use the same seven-day follow-up window for everyone. Each step must be a subset of the previous step. The calculation runs in your browser.</p>
     <div className="grid grid-cols-2 md:grid-cols-5 gap-3 my-5">
       {steps.map((s, i) => <label key={s} className="flex flex-col justify-end gap-2 text-sm font-semibold">
         {s}
@@ -94,8 +106,45 @@ export function LendingFunnel() {
           </div>)}
       </>}
     </div>
-    <button type="button" className="mt-4 text-primary font-medium underline" onClick={()=>setCounts(initial)}>Reset example</button>
+    <div className="mt-4 flex flex-wrap gap-4 items-center">
+      <button type="button" className="text-primary underline" onClick={()=>setCounts(initial)}>Reset example</button>
+      {valid && <a href={auditCsv(values)} download="lending-funnel-audit.csv" className="text-primary underline font-semibold">
+        Download the four checks and counts (CSV)
+      </a>}
+    </div>
   </section>;
+}
+
+function ReviewExample({ slug }: { slug: string }) {
+  if (slug === "fintech-product-consultant") return (
+    <section className="mt-7" data-audit-example="">
+      <h2 className="font-serif text-2xl font-bold mb-3">How many failed payments actually cost an order?</h2>
+      <p>Consider an illustrative insurance checkout with 100 orders. Each has one initial payment attempt. Eighty succeed immediately and 20 fail. Of those 20, twelve customers try once more and ten succeed.</p>
+      <dl className="grid gap-3 sm:grid-cols-3 my-4">
+        <div className="rounded-xl border p-4"><dt>Failed attempts</dt><dd className="text-xl font-bold">22 of 112</dd><dd>20 initial + 2 retries</dd></div>
+        <div className="rounded-xl border p-4"><dt>Paid orders</dt><dd className="text-xl font-bold">90 of 100</dd><dd>80 initial + 10 recovered</dd></div>
+        <div className="rounded-xl border p-4"><dt>Unpaid orders</dt><dd className="text-xl font-bold">10 of 100</dd><dd>8 left + 2 failed twice</dd></div>
+      </dl>
+      <p>First reconcile the order ID, every payment attempt and the policy record. Ask operations to investigate a captured payment without an issued policy. Count each recovered order once. A payment conversion review covers this customer journey. A formal compliance or security opinion requires a qualified auditor.</p>
+      <p className="mt-3 text-sm"><a className="underline text-primary" href="https://razorpay.com/docs/webhooks/payments">Razorpay’s payment event definitions</a>{" · "}
+        <Link className="underline text-primary" href="/case-study/insurance-funnel-1200-growth">Insurance checkout case study</Link></p>
+    </section>
+  );
+  if (slug === "consumer-app-growth-consultant") return (
+    <section className="mt-7" data-audit-example="">
+      <h2 className="font-serif text-2xl font-bold mb-3">Would you keep an insurance offer if fewer drivers returned?</h2>
+      <p>Imagine two randomly assigned groups of 1,000 drivers who completed a vehicle check. With the current offer, 20 bought a policy and 300 completed another vehicle task within 30 days. With a more prominent offer, 30 bought and 270 returned.</p>
+      <p className="mt-3">That’s 10 extra policies alongside 30 fewer returning drivers. If the team agreed to tolerate at most a one percentage point drop in repeat use, the observed three-point decline warrants a pause. Check uncertainty, cancellations and opt-outs before expanding. This example illustrates the decision rule. The <Link href="/case-study/insurance-cta-2x-growth" className="text-primary underline">CarInfo button test</Link> measured clicks and cannot establish a retention effect.</p>
+    </section>
+  );
+  if (slug === "product-monetisation-consultant") return (
+    <section className="mt-7" data-audit-example="">
+      <h2 className="font-serif text-2xl font-bold mb-3">Should a free app add more ads or sell a subscription?</h2>
+      <p>Suppose 100,000 monthly users see one million paid ad impressions at ₹60 net per thousand. The ads contribute ₹60,000 a month. A subscription contributing ₹100 per paying user after fees and refunds needs 600 paying users, or 0.6% of the audience, to match that amount if it replaces all ads.</p>
+      <p className="mt-3">For an optional ad-free tier, subtract only the ads those subscribers would have seen. Compare contribution per eligible user over the same 30 days and check renewal and repeat use before rollout. These are illustrative costs and rates.</p>
+    </section>
+  );
+  return null;
 }
 
 export function ConsultingReview({slug}: {slug:string}) {
@@ -109,5 +158,6 @@ export function ConsultingReview({slug}: {slug:string}) {
         <summary className="cursor-pointer font-semibold">{q}</summary>
         <p className="mt-3 leading-relaxed">{a}</p>
       </details>)}</div>
+    <ReviewExample slug={slug} />
   </section>;
 }
