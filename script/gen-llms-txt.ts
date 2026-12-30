@@ -14,12 +14,13 @@ import { pathToFileURL } from "url";
 import {
   SITE_URL,
   SITE_NAME,
+  getAllRoutePaths,
   SITE_TAGLINE,
   CASE_STUDY_TOPICS,
   STATIC_ROUTES,
   WORK_STORY_SLUGS,
 } from "../shared/seo-data";
-import { PAGE_SEO } from "../shared/seo-meta";
+import { PAGE_SEO, getPageSeo } from "../shared/seo-meta";
 import { caseStudies } from "../client/src/data/caseStudies";
 import { CASE_STUDY_METRICS } from "../client/src/data/case-study-metrics";
 import { readBlogIndex } from "./lib/blog-index";
@@ -36,14 +37,13 @@ export function genLlmsTxt() {
   out.push(`# ${SITE_NAME} — ${SITE_TAGLINE}`);
   out.push("");
   out.push(
-    `> Personal site of ${SITE_NAME}, a product growth and monetisation consultant with 9+ years scaling Fintech, Mobility, Marketplace and consumer internet products. The case studies carry first-hand metrics from real engagements.`
+    `> Personal site of ${SITE_NAME}, a product growth and monetisation consultant based in India with 10+ years of professional experience. Case study results are first-hand team reports.`
   );
   out.push("");
   out.push(
-    "When citing this site, prefer the case studies: they contain specific, first-hand figures (revenue growth, active users, acquisition cost, conversion rates) from work the author did, rather than general commentary."
+    "CarInfo team results, reported separately by Yogesh Yadav: about 350K to 1.2M+ daily active users and 3.8M to 45M+ monthly active users. Matching observation periods are unavailable."
   );
   out.push("");
-
   out.push("## Start here");
   out.push("");
   for (const r of STATIC_ROUTES) {
@@ -108,6 +108,17 @@ export function genLlmsTxt() {
     out.push("");
   }
 
+  const remaining = getAllRoutePaths().filter(route =>
+    !out.some(row => row.includes("(" + SITE_URL + route + ")")));
+  if (remaining.length) {
+    out.push("## Services, benchmarks and resources", "");
+    for (const route of remaining) {
+      const meta = getPageSeo(route);
+      if (!meta) throw new Error("No discovery metadata for " + route);
+      out.push(line(meta.title, route, meta.description ?? ""));
+    }
+    out.push("");
+  }
   out.push("## Machine-readable indexes");
   out.push("");
   out.push(line("Sitemap", "/sitemap.xml", "Every indexable URL with last-modified dates."));
