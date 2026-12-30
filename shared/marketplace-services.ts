@@ -60,7 +60,7 @@ export const MARKETPLACE_SERVICES: MarketplaceService[] = [
   {
     name: "PRDs, specs & product documentation",
     category: "Technical Writing / Product",
-    evidence: "Nine years writing product specs across fintech, mobility and multi-product teams",
+    evidence: "Experience writing product specs across fintech, mobility and multi-product teams",
     evidenceUrl: "https://pmyogesh.com/blog/writing-effective-prds-guide",
     entryPrice: "$99 / ₹8,000 per PRD",
     corePrice: "$75 / ₹6,000 per hour",
