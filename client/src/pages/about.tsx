@@ -15,6 +15,7 @@ import {
   personSchema,
   breadcrumbSchema,
   getModifiedDate,
+  getModifiedTimestamp,
   LINKEDIN_URL,
   CONTACT_EMAIL,
   PERSON_ID,
@@ -85,7 +86,7 @@ export default function About() {
     "@id": `${SITE_URL}${ABOUT_PATH}#profilepage`,
     url: `${SITE_URL}${ABOUT_PATH}`,
     name: meta.title,
-    dateModified: getModifiedDate(ABOUT_PATH),
+    dateModified: getModifiedTimestamp(ABOUT_PATH),
     mainEntity: { "@id": PERSON_ID },
     isPartOf: { "@id": `${SITE_URL}/#website` },
   };
