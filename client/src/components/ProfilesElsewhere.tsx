@@ -21,8 +21,7 @@ export default function ProfilesElsewhere() {
         Profiles elsewhere
       </h2>
       <p className="text-muted-foreground mb-6">
-        The same person, on the platforms where this work gets commissioned.
-        Listed here so they can be checked rather than taken on trust.
+        Check my roles and background on these public profiles.
       </p>
       <ul className="grid gap-x-8 gap-y-2 sm:grid-cols-2">
         {LIVE_PUBLIC_PROFILES.map((p) => (
