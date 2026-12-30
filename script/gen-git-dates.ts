@@ -57,6 +57,7 @@ function caseStudySourceMap(): Record<string, string> {
 function blogSourceMap(): Record<string, string> {
   const files = [
     "blog-content.ts",
+    "blog-content-core.ts",
     "blog-content-pm-fundamentals.ts",
     "blog-content-pm-strategy.ts",
     "blog-content-data-driven.ts",
