@@ -25,10 +25,16 @@ export const CONTACT_EMAIL = "yogesh.productmanager@gmail.com";
  */
 export const SAME_AS = [LINKEDIN_URL, ...profileSameAs()];
 
+/** Keep the source commit's time and offset for ProfilePage.dateModified. */
+export function getModifiedTimestamp(path: string): string | undefined {
+  const iso = (gitDates as Record<string, string>)[path];
+  return iso && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})$/.test(iso)
+    && Number.isFinite(Date.parse(iso)) ? iso : undefined;
+}
+
 /** The git commit date (YYYY-MM-DD) of a route's source file, if known. */
 export function getModifiedDate(path: string): string | undefined {
-  const iso = (gitDates as Record<string, string>)[path];
-  return iso ? iso.slice(0, 10) : undefined;
+  return (gitDates as Record<string, string>)[path]?.slice(0, 10);
 }
 
 interface SeoProps {
@@ -217,7 +223,7 @@ export function profilePageSchema() {
     "@id": `${SITE_URL}/#profilepage`,
     url: `${SITE_URL}/`,
     name: "Yogesh Yadav — Product Growth & Monetisation Consultant",
-    dateModified: getModifiedDate("/"),
+    dateModified: getModifiedTimestamp("/"),
     mainEntity: { "@id": PERSON_ID },
     isPartOf: { "@id": `${SITE_URL}/#website` },
   };
