@@ -1,3 +1,5 @@
+import { ReadingNote } from "./ReadingNote";
+import { notes } from "./CoreNotes";
 import { Link } from "wouter";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -64,14 +66,14 @@ export default function BenchmarksIndex() {
                   })}</tr>)}</tbody>
             </table>
             <Link className="text-primary underline" href="/tools/retention-rate-calculator">Calculate retention for your app →</Link>
-            <p className="text-muted-foreground">{disputed} categories below have more than one observation. Check each source’s method before comparing them.</p>
+            <p className="text-muted-foreground">{disputed} comparisons below have multiple observations. Check each source’s method before comparing them.</p>
             <p className="text-sm text-muted-foreground">
               Currently {datapoints} datapoints across {routes.length} pages.
-              Figures marked as taken from a publisher&rsquo;s summary have not
-              been read against the primary report.
+              Figures were checked against the linked publications in December 2026. Source populations and observation windows differ.
             </p>
           </div>
 
+          <ReadingNote note={notes["/benchmarks"]} />
           {METRICS.map((metric) => {
             const cells = INDUSTRIES.filter((i) => DATA[`${metric.slug}/${i.slug}`]?.length);
             if (!cells.length) return null;
@@ -93,7 +95,7 @@ export default function BenchmarksIndex() {
                           {industry.name}
                         </Link>
                         <span className="font-bold tabular-nums">
-                          {points.map(p=>[fmt(p), p.basis].filter(Boolean).join(" ")).join(" · ")}
+                          {points.map(p=>[fmt(p), p.measure].filter(Boolean).join(" ")).join(" · ")}
                         </span>
                       </li>
                     );

@@ -1,3 +1,5 @@
+import { ReadingNote } from "./ReadingNote";
+import { notes } from "./StudyNotes";
 import { useEffect, useState, lazy, Suspense } from "react";
 import { Link, useParams } from "wouter";
 import Navbar from "@/components/layout/Navbar";
@@ -309,7 +311,8 @@ export default function CompanyStoryPage() {
                 <StoryContent />
               </Suspense>
 
-              {/* Bottom CTA */}
+              <ReadingNote note={notes["/work/"+slug]} />
+          {/* Bottom CTA */}
               <div className="mt-20 pt-10 border-t border-border">
                 <div className="rounded-3xl bg-foreground p-8 md:p-12 text-center relative overflow-hidden">
                   <div className="absolute inset-0 pointer-events-none"

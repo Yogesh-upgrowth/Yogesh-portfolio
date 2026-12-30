@@ -1,0 +1,614 @@
+import type { Reading } from "./ReadingNote";
+
+export const notes: Record<string, Reading> = {
+  "/work/loanwiser": {
+    "heading": "Follow one application through the lender handoff",
+    "body": "Start with a unique application. Record when eligibility was checked, when a lender responded and whether a document had to be requested twice. A second bank submission can add another rejection to the event log for the same person. Count applicants and submission attempts separately before judging a routing change.",
+    "links": [
+      [
+        "/consulting/fintech-product-consultant",
+        "Review a fintech funnel"
+      ],
+      [
+        "/case-study/crm-180k-transactions",
+        "Scaling the CRM"
+      ],
+      [
+        "/about-yogesh-yadav",
+        "About Yogesh Yadav"
+      ]
+    ],
+    "label": "How to read the case"
+  },
+  "/work/carinfo": {
+    "heading": "Separate audience growth from insurance growth",
+    "body": "A driver may check a vehicle repeatedly but buy cover only once a year. Deduplicate daily and monthly activity separately. Then follow eligible renewals through quote, payment and issue. A change in renewal season can move purchases even when the share of eligible drivers buying stays flat.",
+    "links": [
+      [
+        "/case-study/carinfo-45m-mau",
+        "How CarInfo grew monthly usage"
+      ],
+      [
+        "/case-study/insurance-funnel-1200-growth",
+        "Insurance checkout results"
+      ],
+      [
+        "/case-study/user-acquisition-cac-30",
+        "Reducing acquisition cost"
+      ]
+    ],
+    "label": "How to read the case"
+  },
+  "/work/knipex": {
+    "heading": "How to test a distribution assumption in India",
+    "body": "A useful field question is “What did you use the last time this job came up?” Follow it with where the buyer found the tool and who approved the cost. A buyer who has never seen a demonstration has a different objection from one who has tried the grip and rejected the price.",
+    "links": [
+      [
+        "/blog/research-beyond-surveys",
+        "User research methods"
+      ],
+      [
+        "/blog/how-to-build-winning-product-strategy",
+        "Product strategy framework"
+      ]
+    ],
+    "label": "How to read the case"
+  },
+  "/work/upgrowth": {
+    "heading": "Decisions across a product portfolio",
+    "body": "A team can own the design of its activation flow while a shared platform owner decides which events all products must record. When comparing results across teams, retain the meaning of activation for each product and the period in which it was measured. One blended percentage hides both differences.",
+    "links": [
+      [
+        "/blog/product-leadership-vs-management",
+        "Product leadership vs management"
+      ],
+      [
+        "/blog/managing-cross-functional-teams",
+        "Cross functional teams"
+      ],
+      [
+        "/blog/data-driven-product-culture",
+        "Data driven product culture"
+      ],
+      [
+        "/about-yogesh-yadav",
+        "About Yogesh Yadav"
+      ]
+    ],
+    "label": "How to read the case"
+  },
+  "/case-study/carinfo-45m-mau": {
+    "heading": "How to reconcile a monthly active user increase",
+    "body": "Separate people active in consecutive months, first-time users and people returning after an absence. A returning driver must appear in only one group. The total should reconcile to the monthly active count. Check whether a change in identification or tracking moved that count before attributing growth to a channel.",
+    "links": [
+      [
+        "/work/carinfo",
+        "CarInfo growth story"
+      ],
+      [
+        "/blog/metrics-that-matter-product-managers",
+        "Product metrics"
+      ],
+      [
+        "/about-yogesh-yadav",
+        "About Yogesh Yadav"
+      ]
+    ],
+    "label": "How to read the case"
+  },
+  "/case-study/insurance-funnel-1200-growth": {
+    "heading": "Reading the insurance payment result",
+    "body": "Moving from 39 to 71 completed payments for every 100 eligible starts is a 32 percentage point gain, or about 82% relative growth. It cannot explain the full revenue change alone. Compare the number reaching payment, the number of policies actually issued and the amount per policy in the same period.",
+    "links": [
+      [
+        "/blog/funnel-analysis-product-managers",
+        "Conversion rate calculator"
+      ],
+      [
+        "/consulting/fintech-product-consultant",
+        "Review a fintech funnel"
+      ],
+      [
+        "/work/carinfo",
+        "CarInfo growth story"
+      ]
+    ],
+    "source": [
+      "https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service",
+      "GOV.UK · setting performance metrics"
+    ],
+    "label": "How to read the case"
+  },
+  "/case-study/crm-180k-transactions": {
+    "heading": "Why 180,000 transactions is not a load test",
+    "body": "A monthly total hides month-end spikes. Replay a burst of incoming records, stop one worker, then replay the same batch. Each transaction should appear once in the ledger and the report should reconcile after the queue drains. Measure the oldest pending record alongside throughput.",
+    "links": [
+      [
+        "/blog/what-makes-product-scalable",
+        "Product scalability"
+      ],
+      [
+        "/case-studies/product",
+        "Scaling case studies"
+      ]
+    ],
+    "label": "How to read the case"
+  },
+  "/case-study/user-acquisition-cac-30": {
+    "heading": "Check the cost per retained buyer",
+    "body": "Imagine paying ₹100,000 for 1,000 customers, then ₹70,000 for another 1,000. CAC falls 30%. If only 350 of the second group return against 500 of the first, both groups cost ₹200 per retained customer. Keep the same return window before reallocating spend.",
+    "links": [
+      [
+        "/tools/customer-acquisition-cost-calculator",
+        "Compare acquisition costs"
+      ],
+      [
+        "/blog/reduce-customer-acquisition-cost",
+        "Reduce customer acquisition cost"
+      ],
+      [
+        "/case-studies/growth",
+        "Growth case studies"
+      ]
+    ],
+    "label": "Illustrative example"
+  },
+  "/case-study/ml-insurance-prediction": {
+    "heading": "When to act on an insurance purchase score",
+    "body": "Freeze inputs before the offer appears. A completed payment after the offer would leak the answer into training. At a fixed number of placements, compare policies issued under scoring with the same number under a renewal-date rule. Check complaints from people repeatedly shown an irrelevant offer.",
+    "links": [
+      [
+        "/case-study/real-time-intent-scoring-engine",
+        "Real-time intent scoring"
+      ],
+      [
+        "/case-studies/machine-learning",
+        "Machine learning cases"
+      ]
+    ],
+    "source": [
+      "https://developers.google.com/machine-learning/guides/rules-of-ml",
+      "Google · rules of machine learning"
+    ],
+    "label": "How to read the case"
+  },
+  "/case-study/predict-high-ltv-users-ml": {
+    "heading": "Testing a lifetime value prediction",
+    "body": "Sort a completed cohort into five bands using only the signals available during the first week. Compare predicted and realised margin after the same follow-up interval. A model can rank the bands correctly while overstating the money available for acquisition in every band.",
+    "links": [
+      [
+        "/tools/customer-lifetime-value-calculator",
+        "Calculate customer lifetime value"
+      ],
+      [
+        "/case-study/ml-reduce-cac-segmentation",
+        "Acquisition segmentation"
+      ]
+    ],
+    "source": [
+      "https://developers.google.com/machine-learning/guides/rules-of-ml",
+      "Google · rules of machine learning"
+    ],
+    "label": "How to read the case"
+  },
+  "/case-study/real-time-intent-scoring-engine": {
+    "heading": "When an intent signal expires",
+    "body": "An abandoned quote can justify a reminder. If payment succeeds before dispatch, the completed transaction must cancel that reminder. Test delayed events and an unavailable scoring service together. The safe fallback is to suppress the prompt until the transaction state is clear.",
+    "links": [
+      [
+        "/case-study/scalable-notification-system",
+        "Notification delivery"
+      ],
+      [
+        "/case-study/ml-insurance-prediction",
+        "Insurance purchase prediction"
+      ]
+    ],
+    "source": [
+      "https://developers.google.com/machine-learning/guides/rules-of-ml",
+      "Google · rules of machine learning"
+    ],
+    "label": "How to read the case"
+  },
+  "/case-study/ml-reduce-cac-segmentation": {
+    "heading": "Budget savings versus better targeting",
+    "body": "Hold spend constant for a small comparison group. Measure what share of its customers are still profitable after the refund window closes. A smaller budget alone can reduce total cost while leaving the cost of acquiring a profitable user unchanged.",
+    "links": [
+      [
+        "/case-study/user-acquisition-cac-30",
+        "Reducing acquisition cost"
+      ],
+      [
+        "/case-study/predict-high-ltv-users-ml",
+        "Predicting customer value"
+      ]
+    ],
+    "source": [
+      "https://developers.google.com/machine-learning/guides/rules-of-ml",
+      "Google · rules of machine learning"
+    ],
+    "label": "How to read the case"
+  },
+  "/case-study/predict-user-dropoff-churn-model": {
+    "heading": "Separate prediction from prevention",
+    "body": "For a weekly product, define the future absence you are predicting before choosing a threshold. Randomly hold out some high-risk users. If 30 of 100 contacted users and 25 of 100 untreated users return, the observed difference is five points. A response by itself does not tell you whether the reminder helped.",
+    "links": [
+      [
+        "/blog/product-analytics-improve-retention",
+        "Product analytics"
+      ],
+      [
+        "/blog/ab-testing-product-decisions",
+        "Plan an A/B test"
+      ]
+    ],
+    "source": [
+      "https://developers.google.com/machine-learning/guides/rules-of-ml",
+      "Google · rules of machine learning"
+    ],
+    "label": "How to read the case"
+  },
+  "/case-study/ml-user-clustering-insurance": {
+    "heading": "A useful test for an insurance segment",
+    "body": "A recent quote shopper may need a clearer comparison. Someone returning after a missed renewal may need to confirm what changed. Reassign both groups on a later cohort and measure completed renewals. Retire a segment when it no longer changes the next helpful action.",
+    "links": [
+      [
+        "/case-study/fintech-trust-ui-patterns",
+        "Trust in financial UX"
+      ],
+      [
+        "/case-studies/machine-learning",
+        "Machine learning cases"
+      ]
+    ],
+    "source": [
+      "https://developers.google.com/machine-learning/guides/rules-of-ml",
+      "Google · rules of machine learning"
+    ],
+    "label": "How to read the case"
+  },
+  "/case-study/scaling-moneyratefinder-growth": {
+    "heading": "Where a remittance visit becomes useful",
+    "body": "Count a comparison once the visitor has selected a corridor, entered an amount and seen at least two current offers. Separate that event from an outbound provider click. A high-traffic corridor with stale rates can make a successful search programme look like a poor product.",
+    "links": [
+      [
+        "/case-study/seo-moat-remittance",
+        "Remittance SEO"
+      ],
+      [
+        "/case-study/comparison-platform-india",
+        "Building a comparison platform"
+      ]
+    ],
+    "label": "How to read the case"
+  },
+  "/case-study/insurance-cta-2x-growth": {
+    "heading": "Which clicks deserve credit?",
+    "body": "A button labelled “See my price” should land on a price or make any missing input explicit. Track quotes reached per eligible visitor as well as button clicks. If the second screen loses all of the additional visitors, the apparent gain may reflect a promise the product could not keep.",
+    "links": [
+      [
+        "/case-study/microcopy-ctr-increase",
+        "Testing button copy"
+      ],
+      [
+        "/blog/ab-testing-product-decisions",
+        "Plan an A/B test"
+      ]
+    ],
+    "label": "How to read the case"
+  },
+  "/case-study/growth-loop-repeat-users": {
+    "heading": "Where a repeat-use loop can break",
+    "body": "Trace the original action, saved state and next visit together. A person who taps a reminder and finds an empty result has completed the notification event but missed the useful action. Compare completed second tasks among equally old signup groups.",
+    "links": [
+      [
+        "/blog/growth-loops-product-management",
+        "Growth loops"
+      ],
+      [
+        "/case-study/scalable-notification-system",
+        "Notification delivery"
+      ]
+    ],
+    "label": "How to read the case"
+  },
+  "/case-study/funnel-dropoff-ux-optimization": {
+    "heading": "Which step should the team fix first?",
+    "body": "A loss of 300 from 1,000 entrants is 30%. A later loss of 100 from 150 is about 67%. Recovering a tenth of each loss yields 30 and ten people respectively. Compare expected purchases after the remaining steps before choosing the larger opportunity.",
+    "links": [
+      [
+        "/blog/funnel-analysis-product-managers",
+        "Conversion rate calculator"
+      ],
+      [
+        "/case-study/reduce-cognitive-load",
+        "Simplifying a choice"
+      ]
+    ],
+    "label": "How to read the case"
+  },
+  "/case-study/zero-cost-growth-engine": {
+    "heading": "Where the cost goes when paid media stops",
+    "body": "Allow ₹60,000 for engineering and ₹20,000 for support in an illustrative month. With 400 retained new users the cost is ₹200 each, even with no ad spend. Include the value of maintenance when comparing this route with a paid campaign.",
+    "links": [
+      [
+        "/blog/reduce-customer-acquisition-cost",
+        "Reduce customer acquisition cost"
+      ],
+      [
+        "/blog/growth-loops-product-management",
+        "Growth loops"
+      ]
+    ],
+    "label": "Illustrative example"
+  },
+  "/case-study/cab-fare-comparison-engine": {
+    "heading": "What if the lower fare has expired?",
+    "body": "A quote of ₹240 from ten minutes ago and a fresh quote of ₹265 are different promises. Show the age of each quote. Refresh the older fare before recommending it and let users see the other option if the refresh fails. Check the final booked price against the last displayed price.",
+    "links": [
+      [
+        "/case-study/comparison-platform-india",
+        "Building a comparison platform"
+      ],
+      [
+        "/consulting/marketplace-product-consultant",
+        "Marketplace consulting"
+      ]
+    ],
+    "label": "How to read the case"
+  },
+  "/case-study/comparison-platform-india": {
+    "heading": "How to review a comparison table",
+    "body": "Use the same amount and date for each offer. Show fees, final value and time last checked together. When an offer is unavailable, explain why it is missing. Mark a sponsored placement separately so a reader can reproduce the default sort from the numbers.",
+    "links": [
+      [
+        "/consulting/marketplace-product-consultant",
+        "Marketplace consulting"
+      ],
+      [
+        "/case-study/scaling-moneyratefinder-growth",
+        "Remittance comparisons"
+      ]
+    ],
+    "label": "How to read the case"
+  },
+  "/case-study/scalable-notification-system": {
+    "heading": "Preventing a duplicate notification",
+    "body": "Imagine a worker sends a reminder and loses the acknowledgement. A retry should reuse the same event key. Recheck whether the person already acted or opted out before dispatch. Monitor duplicate sends alongside delivery rate and subscription changes.",
+    "links": [
+      [
+        "/case-study/real-time-intent-scoring-engine",
+        "Real-time intent scoring"
+      ],
+      [
+        "/case-study/growth-loop-repeat-users",
+        "Repeat-use growth loop"
+      ]
+    ],
+    "label": "How to read the case"
+  },
+  "/case-study/finance-calculator-app-retention": {
+    "heading": "What counts as a return to a calculator?",
+    "body": "Separate an edit within one visit from a later visit that changes an assumption. Measure both on the original calculation cohort. A useful return could be someone comparing a new quote a week later. A forced reload in the first session should count once.",
+    "links": [
+      [
+        "/tools/customer-lifetime-value-calculator",
+        "Calculate customer lifetime value"
+      ],
+      [
+        "/tools/retention-rate-calculator",
+        "Calculate retention and churn"
+      ]
+    ],
+    "label": "How to read the case"
+  },
+  "/case-study/mvp-in-7-days": {
+    "heading": "Minimum viable product in seven days",
+    "body": "A sample scope plan puts the risky assumption on day one, a clickable flow on days two and three, instrumentation on day four and observed use on days five and six. Decide on day seven whether repeat visits justify another week. Keep custom dashboards out until the core action has evidence.",
+    "links": [
+      [
+        "/blog/sprint-planning-best-practices",
+        "Sprint planning"
+      ],
+      [
+        "/blog/how-to-build-winning-product-strategy",
+        "Product strategy framework"
+      ]
+    ],
+    "label": "How to read the case"
+  },
+  "/case-study/ux-redesign-conversion-28": {
+    "heading": "Reading a relative conversion lift",
+    "body": "A 28% relative increase would move a hypothetical 5% starting rate to 6.4%, a gain of 1.4 percentage points. Compare mobile and desktop separately using the same entry event. Confirm that a changed mix of devices cannot explain the combined movement.",
+    "links": [
+      [
+        "/case-studies/design",
+        "UX design cases"
+      ],
+      [
+        "/blog/ab-testing-product-decisions",
+        "Plan an A/B test"
+      ]
+    ],
+    "label": "Illustrative example"
+  },
+  "/case-study/fintech-trust-ui-patterns": {
+    "heading": "Designing the uncertain payment state",
+    "body": "A customer who has been debited needs a visible reference, a current status and a safe next action. Keep a second payment unavailable while the first is unresolved. Give a support route when a refresh cannot confirm the outcome. Test whether users can explain what happens next.",
+    "links": [
+      [
+        "/consulting/fintech-product-consultant",
+        "Review a fintech funnel"
+      ],
+      [
+        "/case-study/microcopy-ctr-increase",
+        "Testing button copy"
+      ]
+    ],
+    "source": [
+      "https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html",
+      "W3C · identifying form errors"
+    ],
+    "label": "How to read the case"
+  },
+  "/case-study/microcopy-ctr-increase": {
+    "heading": "A microcopy test with an observable outcome",
+    "body": "“Income” leaves a borrower guessing which amount belongs in the field. “Monthly take-home income in rupees” specifies period, basis and unit when that is what the lender requires. Compare correction rates and completed applications as well as taps on Continue.",
+    "links": [
+      [
+        "/case-study/insurance-cta-2x-growth",
+        "Testing an insurance CTA"
+      ],
+      [
+        "/case-study/fintech-trust-ui-patterns",
+        "Trust in financial UX"
+      ]
+    ],
+    "source": [
+      "https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html",
+      "W3C · identifying form errors"
+    ],
+    "label": "How to read the case"
+  },
+  "/case-study/reduce-cognitive-load": {
+    "heading": "How much comparison detail should stay visible?",
+    "body": "Keep total cost and the meaningful difference between offers in the first view. Move secondary explanations behind a labelled disclosure. Ask a first-time reader to choose an offer and explain the trade-off. A faster choice that misses a fee is a failed simplification.",
+    "links": [
+      [
+        "/blog/user-centric-product-thinking",
+        "User research for product managers"
+      ],
+      [
+        "/case-study/funnel-dropoff-ux-optimization",
+        "Reducing funnel drop-off"
+      ]
+    ],
+    "source": [
+      "https://www.nngroup.com/articles/which-ux-research-methods/",
+      "Nielsen Norman Group · choosing a research method"
+    ],
+    "label": "How to read the case"
+  },
+  "/case-study/seo-0-to-100k": {
+    "heading": "What the 100K figure measures",
+    "body": "The result refers to monthly organic sessions on the project by month 14. A person can start more than one session. To reproduce the comparison, keep the analytics channel definition stable and compare new and established landing pages separately. The public case does not provide an independent traffic export.",
+    "links": [
+      [
+        "/case-studies/seo",
+        "SEO case studies"
+      ],
+      [
+        "/blog/programmatic-seo-guide",
+        "Programmatic seo"
+      ]
+    ],
+    "source": [
+      "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+      "Google Search Central · useful, reliable content"
+    ],
+    "label": "How to read the case"
+  },
+  "/case-study/seo-moat-remittance": {
+    "heading": "A remittance comparison that answers the query",
+    "body": "For a transfer of 1,000 units, a provider charging a fee of 10 before conversion at 83 delivers 82,170. A fee-free provider converting at 82 delivers 82,000. Show when the rates were collected. These are example inputs. Measure corridor comparisons separately from the search sessions that led to them.",
+    "links": [
+      [
+        "/case-studies/seo",
+        "SEO case studies"
+      ],
+      [
+        "/case-study/scaling-moneyratefinder-growth",
+        "Remittance comparisons"
+      ]
+    ],
+    "source": [
+      "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+      "Google Search Central · useful, reliable content"
+    ],
+    "label": "Illustrative example"
+  },
+  "/case-study/rank-1-fintech-keywords": {
+    "heading": "How to check a fintech keyword result",
+    "body": "Filter to one query and one landing page. Compare the same country, device and dates in successive periods. A first-place observation on an insurance comparison cannot establish a permanent national rank. The public account does not include a country-by-device export for independent verification.",
+    "links": [
+      [
+        "/case-studies/seo",
+        "SEO case studies"
+      ],
+      [
+        "/case-study/seo-moat-remittance",
+        "Remittance SEO"
+      ]
+    ],
+    "source": [
+      "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+      "Google Search Central · useful, reliable content"
+    ],
+    "label": "How to read the case"
+  },
+  "/case-study/programmatic-seo-calculators": {
+    "heading": "What a useful calculator page changes",
+    "body": "A customer acquisition worksheet needs spend and new paying customers. A lifetime value worksheet needs margin, purchasing frequency and duration. Each leads to a different budget decision. A second page that changes only a city name while keeping every input and result identical adds no such value.",
+    "links": [
+      [
+        "/tools/customer-acquisition-cost-calculator",
+        "Compare acquisition costs"
+      ],
+      [
+        "/tools/customer-lifetime-value-calculator",
+        "Calculate customer lifetime value"
+      ],
+      [
+        "/blog/programmatic-seo-guide",
+        "Programmatic seo"
+      ]
+    ],
+    "source": [
+      "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+      "Google Search Central · useful, reliable content"
+    ],
+    "label": "How to read the case"
+  },
+  "/case-study/ai-recommendation-engine": {
+    "heading": "When a recommendation should disappear",
+    "body": "Before recommending the next offer, check that it is still available and relevant to the current stage. Someone reviewing an existing quote may need the original terms rather than another product. If the stage is uncertain, let the visitor resume the quote without another prompt.",
+    "links": [
+      [
+        "/case-study/real-time-intent-scoring-engine",
+        "Real-time intent scoring"
+      ],
+      [
+        "/blog/building-ai-first-products",
+        "AI first products"
+      ]
+    ],
+    "source": [
+      "https://developers.google.com/machine-learning/guides/rules-of-ml",
+      "Google · rules of machine learning"
+    ],
+    "label": "How to read the case"
+  },
+  "/case-study/ml-ux-growth-3x-conversion": {
+    "heading": "Separating the contributions to a conversion result",
+    "body": "Compare the old interface, interface change alone, scoring alone and both changes together when traffic allows. Keep eligibility fixed. If the releases overlap without separate groups, report the combined movement. It cannot reliably be assigned to the model or the design in isolation.",
+    "links": [
+      [
+        "/blog/ab-testing-product-decisions",
+        "Plan an A/B test"
+      ],
+      [
+        "/case-study/ai-recommendation-engine",
+        "Financial recommendations"
+      ],
+      [
+        "/case-study/ux-redesign-conversion-28",
+        "Checkout redesign"
+      ]
+    ],
+    "source": [
+      "https://developers.google.com/machine-learning/guides/rules-of-ml",
+      "Google · rules of machine learning"
+    ],
+    "label": "How to read the case"
+  },
+};

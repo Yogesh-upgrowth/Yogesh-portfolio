@@ -135,7 +135,7 @@ export default function UpGrowthStory() {
 
         <p>Priority inflation has costs that are easy to undercount:</p>
 
-        <table className="data-table">
+        <div className="max-w-full min-w-0 overflow-x-auto focus-visible:ring-2 focus-visible:ring-primary" role="region" tabIndex={0} aria-label="Cost Type, Description, Frequency"><table className="data-table">
           <thead><tr><th>Cost Type</th><th>Description</th><th>Frequency</th></tr></thead>
           <tbody>
             <tr><td>Context-switching cost</td><td>Each priority switch costs 30–60 min of engineer re-orientation</td><td>Multiple times daily</td></tr>
@@ -144,7 +144,7 @@ export default function UpGrowthStory() {
             <tr><td>Team morale</td><td>Constant priority shifting creates a sense of chaos and futility</td><td>Continuous</td></tr>
             <tr><td>External trust</td><td>Missed commitments damage client and partner relationships</td><td>Episodic</td></tr>
           </tbody>
-        </table>
+        </table></div>
 
         <p>The team I inherited was experiencing all five cost types simultaneously. The engineers were working hard. They were not, in aggregate, making the strategic progress the business needed. The gap between effort and output was the unmeasured cost of priority inflation.</p>
 
@@ -227,7 +227,7 @@ export default function UpGrowthStory() {
 
         <p>Alongside the structural change, I created an explicit Decision Authority Map — a document that specified, for every significant category of product decision, who had the authority to make it and what the escalation path was if consensus couldn't be reached:</p>
 
-        <table className="data-table">
+        <div className="max-w-full min-w-0 overflow-x-auto focus-visible:ring-2 focus-visible:ring-primary" role="region" tabIndex={0} aria-label="Decision Category, Primary Authority, Consultation Required"><table className="data-table">
           <thead><tr><th>Decision Category</th><th>Primary Authority</th><th>Consultation Required</th><th>Escalation</th></tr></thead>
           <tbody>
             <tr><td>Feature scope within product line</td><td>Product Line PM</td><td>Engineering lead</td><td>Me</td></tr>
@@ -237,7 +237,7 @@ export default function UpGrowthStory() {
             <tr><td>Enterprise client commitments &gt;30 days work</td><td>Me + Commercial lead</td><td>Relevant PM + Eng lead</td><td>CEO</td></tr>
             <tr><td>Technical architecture changes</td><td>Engineering leads collectively</td><td>Affected PMs</td><td>Me</td></tr>
           </tbody>
-        </table>
+        </table></div>
 
         <p>The Decision Authority Map was imperfect and required ongoing refinement. But having an explicit document that everyone could reference when a decision came up — instead of a fog of implied authority and political navigation — significantly reduced the time and energy spent on decision-making process rather than decision content.</p>
       </section>

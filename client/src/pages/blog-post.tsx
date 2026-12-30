@@ -3,7 +3,10 @@ import { useRoute, Link } from "wouter";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { getPostBySlug, formatDate, BLOG_POSTS } from "@/lib/blog-data";
-import { getPostContent } from "@/lib/blog-content";
+import { guideBodies } from "./GuideBodies";
+import { ReadingNote } from "./ReadingNote";
+import { notes } from "./GuideNotes";
+import GuideTools from "./GuideTools";
 import { ArrowLeft, Clock, Calendar, Share2, Linkedin, Twitter } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import NotFound from "@/pages/not-found";
@@ -88,13 +91,14 @@ export default function BlogPost() {
   if (!match) return <NotFound />;
 
   const post = getPostBySlug(params.slug);
-  const content = post ? getPostContent(post.slug) : undefined;
+
   // The share buttons previously had no href and no handler — they rendered
   // as icon-only <button>s that did nothing and had no accessible name.
   const shareUrl = `${SITE_URL}/blog/${post?.slug ?? ""}`;
 
   if (!post) return <NotFound />;
 
+  const Body = guideBodies[post.slug];
   const meta = getPageSeo(`/blog/${post.slug}`);
   const modifiedAt = getModifiedDate(`/blog/${post.slug}`);
 
@@ -192,22 +196,14 @@ export default function BlogPost() {
             </div>
           </header>
 
+          <ReadingNote note={notes["/blog/"+post.slug]}>
+            <GuideTools key={post.slug} slug={post.slug} />
+          </ReadingNote>
           <GuideExample key={post.slug} slug={post.slug} />
 
           {/* Article Content */}
           <div className="article-content prose prose-lg prose-slate max-w-none prose-a:text-primary prose-img:rounded-xl">
-            {content ? (
-              <div dangerouslySetInnerHTML={{ __html: content }} />
-            ) : (
-              <>
-                <p className="lead text-xl text-foreground font-medium mb-8">
-                  {post.description}
-                </p>
-                <div className="p-8 bg-muted/30 rounded-xl border border-border/50 text-center">
-                  <p className="text-muted-foreground">Full article content coming soon.</p>
-                </div>
-              </>
-            )}
+            <Body slug={post.slug} />
           </div>
 
           {/* Social Share */}

@@ -1,3 +1,5 @@
+import { ReadingNote } from "./ReadingNote";
+import { notes } from "./CoreNotes";
 import { Example } from "@/components/Example";
 import { useState } from "react";
 import { Link } from "wouter";
@@ -246,7 +248,8 @@ export default function CaseStudies() {
           </ul>
         </div>
       </section>
-      </main>
+      <div className="container mx-auto max-w-3xl px-5"><ReadingNote note={notes["/case-studies"]} /></div>
+          </main>
 
       <Footer />
     </div>

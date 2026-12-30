@@ -1,3 +1,5 @@
+import { ReadingNote } from "./ReadingNote";
+import { notes } from "./CoreNotes";
 import { Link } from "wouter";
 import { lazy, Suspense } from "react";
 import Navbar from "@/components/layout/Navbar";
@@ -65,7 +67,8 @@ export default function Home() {
         <Suspense fallback={<SectionLoader />}>
           <Contact />
         </Suspense>
-      </main>
+      <div className="container mx-auto max-w-3xl px-5"><ReadingNote note={notes["/"]} /></div>
+          </main>
       <Footer />
     </div>
   );

@@ -1,3 +1,5 @@
+import { ReadingNote } from "./ReadingNote";
+import { notes } from "./CoreNotes";
 import { Example } from "@/components/Example";
 import { Link, useRoute } from "wouter";
 import Navbar from "@/components/layout/Navbar";
@@ -189,7 +191,7 @@ export default function CaseStudyTopic() {
           />
 
           <h1 className="text-4xl md:text-5xl font-serif font-bold mt-6 mb-6">
-            {intro.heading}
+            {topic.slug === "product" ? meta.title : intro.heading}
           </h1>
           <div className="space-y-4 mb-12">
             {intro.body.map((p) => (
@@ -200,11 +202,12 @@ export default function CaseStudyTopic() {
           </div>
 
           {topic.slug === "seo" && <Example label="Published results" data={{
-            title:"SEO case studies with comparable baselines",
-            rows:[["Case","At launch","Reported outcome"],["Programmatic content","Zero organic sessions","100K+ monthly sessions by month 14"],["Insurance comparison","Position 4","Position 1 in months 7–8"]],
-            note:"The first case tracks site traffic. The second follows a single commercial search term. Neither result predicts performance for a different domain.",
+            title:"Four SEO case studies and what each measured",
+            rows:[["Case","At launch","Reported outcome"],["Programmatic content","Zero organic sessions","100K+ monthly sessions by month 14"],["Insurance comparison","Position 4","Position 1 in months 7–8"],["Remittance comparisons","Original comparison clicks indexed to 1","3× comparison clicks"],["Financial calculators","Initial monthly count unavailable","40K+ monthly sessions across the project"]],
+            note:"The figures are project results reported in these cases. A search position, a click on a comparison and a session measure different events. Independent analytics exports are unavailable here.",
             links:[["Programmatic pages","/case-study/seo-0-to-100k"],["Fintech rankings","/case-study/rank-1-fintech-keywords"],["Product growth work","/work"]]
           }} />}
+          <ReadingNote note={notes[path]} />
           <section aria-labelledby="themes-heading" className="mb-14">
             <h2 id="themes-heading" className="text-2xl font-serif font-bold mb-6">
               What these studies have in common
