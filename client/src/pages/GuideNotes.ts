@@ -2,8 +2,8 @@ import type { Reading } from "./ReadingNote";
 
 export const notes: Record<string, Reading> = {
   "/blog/how-i-think-about-product-framework": {
-    "heading": "A product thinking test before writing a ticket",
-    "body": "A customer asks for an export button. Ask what happens after the download. If every file is sent to a manager for approval, a shared review link with an audit trail might solve the problem sooner. Test it with one reviewer before committing to an export format.",
+    "heading": "What problem sits behind a feature request?",
+    "body": "Product thinking starts by identifying the job someone is trying to finish and the cost of doing it today. A customer asks for an export button. Ask what happens after the download. If every file is sent to a manager for approval, a shared review link with an audit trail might solve the problem sooner. Test it with one reviewer before committing to an export format.",
     "links": [
       [
         "/blog/research-beyond-surveys",
@@ -24,8 +24,8 @@ export const notes: Record<string, Reading> = {
     ]
   },
   "/blog/how-ai-is-changing-product-decisions": {
-    "heading": "When to reject an AI recommendation",
-    "body": "An assistant sees repeated taps and recommends making the button larger. The session shows the first tap succeeded but the confirmation took four seconds. Try an immediate pending state. Check duplicate submissions and time to confirmation before adjusting the target size.",
+    "heading": "When should a product manager reject an AI recommendation?",
+    "body": "Reject a proposed fix when the data supports several causes and the model has tested none of them. An assistant sees repeated taps and recommends making the button larger. The session shows the first tap succeeded but the confirmation took four seconds. Try an immediate pending state. Check duplicate submissions and time to confirmation before adjusting the target size.",
     "links": [
       [
         "/blog/ai-product-discovery-techniques",
@@ -60,8 +60,8 @@ export const notes: Record<string, Reading> = {
     ]
   },
   "/blog/research-beyond-surveys": {
-    "heading": "Three user research methods for the same failed signup",
-    "body": "An interview can uncover what the applicant expected after uploading a document. A prototype test can show whether the next step is discoverable. A session review can reveal repeated uploads in the existing flow. To measure frequency, count affected applicants across the full eligible group.",
+    "heading": "Which user research method explains a failed signup?",
+    "body": "Use interviews for expectations, observation for behaviour and funnel data for scale. An interview can uncover what the applicant expected after uploading a document. A prototype test can show whether the next step is discoverable. A session review can reveal repeated uploads in the existing flow. To measure frequency, count affected applicants across the full eligible group.",
     "links": [
       [
         "/blog/ai-product-discovery-techniques",
@@ -77,13 +77,13 @@ export const notes: Record<string, Reading> = {
       ]
     ],
     "source": [
-      "https://www.nngroup.com/articles/which-ux-research-methods/",
-      "Nielsen Norman Group · choosing a research method"
+      "https://www.nngroup.com/articles/usability-testing-101/",
+      "Nielsen Norman Group · usability testing"
     ]
   },
   "/blog/what-makes-product-scalable": {
-    "heading": "A practical scalability test",
-    "body": "Suppose a reviewer clears 20 requests per hour and 30 arrive. After a six-hour peak, 60 requests are waiting. With arrivals back at ten per hour, clearing the queue takes another six hours. Record the age of the oldest request and test a second reviewer before rewriting the application.",
+    "heading": "How do you test whether a product can scale?",
+    "body": "Compare peak arrivals with the rate at which the slowest step can complete work. Suppose a reviewer clears 20 requests per hour and 30 arrive. After a six-hour peak, 60 requests are waiting. With arrivals back at ten per hour, clearing the queue takes another six hours. Record the age of the oldest request and test a second reviewer before rewriting the application.",
     "links": [
       [
         "/case-study/crm-180k-transactions",
@@ -99,13 +99,13 @@ export const notes: Record<string, Reading> = {
       ]
     ],
     "source": [
-      "https://developers.google.com/machine-learning/guides/rules-of-ml",
-      "Google · rules of machine learning"
+      "https://web.dev/articles/vitals",
+      "web.dev · measuring web performance"
     ]
   },
   "/blog/leadership-not-feature-ownership": {
     "heading": "Who owns a risky release decision?",
-    "body": "A team can choose the wording and placement of the retry action. The product lead sets the limit on duplicate applications and agrees who can stop the launch. If one confirmed duplicate crosses that limit, pause rollout and reconcile the records before expanding access.",
+    "body": "Set decision rights according to the cost of reversal and the harm a mistake could cause. A team can choose the wording and placement of the retry action. The product lead sets the limit on duplicate applications and agrees who can stop the launch. If one confirmed duplicate crosses that limit, pause rollout and reconcile the records before expanding access.",
     "links": [
       [
         "/blog/product-leadership-vs-management",
@@ -156,8 +156,8 @@ export const notes: Record<string, Reading> = {
     ]
   },
   "/blog/evolution-of-product-management": {
-    "heading": "How a feedback cycle changes the job",
-    "body": "Compare a product sold through a distributor with a mobile subscription. Returns and conversations with dealers can expose a buying objection in the first. A cancelled trial can surface it in the second. Both need a follow-up question before anyone claims to know the reason.",
+    "heading": "How does the feedback cycle change product management?",
+    "body": "The time between a decision and a reliable signal determines how soon a team can safely adjust course. Compare a product sold through a distributor with a mobile subscription. Returns and conversations with dealers can expose a buying objection in the first. A cancelled trial can surface it in the second. Both need a follow-up question before anyone claims to know the reason.",
     "links": [
       [
         "/work/knipex",
@@ -174,8 +174,8 @@ export const notes: Record<string, Reading> = {
     ]
   },
   "/blog/core-skills-every-product-manager": {
-    "heading": "Product manager skills you can demonstrate",
-    "body": "Show problem selection with one rejected feature request. Demonstrate analysis by defining the denominator behind a conversion rate. Demonstrate delivery by turning an ambiguous requirement into a test another person can run. Collect one example of each before assessing your gaps.",
+    "heading": "Which product manager skills can you demonstrate in a portfolio?",
+    "body": "Demonstrate judgement by showing a rejected option, the evidence behind the choice and what changed afterwards. Show problem selection with one rejected feature request. Demonstrate analysis by defining the denominator behind a conversion rate. Demonstrate delivery by turning an ambiguous requirement into a test another person can run. Collect one example of each before assessing your gaps.",
     "links": [
       [
         "/blog/pm-skills-gap-analysis",
@@ -201,7 +201,7 @@ export const notes: Record<string, Reading> = {
   },
   "/blog/pm-vs-product-owner-vs-project-manager": {
     "heading": "Who decides when a release slips?",
-    "body": "A payment incident consumes two days of a planned release. The product manager revisits the customer outcome. The product owner orders the remaining backlog with the team. The project manager coordinates dependencies and communicates the revised timing. One person may hold multiple responsibilities. Agree who can make the final scope decision.",
+    "body": "The product manager decides which outcome to protect. The product owner translates that decision into a workable backlog with the team. A payment incident consumes two days of a planned release. The product manager revisits the customer outcome. The product owner orders the remaining backlog with the team. The project manager coordinates dependencies and communicates the revised timing. One person may hold multiple responsibilities. Agree who can make the final scope decision.",
     "links": [
       [
         "/blog/sprint-planning-best-practices",
@@ -240,8 +240,8 @@ export const notes: Record<string, Reading> = {
     ]
   },
   "/blog/user-centric-product-thinking": {
-    "heading": "Customer journey mapping after a failed payment",
-    "body": "Start with three moments. The customer confirms, sees a blank screen and returns to the checkout. The screen recording shows the sequence. The belief that money was lost is still a hypothesis. Ask what the customer expected to see, then test a pending state with a reference and a safe recovery action.",
+    "heading": "How do you map a customer journey after a failed payment?",
+    "body": "A payment journey map should pair the customer’s last visible state with the order status in the system. Start with three moments. The customer confirms, sees a blank screen and returns to the checkout. The screen recording shows the sequence. The belief that money was lost is still a hypothesis. Ask what the customer expected to see, then test a pending state with a reference and a safe recovery action.",
     "links": [
       [
         "/case-study/fintech-trust-ui-patterns",
@@ -257,13 +257,13 @@ export const notes: Record<string, Reading> = {
       ]
     ],
     "source": [
-      "https://www.gov.uk/service-manual/user-research/using-in-depth-interviews",
-      "GOV.UK · conducting interviews"
+      "https://docs.stripe.com/payments/paymentintents/lifecycle",
+      "Stripe · payment states and retries"
     ]
   },
   "/blog/how-pms-balance-business-tech-ux": {
-    "heading": "A decision that spans business, technology and UX",
-    "body": "A slow check can be removed, retried or left pending. Removing it may invalidate the application. Retrying creates duplicate risk. A pending state needs a reliable way to retrieve the original result. Ask engineering to prove that recovery path before committing to a faster screen.",
+    "heading": "How does a PM balance business, technology and user experience?",
+    "body": "Compare each option on customer effort, operational exposure and engineering cost before selecting a release. A slow check can be removed, retried or left pending. Removing it may invalidate the application. Retrying creates duplicate risk. A pending state needs a reliable way to retrieve the original result. Ask engineering to prove that recovery path before committing to a faster screen.",
     "links": [
       [
         "/blog/leadership-not-feature-ownership",
@@ -280,8 +280,8 @@ export const notes: Record<string, Reading> = {
     ]
   },
   "/blog/product-management-misconceptions": {
-    "heading": "Two misconceptions to check in a PM interview",
-    "body": "A launch date can arrive without any customer using the feature. Ask what changed a week later. A long backlog can also hide a missing decision. Ask which item the team stopped and what evidence justified freeing that time.",
+    "heading": "Which product management misconceptions show up in interviews?",
+    "body": "Two common mistakes are treating a launch as an outcome and mistaking a written requirement for agreement. A launch date can arrive without any customer using the feature. Ask what changed a week later. A long backlog can also hide a missing decision. Ask which item the team stopped and what evidence justified freeing that time.",
     "links": [
       [
         "/blog/what-does-a-pm-actually-do",
@@ -298,8 +298,8 @@ export const notes: Record<string, Reading> = {
     ]
   },
   "/blog/outcome-driven-roadmaps": {
-    "heading": "Turn a feature roadmap into outcomes",
-    "body": "“Ship reminders” becomes “increase completed renewals before expiry”. “Rebuild signup” becomes “reduce unresolved applications after 24 hours”. “Add filters” becomes “help buyers find two eligible offers”. For each, put the first review date and a possible reason to stop beside the outcome.",
+    "heading": "How do you build an outcome-driven roadmap?",
+    "body": "Give each roadmap item an observable behaviour, a baseline, a target and a time to reconsider it. “Ship reminders” becomes “increase completed renewals before expiry”. “Rebuild signup” becomes “reduce unresolved applications after 24 hours”. “Add filters” becomes “help buyers find two eligible offers”. For each, put the first review date and a possible reason to stop beside the outcome.",
     "links": [
       [
         "/templates/product-roadmap",
@@ -316,8 +316,8 @@ export const notes: Record<string, Reading> = {
     ]
   },
   "/blog/how-to-build-winning-product-strategy": {
-    "heading": "A product strategy example for a small team",
-    "body": "Choose first-time borrowers on slow connections. Help them recover a pending application without starting again. Use saved state and a reliable status lookup as the advantage. Defer a larger lender catalogue until the existing handoff works. Check recovered applications per interrupted signup and watch duplicate submissions.",
+    "heading": "What does a product strategy look like for a small team?",
+    "body": "A strategy narrows the customer, names the obstacle and sets out what the team will postpone. Choose first-time borrowers on slow connections. Help them recover a pending application without starting again. Use saved state and a reliable status lookup as the advantage. Defer a larger lender catalogue until the existing handoff works. Check recovered applications per interrupted signup and watch duplicate submissions.",
     "links": [
       [
         "/blog/product-lifecycle-explained",
@@ -342,8 +342,8 @@ export const notes: Record<string, Reading> = {
     ]
   },
   "/blog/prioritization-frameworks-every-pm": {
-    "heading": "How the MoSCoW method works at twelve days",
-    "body": "Must items protect the minimum viable release. Should and Could items compete for what remains. Won’t means deliberately deferred for this period. Cut the example below from 15 person-days to 12. The ten essential days still fit. Explaining the retry takes two days and fits on its own. Saving progress needs three. Keep the higher-scoring item for the next release if it cannot safely be split.",
+    "heading": "How does MoSCoW prioritisation work with twelve days available?",
+    "body": "Classify work by what would prevent a safe release. Then check whether the essential tasks fit the available days. Must items protect the minimum viable release. Should and Could items compete for what remains. Won’t means deliberately deferred for this period. Cut the example below from 15 person-days to 12. The ten essential days still fit. Explaining the retry takes two days and fits on its own. Saving progress needs three. Keep the higher-scoring item for the next release if it cannot safely be split.",
     "links": [
       [
         "/tools/rice-score-calculator",
@@ -364,8 +364,8 @@ export const notes: Record<string, Reading> = {
     ]
   },
   "/blog/setting-strong-product-vision": {
-    "heading": "A product vision statement that rules something out",
-    "body": "“Build the best finance app” provides little help when two teams want the same month. Try “A first-time borrower can always tell where the application stands and what to do next.” A status recovery feature now has a stronger claim than an unrelated offers carousel. Revisit the metric quarterly while keeping the vision stable.",
+    "heading": "How do you write a useful product vision statement?",
+    "body": "A useful vision helps two people independently turn down the same distracting opportunity. “Build the best finance app” provides little help when two teams want the same month. Try “A first-time borrower can always tell where the application stands and what to do next.” A status recovery feature now has a stronger claim than an unrelated offers carousel. Revisit the metric quarterly while keeping the vision stable.",
     "links": [
       [
         "/blog/how-to-build-winning-product-strategy",
@@ -408,8 +408,8 @@ export const notes: Record<string, Reading> = {
     ]
   },
   "/blog/strategic-thinking-senior-pm": {
-    "heading": "A short strategy memo that can be challenged",
-    "body": "Assume applicants leave because status is unclear. Compare a one-week message test with a month of provider integration. A week of delay costs another cohort of failed attempts. If applicants already understand the message and the provider remains unavailable, revisit the integration first.",
+    "heading": "What belongs in a product strategy memo?",
+    "body": "State a testable explanation, the decision it supports and the observation that would overturn it. Assume applicants leave because status is unclear. Compare a one-week message test with a month of provider integration. A week of delay costs another cohort of failed attempts. If applicants already understand the message and the provider remains unavailable, revisit the integration first.",
     "links": [
       [
         "/blog/decision-making-frameworks-product-leaders",
@@ -426,8 +426,8 @@ export const notes: Record<string, Reading> = {
     ]
   },
   "/blog/long-term-vs-short-term-product-strategy": {
-    "heading": "One way to examine the trade-off",
-    "body": "Follow the decision from the quarterly goal to the next review date. If a temporary workaround survives that review, identify who pays its ongoing cost and which investment it continues to displace.",
+    "heading": "How do you balance short-term results and long-term product strategy?",
+    "body": "Take the short-term fix when it protects customers today and can be reversed. Fund the deeper change when the same problem keeps returning. Follow the decision from the quarterly goal to the next review date. If a temporary workaround survives that review, identify who pays its ongoing cost and which investment it continues to displace. For example, a manual payment check can protect today’s orders. If the queue is still growing at the next weekly review, replace that workaround with automatic order reconciliation.",
     "links": [
       [
         "/blog/outcome-driven-roadmaps",
@@ -436,6 +436,14 @@ export const notes: Record<string, Reading> = {
       [
         "/blog/strategic-thinking-senior-pm",
         "Strategic thinking for PMs"
+      ],
+      [
+        "/work",
+        "Compare a diagnostic with ongoing product support"
+      ],
+      [
+        "/case-study/mvp-in-7-days",
+        "What we left out of a seven-day MVP"
       ]
     ],
     "source": [
@@ -444,8 +452,8 @@ export const notes: Record<string, Reading> = {
     ]
   },
   "/blog/decision-making-frameworks-product-leaders": {
-    "heading": "A weighted decision matrix for product choices",
-    "body": "Score each option out of five on impact and ease. A retry service scores five and two. Clearer copy scores three and five. At equal weights, copy wins eight to seven. Doubling impact reverses the choice to twelve versus eleven. Agree on weights before seeing the totals, then check whether the decision survives a small change.",
+    "heading": "How do you build a weighted decision matrix?",
+    "body": "Agree on the criteria and their relative importance before scoring options. Test whether small changes in the weights reverse the winner. Score each option out of five on impact and ease. A retry service scores five and two. Clearer copy scores three and five. At equal weights, copy wins eight to seven. Doubling impact reverses the choice to twelve versus eleven. Agree on weights before seeing the totals, then check whether the decision survives a small change.",
     "links": [
       [
         "/blog/prioritization-frameworks-every-pm",
@@ -462,8 +470,8 @@ export const notes: Record<string, Reading> = {
     ]
   },
   "/blog/data-driven-product-management": {
-    "heading": "How the overall conversion rate can hide a decline",
-    "body": "In week one, 10 of 100 new users and 40 of 100 returning users buy. In week two, 4 of 50 new and 57 of 150 returning users buy. Both group rates fell, yet overall conversion rose from 25% to 30.5%. The mix changed. Review each group before crediting the release.",
+    "heading": "Why can overall conversion rise while every segment gets worse?",
+    "body": "A shift toward an audience that already converts more often can mask a decline within every group. In week one, 10 of 100 new users and 40 of 100 returning users buy. In week two, 4 of 50 new and 57 of 150 returning users buy. Both group rates fell, yet overall conversion rose from 25% to 30.5%. The mix changed. Review each group before crediting the release.",
     "links": [
       [
         "/blog/metrics-that-matter-product-managers",
@@ -475,13 +483,13 @@ export const notes: Record<string, Reading> = {
       ]
     ],
     "source": [
-      "https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service",
-      "GOV.UK · setting performance metrics"
+      "https://support.google.com/analytics/answer/9670133?hl=en",
+      "Google Analytics · comparing cohorts"
     ]
   },
   "/blog/metrics-that-matter-product-managers": {
     "heading": "Which product metrics deserve a weekly review?",
-    "body": "Suppose 400 verified accounts make 280 first payments one week and 240 the next. Activation falls from 70% to 60%. Count distinct accounts with provider failures before changing the welcome flow. If repeat payments are stable among people who got through, the immediate investigation belongs in the first payment step.",
+    "body": "Review the measure closest to the customer outcome, the size of the eligible group and a measure that would reveal harm. Suppose 400 verified accounts make 280 first payments one week and 240 the next. Activation falls from 70% to 60%. Count distinct accounts with provider failures before changing the welcome flow. If repeat payments are stable among people who got through, the immediate investigation belongs in the first payment step.",
     "links": [
       [
         "/blog/north-star-metrics-how-to",
@@ -502,8 +510,8 @@ export const notes: Record<string, Reading> = {
     ]
   },
   "/blog/north-star-metrics-how-to": {
-    "heading": "How to calculate a North Star metric",
-    "body": "Start with 1,000 eligible shoppers. If 500 request a quote, 200 pay and 180 receive a policy, the result is 0.18 policies per eligible shopper. Eighteen cancellations bring retained cover down to 0.162 per shopper. A team optimising issued policies alone might miss that loss. Keep the cancellation period fixed when comparing weeks.",
+    "heading": "How do you calculate a North Star metric?",
+    "body": "Define one repeatable customer success event and count the distinct people or teams that achieve it during the chosen period. Start with 1,000 eligible shoppers. If 500 request a quote, 200 pay and 180 receive a policy, the result is 0.18 policies per eligible shopper. Eighteen cancellations bring retained cover down to 0.162 per shopper. A team optimising issued policies alone might miss that loss. Keep the cancellation period fixed when comparing weeks.",
     "links": [
       [
         "/blog/metrics-that-matter-product-managers",
@@ -524,7 +532,7 @@ export const notes: Record<string, Reading> = {
     ]
   },
   "/blog/funnel-analysis-product-managers": {
-    "heading": "Conversion rate calculator and funnel analysis",
+    "heading": "How do you calculate funnel conversion?",
     "body": "Conversion rate equals completed purchases divided by eligible visits, multiplied by 100. For the default example, 1,350 purchases from 10,000 visits yield 13.5%. Replace the six counts below with one cohort. A failed payment can produce several attempts, so count each shopper once at each step.",
     "links": [
       [
@@ -545,13 +553,13 @@ export const notes: Record<string, Reading> = {
       ]
     ],
     "source": [
-      "https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service",
-      "GOV.UK · setting performance metrics"
+      "https://www.gov.uk/service-manual/measuring-success/measuring-completion-rate",
+      "GOV.UK · measuring task completion"
     ]
   },
   "/blog/ab-testing-product-decisions": {
-    "heading": "A/B testing from hypothesis to a rollout decision",
-    "body": "For a checkout experiment, randomise eligible shoppers once and keep their assignment across visits. Suppose each arm has 15,000 shoppers. Control records 1,500 orders and 30 full refunds. The variant records 1,650 orders and 210 full refunds. The headline rises from 10% to 11%, but retained orders fall from 1,470 to 1,440. Pause expansion and investigate refunds after both windows close.",
+    "heading": "When should you roll out an A/B test winner?",
+    "body": "Roll out only when the primary outcome improves with enough evidence and the agreed refund, retention and support limits hold. For a checkout experiment, randomise eligible shoppers once and keep their assignment across visits. Suppose each arm has 15,000 shoppers. Control records 1,500 orders and 30 full refunds. The variant records 1,650 orders and 210 full refunds. The headline rises from 10% to 11%, but retained orders fall from 1,470 to 1,440. Pause expansion and investigate refunds after both windows close.",
     "links": [
       [
         "/blog/funnel-analysis-product-managers",
@@ -564,17 +572,21 @@ export const notes: Record<string, Reading> = {
       [
         "/blog/data-driven-product-management",
         "Data driven decision making"
+      ],
+      [
+        "/case-study/insurance-funnel-1200-growth",
+        "See where an insurance checkout lost buyers"
       ]
     ],
     "source": [
-      "https://cxl.com/ab-test-calculator/",
-      "CXL · experiment planning and analysis"
+      "https://firebase.google.com/docs/ab-testing/abtest-config",
+      "Firebase · setting up a controlled experiment"
     ],
     "label": "Illustrative example"
   },
   "/blog/product-analytics-improve-retention": {
-    "heading": "Cohort retention analysis when channel mix shifts",
-    "body": "A paid channel retains 10% and referrals retain 30%. With 500 users in each, 200 return. Move to 800 paid and 200 referrals and the total falls to 140 even though neither channel deteriorated. Compare each channel at the same cohort age before commissioning a redesign.",
+    "heading": "Why can cohort retention fall after acquisition grows?",
+    "body": "An influx of low-retention traffic can pull the average down even when each channel performs as before. A paid channel retains 10% and referrals retain 30%. With 500 users in each, 200 return. Move to 800 paid and 200 referrals and the total falls to 140 even though neither channel deteriorated. Compare each channel at the same cohort age before commissioning a redesign.",
     "links": [
       [
         "/templates/cohort-analysis",
@@ -603,12 +615,12 @@ export const notes: Record<string, Reading> = {
     ],
     "source": [
       "https://support.google.com/analytics/answer/9670133?hl=en",
-      "Google Analytics · cohort exploration"
+      "Google Analytics · comparing cohorts"
     ]
   },
   "/blog/data-driven-product-culture": {
-    "heading": "A weekly review that ends with a decision",
-    "body": "Put one owner beside first payment failures. If failures exceed the agreed threshold, review provider availability before changing the flow. Record the chosen action, the expected movement and the day you will revisit it. Close the review with a decision to keep, adjust or reverse the change.",
+    "heading": "What makes a product review data-driven?",
+    "body": "A useful review ends with a named decision maker, a measurable trigger and a date to revisit the action. Put one owner beside first payment failures. If failures exceed the agreed threshold, review provider availability before changing the flow. Record the chosen action, the expected movement and the day you will revisit it. Close the review with a decision to keep, adjust or reverse the change.",
     "links": [
       [
         "/blog/data-driven-product-management",
@@ -617,6 +629,10 @@ export const notes: Record<string, Reading> = {
       [
         "/blog/ai-improve-product-analytics",
         "AI product analytics"
+      ],
+      [
+        "/work/upgrowth",
+        "How four product teams reviewed outcomes"
       ]
     ],
     "source": [
@@ -625,8 +641,8 @@ export const notes: Record<string, Reading> = {
     ]
   },
   "/blog/ai-changing-product-management": {
-    "heading": "Where AI fits in product management",
-    "body": "Begin with a short set of consented, de-identified notes. Ask for a list of claims with the line that supports each one. Have a person reject unsupported claims before the meeting. Use the surviving examples to choose one question for the next interview and record what evidence would change the decision.",
+    "heading": "Which product management tasks should AI handle?",
+    "body": "Start with reversible work whose output can be checked against a small set of known examples. Begin with a short set of consented, de-identified notes. Ask for a list of claims with the line that supports each one. Have a person reject unsupported claims before the meeting. Use the surviving examples to choose one question for the next interview and record what evidence would change the decision.",
     "links": [
       [
         "/blog/ai-tools-product-managers",
@@ -651,8 +667,8 @@ export const notes: Record<string, Reading> = {
     ]
   },
   "/blog/ai-tools-product-managers": {
-    "heading": "A repeatable comparison of AI tools for product managers",
-    "body": "Give each tool the same fictional timeout transcript and ask for three requirements. Award one point for preserving the quote, one for a testable acceptance rule and one for flagging missing context. Record model version, date and minutes spent correcting the draft. Reject an output that invents customer data, even when it reads well.",
+    "heading": "How should product managers compare AI tools?",
+    "body": "Run the same tasks through each tool and count unsupported claims, missed constraints and the time needed to correct the output. Give each tool the same fictional timeout transcript and ask for three requirements. Award one point for preserving the quote, one for a testable acceptance rule and one for flagging missing context. Record model version, date and minutes spent correcting the draft. Reject an output that invents customer data, even when it reads well.",
     "links": [
       [
         "/blog/generative-ai-writing-prds",
@@ -673,8 +689,8 @@ export const notes: Record<string, Reading> = {
     ]
   },
   "/blog/ai-product-discovery-techniques": {
-    "heading": "How to use AI interviews for product discovery",
-    "body": "Consider two fictional interviews. One person taps twice because the screen remains blank. Another sees an immediate response but cannot tell whether payment succeeded. A summary might label both as slow checkout. Keep the second quote as conflicting evidence. Check time to first response for the first case and test clearer status text for the second.",
+    "heading": "How do you use AI interviews for product discovery?",
+    "body": "Use an assistant to compare evidence across interviews. Keep the quotes that contradict the most frequent explanation. Consider two fictional interviews. One person taps twice because the screen remains blank. Another sees an immediate response but cannot tell whether payment succeeded. A summary might label both as slow checkout. Keep the second quote as conflicting evidence. Check time to first response for the first case and test clearer status text for the second.",
     "links": [
       [
         "/blog/ai-user-research",
@@ -696,8 +712,8 @@ export const notes: Record<string, Reading> = {
     "label": "Illustrative example"
   },
   "/blog/ai-roadmap-planning": {
-    "heading": "How to catch a minority requirement in AI roadmap planning",
-    "body": "Suppose 40 comments ask for quicker uploads and two mention losing a completed application. Rank by frequency alone and the loss disappears. Tag severity separately, attach the original excerpts and ask an owner to review each irreversible failure before the roadmap is approved.",
+    "heading": "How can AI roadmap planning preserve minority requirements?",
+    "body": "Separate frequency from severity. A rare accessibility or safety failure can block an otherwise popular change. Suppose 40 comments ask for quicker uploads and two mention losing a completed application. Rank by frequency alone and the loss disappears. Tag severity separately, attach the original excerpts and ask an owner to review each irreversible failure before the roadmap is approved.",
     "links": [
       [
         "/blog/roadmap-planning-practical-guide",
@@ -714,8 +730,8 @@ export const notes: Record<string, Reading> = {
     ]
   },
   "/blog/ai-improve-product-analytics": {
-    "heading": "What an AI analytics answer must disclose",
-    "body": "An assistant reports a 20% increase from 100 to 120 orders. Ask for eligible visitors. If visits doubled from 1,000 to 2,000, conversion fell from 10% to 6%. Require the input table, units and observation window beside any suggested explanation.",
+    "heading": "What must an AI product analytics answer include?",
+    "body": "Require the baseline, comparison window, population and arithmetic before accepting a claimed improvement. An assistant reports a 20% increase from 100 to 120 orders. Ask for eligible visitors. If visits doubled from 1,000 to 2,000, conversion fell from 10% to 6%. Require the input table, units and observation window beside any suggested explanation.",
     "links": [
       [
         "/blog/data-driven-product-management",
@@ -736,8 +752,8 @@ export const notes: Record<string, Reading> = {
     ]
   },
   "/blog/generative-ai-writing-prds": {
-    "heading": "A prompt for writing a testable PRD",
-    "body": "Try “Use only the supplied notes. List each observed failure with its quote. Draft one acceptance test. Label unknown limits as questions.” If the draft promises a two-second response that nobody specified, ask engineering for the measured latency and a safe timeout before promising a number.",
+    "heading": "What prompt produces a testable PRD?",
+    "body": "Ask the model to separate supplied facts from assumptions and convert each requirement into a check the team can run. Try “Use only the supplied notes. List each observed failure with its quote. Draft one acceptance test. Label unknown limits as questions.” If the draft promises a two-second response that nobody specified, ask engineering for the measured latency and a safe timeout before promising a number.",
     "links": [
       [
         "/blog/writing-effective-prds-guide",
@@ -754,8 +770,8 @@ export const notes: Record<string, Reading> = {
     ]
   },
   "/blog/ai-user-research": {
-    "heading": "Coding interview excerpts with AI",
-    "body": "One reviewer codes “I tapped twice” as impatience. Another codes it as a repeated action. Keep the observable action and mark the cause as unknown unless the speaker states it. Save the excerpt with the code. Ask a second reader to check a sample before using counts to prioritise work.",
+    "heading": "How can AI help code user interviews?",
+    "body": "Define each label in advance and compare a sample independently coded by two reviewers. One reviewer codes “I tapped twice” as impatience. Another codes it as a repeated action. Keep the observable action and mark the cause as unknown unless the speaker states it. Save the excerpt with the code. Ask a second reader to check a sample before using counts to prioritise work.",
     "links": [
       [
         "/blog/ai-product-discovery-techniques",
@@ -764,6 +780,10 @@ export const notes: Record<string, Reading> = {
       [
         "/blog/research-beyond-surveys",
         "User research methods"
+      ],
+      [
+        "/case-study/ml-user-clustering-insurance",
+        "When customer groups need different treatment"
       ]
     ],
     "source": [
@@ -782,6 +802,10 @@ export const notes: Record<string, Reading> = {
       [
         "/blog/how-ai-is-changing-product-decisions",
         "AI in product decisions"
+      ],
+      [
+        "/blog/ai-changing-product-management",
+        "Where AI fits in a PM workflow"
       ]
     ],
     "source": [
@@ -790,8 +814,8 @@ export const notes: Record<string, Reading> = {
     ]
   },
   "/blog/building-ai-first-products": {
-    "heading": "An evaluation set for an AI-first product",
-    "body": "Give a support assistant a confirmed payment, a pending one and a record with contradictory states. Expect a receipt for the first, a status check for the second and a human review for the third. A false confirmation should block rollout even if the average score improves.",
+    "heading": "How do you evaluate an AI product before launch?",
+    "body": "Use a fixed set of ordinary, ambiguous and high-cost cases. Check whether the product answers, asks for more information or safely declines. Give a support assistant a confirmed payment, a pending one and a record with contradictory states. Expect a receipt for the first, a status check for the second and a human review for the third. A false confirmation should block rollout even if the average score improves.",
     "links": [
       [
         "/case-study/ai-recommendation-engine",
@@ -808,8 +832,8 @@ export const notes: Record<string, Reading> = {
     ]
   },
   "/blog/future-role-pms-ai-world": {
-    "heading": "What an AI product manager can show in a portfolio",
-    "body": "Include the original customer problem, a small evaluation set and a failed answer that changed the launch decision. Show where a human retains control and how corrections reach the team. This gives a hiring manager evidence of judgment even as the tools change.",
+    "heading": "What should an AI product manager show in a portfolio?",
+    "body": "Show the task, the evaluation set, the failure that changed your design and the result after retesting. Include the original customer problem, a small evaluation set and a failed answer that changed the launch decision. Show where a human retains control and how corrections reach the team. This gives a hiring manager evidence of judgment even as the tools change.",
     "links": [
       [
         "/blog/building-pm-portfolio",
@@ -826,8 +850,8 @@ export const notes: Record<string, Reading> = {
     ]
   },
   "/blog/growth-loops-product-management": {
-    "heading": "When a growth loop stops growing",
-    "body": "If 100 active users send two invitations each, 40% are accepted and half of those people activate, the loop produces 40 new active users. That is 0.4 per starting user for this cycle. Compare the cost of improving acceptance with the value of a second cycle from retained users.",
+    "heading": "When does a growth loop stop compounding?",
+    "body": "A referral loop shrinks when each generation produces fewer activated participants than the one before it. If 100 active users send two invitations each, 40% are accepted and half of those people activate, the loop produces 40 new active users. That is 0.4 per starting user for this cycle. Compare the cost of improving acceptance with the value of a second cycle from retained users.",
     "links": [
       [
         "/case-study/growth-loop-repeat-users",
@@ -848,8 +872,8 @@ export const notes: Record<string, Reading> = {
     ]
   },
   "/blog/activation-metrics-product-growth": {
-    "heading": "Activation rate formula and first value",
-    "body": "If 800 people register and 320 make a first successful payment within 24 hours, activation is 320 divided by 800, or 40%. Wait until the last signup has had a full day. Check whether activated users return in week two before adopting this as the team’s primary onboarding measure.",
+    "heading": "How do you calculate activation rate?",
+    "body": "Divide users who complete a first meaningful action within the window by all eligible new users in the cohort. If 800 people register and 320 make a first successful payment within 24 hours, activation is 320 divided by 800, or 40%. Wait until the last signup has had a full day. Check whether activated users return in week two before adopting this as the team’s primary onboarding measure.",
     "links": [
       [
         "/benchmarks/d1-retention/fintech",
@@ -873,13 +897,13 @@ export const notes: Record<string, Reading> = {
       ]
     ],
     "source": [
-      "https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service",
-      "GOV.UK · setting performance metrics"
+      "https://www.gov.uk/service-manual/measuring-success/measuring-completion-rate",
+      "GOV.UK · measuring task completion"
     ]
   },
   "/blog/retention-strategies-consumer-apps": {
-    "heading": "Customer retention strategies by return interval",
-    "body": "On day one, restore interrupted onboarding and check for duplicate attempts. By day seven, bring users back to a saved task and count completions. By day 30, test a reminder tied to the next real need and watch opt-outs. Compare each change with a group that receives the usual experience.",
+    "heading": "Which retention strategy fits days 1, 7 and 30?",
+    "body": "Choose the intervention according to when the customer next needs the product. A monthly repayment task should not be judged on daily opens. On day one, restore interrupted onboarding and check for duplicate attempts. By day seven, bring users back to a saved task and count completions. By day 30, test a reminder tied to the next real need and watch opt-outs. Compare each change with a group that receives the usual experience.",
     "links": [
       [
         "/benchmarks",
@@ -904,11 +928,15 @@ export const notes: Record<string, Reading> = {
       [
         "/blog/product-analytics-improve-retention",
         "Product analytics"
+      ],
+      [
+        "/benchmarks/d1-retention/fintech",
+        "Compare fintech retention on days 1, 7 and 30"
       ]
     ],
     "source": [
       "https://support.google.com/analytics/answer/9670133?hl=en",
-      "Google Analytics · cohort exploration"
+      "Google Analytics · comparing cohorts"
     ]
   },
   "/blog/monetization-models-digital-products": {
@@ -964,8 +992,8 @@ export const notes: Record<string, Reading> = {
     ]
   },
   "/blog/product-led-growth-guide": {
-    "heading": "A product-led growth example for SaaS",
-    "body": "Of 200 new teams, 80 share a first report and 24 upgrade. That is 12% across signups and 30% among teams reaching that first value event if all upgrades came from that group. Test sales help for teams blocked by a permission review and compare paid workspaces after a full billing period.",
+    "heading": "How do you measure product-led growth in SaaS?",
+    "body": "Follow workspaces from their first shared result to repeat use, expansion and payment. Account-level counts avoid inflating progress when one team invites colleagues. Of 200 new teams, 80 share a first report and 24 upgrade. That is 12% across signups and 30% among teams reaching that first value event if all upgrades came from that group. Test sales help for teams blocked by a permission review and compare paid workspaces after a full billing period.",
     "links": [
       [
         "/consulting/saas-product-consultant",
@@ -999,13 +1027,13 @@ export const notes: Record<string, Reading> = {
       ]
     ],
     "source": [
-      "https://www.revenuecat.com/state-of-subscription-apps-2026/",
-      "RevenueCat · subscription data"
+      "https://docs.stripe.com/billing/subscriptions/overview",
+      "Stripe · the subscription lifecycle"
     ]
   },
   "/blog/reduce-customer-acquisition-cost": {
-    "heading": "How to reduce customer acquisition cost without losing buyers",
-    "body": "At ₹60,000 in spend and 100 buyers, CAC is ₹600. A 10% spend cut with the same buyers brings it to ₹540. Keeping spend fixed and recovering 20 more buyers through onboarding brings it to ₹500. Compare the buyers still paying after the refund period before choosing a lever.",
+    "heading": "How do you reduce customer acquisition cost without losing buyers?",
+    "body": "Compare spend with customers who remain after cancellations. Cutting traffic can improve reported acquisition cost while reducing total contribution. At ₹60,000 in spend and 100 buyers, CAC is ₹600. A 10% spend cut with the same buyers brings it to ₹540. Keeping spend fixed and recovering 20 more buyers through onboarding brings it to ₹500. Compare the buyers still paying after the refund period before choosing a lever.",
     "links": [
       [
         "/tools/customer-acquisition-cost-calculator",
@@ -1040,6 +1068,10 @@ export const notes: Record<string, Reading> = {
       [
         "/case-study/seo-0-to-100k",
         "Organic traffic case"
+      ],
+      [
+        "/case-study/rank-1-fintech-keywords",
+        "How a lending keyword moved up in search"
       ]
     ],
     "source": [
@@ -1070,7 +1102,7 @@ export const notes: Record<string, Reading> = {
     ]
   },
   "/blog/agile-vs-scrum-vs-kanban": {
-    "heading": "Scrum vs Kanban when the queue changes daily",
+    "heading": "When should a team choose Scrum or Kanban?",
     "body": "Agile describes principles for learning and adapting. Scrum gives a team a Sprint Goal and regular review points. Kanban makes flow and capacity visible. A team can use a work-in-progress limit inside a sprint. Choose the constraint that addresses the actual delay. For urgent incidents, agree who can interrupt work and what will pause.",
     "links": [
       [
@@ -1088,8 +1120,8 @@ export const notes: Record<string, Reading> = {
     ]
   },
   "/blog/sprint-planning-best-practices": {
-    "heading": "Sprint planning with a capacity calculation",
-    "body": "Four people working five days have 20 person-days. Subtract two days of leave and three for incidents. A ten-day retry fix and five days of recovery work fill the remaining 15. A two-day visual enhancement must wait unless another item leaves. Check specialist availability before committing the whole team.",
+    "heading": "How do you calculate sprint capacity?",
+    "body": "Start with the team’s available working days and deduct leave, support shifts and other fixed commitments before selecting work. Four people working five days have 20 person-days. Subtract two days of leave and three for incidents. A ten-day retry fix and five days of recovery work fill the remaining 15. A two-day visual enhancement must wait unless another item leaves. Check specialist availability before committing the whole team.",
     "links": [
       [
         "/blog/prioritization-frameworks-every-pm",
@@ -1114,8 +1146,8 @@ export const notes: Record<string, Reading> = {
     ]
   },
   "/blog/managing-cross-functional-teams": {
-    "heading": "How to resolve a cross-functional release disagreement",
-    "body": "Design wants a clearer status screen and engineering wants more time to prevent duplicate submissions. Record a decision to release the text only after the retry test passes. Name the engineering owner for the check and the PM responsible for the launch decision. Reopen the decision if the failure recurs.",
+    "heading": "How do you resolve a disagreement over a product release?",
+    "body": "Agree on the user outcome, identify an unacceptable failure and assign a single person to make the release decision. Design wants a clearer status screen and engineering wants more time to prevent duplicate submissions. Record a decision to release the text only after the retry test passes. Name the engineering owner for the check and the PM responsible for the launch decision. Reopen the decision if the failure recurs.",
     "links": [
       [
         "/blog/how-pms-balance-business-tech-ux",
@@ -1132,8 +1164,8 @@ export const notes: Record<string, Reading> = {
     ]
   },
   "/blog/roadmap-planning-practical-guide": {
-    "heading": "How to create a product roadmap from one objective",
-    "body": "Start with fewer abandoned applications. Give executives a recovery target and a review date. Give engineering the status lookup dependency and duplicate test. Tell customers that saved applications will resume safely once the feature ships. Keep the three views aligned when a dependency moves.",
+    "heading": "How do you create a product roadmap from one objective?",
+    "body": "Walk backwards from the outcome to the customer behaviour that needs to change, then choose the smallest test of that behaviour. Start with fewer abandoned applications. Give executives a recovery target and a review date. Give engineering the status lookup dependency and duplicate test. Tell customers that saved applications will resume safely once the feature ships. Keep the three views aligned when a dependency moves.",
     "links": [
       [
         "/templates/product-roadmap",
@@ -1154,8 +1186,8 @@ export const notes: Record<string, Reading> = {
     ]
   },
   "/blog/become-product-manager-india": {
-    "heading": "How to become a product manager in India without a PM title",
-    "body": "Use the four weeks below to build evidence. Choose a familiar payment or delivery flow, talk to users with permission, define a measurable problem and present a trade-off. A working sample gives interviewers something concrete to assess. Hiring timelines vary by role and company.",
+    "heading": "How can you become a product manager in India without a PM title?",
+    "body": "Demonstrate one product decision in your current job, including the alternatives, evidence and measurable outcome. Use the four weeks below to build evidence. Choose a familiar payment or delivery flow, talk to users with permission, define a measurable problem and present a trade-off. A working sample gives interviewers something concrete to assess. Hiring timelines vary by role and company.",
     "links": [
       [
         "/blog/core-skills-every-product-manager",
@@ -1172,6 +1204,10 @@ export const notes: Record<string, Reading> = {
       [
         "/blog/product-management-misconceptions",
         "Product management myths"
+      ],
+      [
+        "/blog",
+        "Browse the full product guide library"
       ]
     ],
     "source": [
@@ -1180,8 +1216,8 @@ export const notes: Record<string, Reading> = {
     ]
   },
   "/blog/product-manager-interview-questions": {
-    "heading": "Product manager interview questions with a scored guesstimate",
-    "body": "How many app-booked rides might an Indian city generate per day? Assume one million adults, 30% ride-app adoption, 10% daily use among adopters and 1.2 trips per rider. That gives 36,000 trips a day. Halving daily use cuts the estimate to 18,000. Award one point each for scope, assumptions, units and sensitivity. These figures are hypothetical.",
+    "heading": "How should you answer a product manager interview guesstimate?",
+    "body": "State the unit, split the estimate into independent drivers and check the result against a second method. How many app-booked rides might an Indian city generate per day? Assume one million adults, 30% ride-app adoption, 10% daily use among adopters and 1.2 trips per rider. That gives 36,000 trips a day. Halving daily use cuts the estimate to 18,000. Award one point each for scope, assumptions, units and sensitivity. These figures are hypothetical.",
     "links": [
       [
         "/blog/building-pm-portfolio",
@@ -1203,8 +1239,8 @@ export const notes: Record<string, Reading> = {
     "label": "Illustrative example"
   },
   "/blog/pm-skills-gap-analysis": {
-    "heading": "A skills gap test for a career switch",
-    "body": "Take one retention chart. At the first level, explain who enters the cohort. At the next, isolate a change in acquisition mix. At senior level, defend a decision to delay or launch despite uncertainty. Practise the first level you cannot substantiate and ask a colleague to challenge your reasoning.",
+    "heading": "How do you identify a product management skills gap?",
+    "body": "Use one case to test analysis, prioritisation and communication separately. Practise whichever step first prevents a decision. Take one retention chart. At the first level, explain who enters the cohort. At the next, isolate a change in acquisition mix. At senior level, defend a decision to delay or launch despite uncertainty. Practise the first level you cannot substantiate and ask a colleague to challenge your reasoning.",
     "links": [
       [
         "/blog/core-skills-every-product-manager",
@@ -1213,6 +1249,10 @@ export const notes: Record<string, Reading> = {
       [
         "/blog/product-analytics-improve-retention",
         "Product analytics"
+      ],
+      [
+        "/contact",
+        "Discuss a product decision"
       ]
     ],
     "source": [
@@ -1221,8 +1261,8 @@ export const notes: Record<string, Reading> = {
     ]
   },
   "/blog/building-pm-portfolio": {
-    "heading": "Connect a product manager résumé to a portfolio example",
-    "body": "A sample résumé bullet might say “Redesigned the retry flow and measured completed applications within 24 hours.” In the portfolio, add the original screen, alternatives rejected, a comparison group and the result. If the work is a practice exercise, label the data as illustrative and leave out any claim of a shipped outcome.",
+    "heading": "How should a product manager résumé link to a portfolio?",
+    "body": "The résumé should name the result and your contribution. Link to a case that shows the trade-off behind it. A sample résumé bullet might say “Redesigned the retry flow and measured completed applications within 24 hours.” In the portfolio, add the original screen, alternatives rejected, a comparison group and the result. If the work is a practice exercise, label the data as illustrative and leave out any claim of a shipped outcome.",
     "links": [
       [
         "/blog/product-manager-interview-questions",
@@ -1239,8 +1279,8 @@ export const notes: Record<string, Reading> = {
     ]
   },
   "/blog/pm-career-path-complete-guide": {
-    "heading": "Product manager career path by decision scope",
-    "body": "An associate PM might investigate a single drop in activation. A PM owns the intervention and the outcome. A senior PM coordinates changes across teams. A product lead decides which opportunity deserves those teams in the first place. For each move, prepare a case that shows the wider decision and its consequences.",
+    "heading": "How does responsibility change along a product manager career path?",
+    "body": "As scope expands, the decision shifts from improving one task to choosing which problems multiple teams should solve. An associate PM might investigate a single drop in activation. A PM owns the intervention and the outcome. A senior PM coordinates changes across teams. A product lead decides which opportunity deserves those teams in the first place. For each move, prepare a case that shows the wider decision and its consequences.",
     "links": [
       [
         "/blog/become-product-manager-india",

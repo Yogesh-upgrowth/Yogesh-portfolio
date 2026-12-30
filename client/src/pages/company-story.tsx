@@ -59,7 +59,7 @@ const stories: Record<string, {
     ],
   },
   carinfo: {
-    title: "45M Users, 1200% Revenue Growth, and the Product Strategy Nobody Saw Coming",
+    title: "CarInfo growth from 350K to 1.2M+ daily users and from 3.8M to 45M+ monthly users",
     company: "CarInfo / AppFlix",
     role: "Senior Product Manager",
     category: "Consumer · Mobility · Fintech",
@@ -301,6 +301,21 @@ export default function CompanyStoryPage() {
           <div className="flex gap-12 items-start">
             <TableOfContents items={toc} />
             <main id="main-content" className="flex-1 min-w-0" style={{ fontSize: "17px", lineHeight: "1.9" }}>
+              {slug === "carinfo" && (
+                <section className="mb-8 p-5 border border-border rounded-2xl" aria-labelledby="active-window">
+                  <h2 id="active-window" className="font-serif text-2xl font-bold mb-3">What did the CarInfo team grow?</h2>
+                  <p>As Senior Product Manager at CarInfo, I worked on how drivers found the app, completed their first vehicle check and returned. These are the team results I report for that work.</p>
+                  <table className="w-full text-left text-sm sm:text-base my-5">
+                    <caption className="sr-only">CarInfo user counts by measurement window</caption>
+                    <thead><tr><th scope="col">Active users</th><th scope="col">Start</th><th scope="col">End</th></tr></thead>
+                    <tbody>
+                      <tr className="border-t"><th scope="row" className="py-3">Daily (DAU)</th><td>~350K</td><td>1.2M+</td></tr>
+                      <tr className="border-t"><th scope="row" className="py-3">Monthly (MAU)</th><td>3.8M</td><td>45M+</td></tr>
+                    </tbody>
+                  </table>
+                  <p className="text-sm text-muted-foreground">I report the daily figure on <a href="https://topmate.io/pmyogesh" rel="me" className="underline">Topmate</a>. The <Link href="/case-study/carinfo-45m-mau" className="underline">monthly case study</Link> covers a separate measure. I have not published matched dates or underlying logs. These self-reported totals cannot establish a daily-to-monthly ratio or isolate the effect of a single release.</p>
+                </section>
+              )}
               <Suspense fallback={
                 <div className="animate-pulse space-y-4">
                   {[...Array(10)].map((_, i) => (

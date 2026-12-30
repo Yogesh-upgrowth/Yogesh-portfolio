@@ -176,8 +176,7 @@ export default function BlogPost() {
                   {post.author || "Yogesh Yadav"}
                 </Link>
                 <span className="text-muted-foreground">
-                  {" "}— nine years on consumer and fintech products, working on
-                  growth and monetisation.
+                  {" "}· Product growth and monetisation consultant working with fintech and consumer apps.
                 </span>
               </p>
             </div>

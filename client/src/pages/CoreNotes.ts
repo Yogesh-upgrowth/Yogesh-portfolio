@@ -172,7 +172,11 @@ export const notes: Record<string, Reading> = {
         "Compare pricing strategies"
       ]
     ],
-    "label": "Illustrative example"
+    "label": "Illustrative example",
+    "source": [
+      "https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service",
+      "GOV.UK · setting performance metrics"
+    ]
   },
   "/tools/retention-rate-calculator": {
     "heading": "Customer retention rate and churn rate formula",
@@ -191,7 +195,11 @@ export const notes: Record<string, Reading> = {
         "Customer retention strategies"
       ]
     ],
-    "label": "Illustrative example"
+    "label": "Illustrative example",
+    "source": [
+      "https://support.google.com/analytics/answer/9670133?hl=en",
+      "Google Analytics · comparing cohorts"
+    ]
   },
   "/templates/prd": {
     "heading": "Acceptance criteria for a verification retry",
@@ -231,6 +239,10 @@ export const notes: Record<string, Reading> = {
         "/tools/customer-lifetime-value-calculator",
         "Calculate customer lifetime value"
       ]
+    ],
+    "source": [
+      "https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service",
+      "GOV.UK · setting performance metrics"
     ]
   },
   "/templates/cohort-analysis": {
@@ -432,7 +444,15 @@ export const notes: Record<string, Reading> = {
       [
         "/work/loanwiser",
         "Loanwiser lending decisions"
+      ],
+      [
+        "/case-study/insurance-funnel-1200-growth",
+        "Diagnose payment conversion loss"
       ]
+    ],
+    "source": [
+      "https://www.gov.uk/service-manual/measuring-success/measuring-completion-rate",
+      "GOV.UK · measuring task completion"
     ]
   },
   "/consulting/consumer-app-growth-consultant": {
@@ -462,7 +482,15 @@ export const notes: Record<string, Reading> = {
       [
         "/benchmarks/app-store-conversion/subscription-apps",
         "App Store conversion"
+      ],
+      [
+        "/case-study/insurance-cta-2x-growth",
+        "Testing cross-sell without losing drivers"
       ]
+    ],
+    "source": [
+      "https://support.google.com/analytics/answer/9670133?hl=en",
+      "Google Analytics · comparing cohorts"
     ]
   },
   "/consulting/product-monetisation-consultant": {
@@ -480,9 +508,17 @@ export const notes: Record<string, Reading> = {
       [
         "/benchmarks/trial-to-paid/subscription-apps",
         "Trial conversion by region"
+      ],
+      [
+        "/case-study/insurance-cta-2x-growth",
+        "Measure the effect of an insurance offer"
       ]
     ],
-    "label": "Illustrative example"
+    "label": "Illustrative example",
+    "source": [
+      "https://docs.stripe.com/billing/subscriptions/overview",
+      "Stripe · the subscription lifecycle"
+    ]
   },
   "/consulting/marketplace-product-consultant": {
     "heading": "Marketplace take rate after incentives",
@@ -501,7 +537,11 @@ export const notes: Record<string, Reading> = {
         "Growth vs monetization"
       ]
     ],
-    "label": "Illustrative example"
+    "label": "Illustrative example",
+    "source": [
+      "https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service",
+      "GOV.UK · setting performance metrics"
+    ]
   },
   "/consulting/saas-product-consultant": {
     "heading": "A SaaS trial review by workspace",
@@ -521,8 +561,8 @@ export const notes: Record<string, Reading> = {
       ]
     ],
     "source": [
-      "https://www.revenuecat.com/state-of-subscription-apps-2026/",
-      "RevenueCat · subscription data"
+      "https://docs.stripe.com/billing/subscriptions/overview",
+      "Stripe · the subscription lifecycle"
     ],
     "label": "Illustrative example"
   },

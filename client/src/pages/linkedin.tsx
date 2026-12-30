@@ -9,7 +9,7 @@ export default function Linkedin() {
     <div className="min-h-screen font-sans text-foreground bg-background flex flex-col">
       <Seo
         title="Connect on LinkedIn — Yogesh Yadav, Product Growth & Monetisation Consultant"
-        description="Follow Yogesh Yadav on LinkedIn for practical product, growth, and monetisation breakdowns from 9+ years in Fintech, Mobility, Marketplaces, and SaaS."
+        description="Follow Yogesh Yadav on LinkedIn for practical product, growth, and monetisation breakdowns from projects in Fintech, Mobility, Marketplaces, and SaaS."
         path="/linkedin"
         schema={[
           breadcrumbSchema([

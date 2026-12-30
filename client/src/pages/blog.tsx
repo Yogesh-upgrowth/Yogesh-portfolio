@@ -249,7 +249,7 @@ export default function Blog() {
                 </h1>
 
                 <p className="text-muted-foreground text-lg leading-relaxed mb-8 max-w-lg">
-                  {BLOG_POSTS.length} deep-dive articles on product management, growth strategy, and AI — from 9+ years of building real products.
+                  {BLOG_POSTS.length} practical guides to product management, growth and AI, with worked examples from fintech and consumer apps.
                 </p>
 
                 {/* Category quick-links */}
