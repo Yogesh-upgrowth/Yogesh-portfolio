@@ -6,6 +6,12 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.pmyogesh.com" }],
+      "destination": "https://pmyogesh.com/:path*",
+      "permanent": true
+    },
+    {
       "source": "/blog/engineer-to-product-manager",
       "destination": "/blog/pm-skills-gap-analysis",
       "permanent": true
