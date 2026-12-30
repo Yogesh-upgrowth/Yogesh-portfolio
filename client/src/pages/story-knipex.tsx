@@ -58,7 +58,7 @@ export default function KnipexStory() {
 
         <p>India's professional hand tools market was a complex and fragmented landscape when KNIPEX was entering seriously. The market had several distinct segments:</p>
 
-        <table className="data-table">
+        <div className="max-w-full min-w-0 overflow-x-auto focus-visible:ring-2 focus-visible:ring-primary" role="region" tabIndex={0} aria-label="Segment, Price Sensitivity, Brand Awareness"><table className="data-table">
           <thead><tr><th>Segment</th><th>Price Sensitivity</th><th>Brand Awareness</th><th>Professional Grade?</th></tr></thead>
           <tbody>
             <tr><td>Unorganized local brands</td><td>Very High</td><td>Near Zero</td><td>No</td></tr>
@@ -66,7 +66,7 @@ export default function KnipexStory() {
             <tr><td>International mid-range (Stanley global, Bosch)</td><td>Medium</td><td>Medium-High</td><td>Yes</td></tr>
             <tr><td>Premium professional (KNIPEX, Wiha, Wera)</td><td>Low-Medium</td><td>Low (India)</td><td>Yes</td></tr>
           </tbody>
-        </table>
+        </table></div>
 
         <p>KNIPEX occupied the premium professional segment — a category that was real and growing in India as the professional trades formalized, but that was served almost entirely by imports with limited brand awareness among the target user base.</p>
 
@@ -127,7 +127,7 @@ export default function KnipexStory() {
 
         <p>I built a prioritization matrix for the India SKU selection:</p>
 
-        <table className="data-table">
+        <div className="max-w-full min-w-0 overflow-x-auto focus-visible:ring-2 focus-visible:ring-primary" role="region" tabIndex={0} aria-label="Factor, Weight, Rationale"><table className="data-table">
           <thead><tr><th>Factor</th><th>Weight</th><th>Rationale</th></tr></thead>
           <tbody>
             <tr><td>Market size (addressable professional users)</td><td>30%</td><td>Enough demand to justify inventory commitment</td></tr>
@@ -136,7 +136,7 @@ export default function KnipexStory() {
             <tr><td>Application criticality (professional need vs nice-to-have)</td><td>15%</td><td>Higher criticality = more willingness to pay premium</td></tr>
             <tr><td>Inventory turnover expectation</td><td>10%</td><td>Capital efficiency, warehouse management</td></tr>
           </tbody>
-        </table>
+        </table></div>
 
         <p>The output of this analysis was a prioritized SKU list of approximately 85 products — less than 8% of the full catalog — that represented the highest-probability commercial opportunities in the India market at this stage of development.</p>
 
@@ -169,7 +169,7 @@ export default function KnipexStory() {
 
         <p>In physical product management with a 6-month supply chain, a wrong inventory decision has a different cost structure:</p>
 
-        <table className="data-table">
+        <div className="max-w-full min-w-0 overflow-x-auto focus-visible:ring-2 focus-visible:ring-primary" role="region" tabIndex={0} aria-label="Decision Error, Immediate Cost, Recovery Time"><table className="data-table">
           <thead><tr><th>Decision Error</th><th>Immediate Cost</th><th>Recovery Time</th><th>Hidden Cost</th></tr></thead>
           <tbody>
             <tr><td>Overestimate demand for a SKU</td><td>Capital locked in inventory</td><td>12–18 months to sell through</td><td>Warehouse cost, opportunity cost of capital</td></tr>
@@ -177,7 +177,7 @@ export default function KnipexStory() {
             <tr><td>Wrong product category prioritization</td><td>Misallocated marketing spend</td><td>12+ months to pivot</td><td>First-mover advantage lost to a competitor</td></tr>
             <tr><td>Wrong geographic focus</td><td>Distributor relationships in wrong markets</td><td>6–12 months to redirect</td><td>Competitor establishes presence in correct markets</td></tr>
           </tbody>
-        </table>
+        </table></div>
 
         <p>The asymmetry of consequences forced a discipline that software product management rarely demands: get the analysis right before committing. Not "ship it and see." Not "launch a quick test." Think it through. Model the scenarios. Commit only when the case is clear.</p>
 
@@ -282,7 +282,7 @@ export default function KnipexStory() {
 
         <p>We tracked the demonstration conversion funnel meticulously:</p>
 
-        <table className="data-table">
+        <div className="max-w-full min-w-0 overflow-x-auto focus-visible:ring-2 focus-visible:ring-primary" role="region" tabIndex={0} aria-label="Funnel Stage, Rate, Time Lag to Next Stage"><table className="data-table">
           <thead><tr><th>Funnel Stage</th><th>Rate</th><th>Time Lag to Next Stage</th></tr></thead>
           <tbody>
             <tr><td>Demonstration attended</td><td>100% (baseline)</td><td>—</td></tr>
@@ -291,7 +291,7 @@ export default function KnipexStory() {
             <tr><td>Purchased (first unit)</td><td>22%</td><td>3–6 weeks</td></tr>
             <tr><td>Reordered within 6 months</td><td>81% of purchasers</td><td>3–6 months</td></tr>
           </tbody>
-        </table>
+        </table></div>
 
         <p>The 81% reorder rate among first-time purchasers was the most validating number in the entire KNIPEX India data set. Once a professional experienced KNIPEX quality in use, they came back. The demonstration model was working to create genuine preference, not just trial purchase.</p>
       </section>

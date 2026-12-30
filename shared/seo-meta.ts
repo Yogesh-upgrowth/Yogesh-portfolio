@@ -106,15 +106,14 @@ export const PAGE_SEO: Record<string, PageSeo> = {
       "ML applied to real product problems: purchase prediction, LTV modelling, churn, intent scoring and segmentation — with the outcomes they moved.",
   },
   "/case-studies/product": {
-    keyword: "product management case studies",
-    title: "Product Management Case Studies | Yogesh Yadav",
-    description:
-      "Product and platform case studies: scaling a CRM to 180K+ monthly transactions, notification systems, comparison platforms and 7-day MVPs.",
+    keyword: "product scaling case studies",
+    title: "Product Scaling Case Studies from CRM to MVP",
+    description: "Compare product decisions at different scales, from a seven-day MVP to a CRM handling 180,000 monthly transactions. See the constraints and trade-offs.",
   },
   "/case-studies/seo": {
     keyword: "seo case studies",
-    title: "SEO Case Studies with Baselines and Measured Results",
-    description: "Compare organic traffic and commercial rankings before and after content changes. Read case studies on fintech, comparison sites and calculators.",
+    title: "SEO Case Studies in Fintech and Product Growth",
+    description: "Compare four SEO case studies covering organic traffic, fintech rankings, remittance comparisons and financial calculators. Review baselines and limits.",
   },
   "/case-studies/design": {
     keyword: "UX design case studies",
@@ -301,8 +300,8 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   },
   "/blog/what-does-a-pm-actually-do": {
     keyword: "what does a product manager do",
-    title: "What Does a Product Manager Do? An Example Week",
-    description: "See a PM’s responsibilities from Monday’s funnel review to Friday’s release decision. Learn where design and engineering take ownership.",
+    title: "What Does a Product Manager Do? Roles and Examples",
+    description: "Follow a product manager through a typical week, from identifying a signup problem to reviewing a release with design and engineering.",
   },
   "/blog/evolution-of-product-management": {
     keyword: "evolution of product management",
@@ -310,17 +309,18 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   },
   "/blog/core-skills-every-product-manager": {
     keyword: "product manager skills",
-    title: "Product Manager Skills Checklist and Self-Assessment",
-    description: "Score your product discovery, analytics, prioritisation, delivery and communication skills using work samples you can add to a portfolio.",
+    title: "Product Manager Skills with Practical Examples",
+    description: "See how to demonstrate product judgment, analysis and delivery using a rejected request, a conversion calculation and a testable requirement.",
   },
   "/blog/pm-vs-product-owner-vs-project-manager": {
-    keyword: "product manager vs project manager",
-    title: "Product Manager vs Project Manager vs Product Owner",
-    description: "Compare the decisions, deliverables and responsibilities of all three roles through one release and a delayed provider integration.",
+    keyword: "product manager vs product owner",
+    title: "Product Manager vs Product Owner vs Project Manager",
+    description: "Compare responsibilities, decision rights and examples of who sets priorities, manages the backlog and coordinates a delayed release.",
   },
   "/blog/product-lifecycle-explained": {
-    keyword: "product lifecycle explained",
-    title: "The Product Lifecycle Explained for PMs",
+    keyword: "product life cycle",
+    title: "Product Life Cycle Stages, Diagram and Examples",
+    description: "Explore the four stages of the product life cycle with a diagram, a payments app example and practical decisions for growth, maturity and decline.",
   },
   "/blog/user-centric-product-thinking": {
     keyword: "user-centric product thinking",
@@ -344,9 +344,9 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     description: "Define a market, an excluded audience, a product bet and evidence that could change the strategy. Follow a worked onboarding example.",
   },
   "/blog/prioritization-frameworks-every-pm": {
-    keyword: "product prioritization frameworks",
-    title: "Product Prioritization Frameworks with RICE and MoSCoW",
-    description: "Change the capacity for a ten-item backlog, see which features fit and compare the release decision with a RICE score calculator.",
+    keyword: "moscow method",
+    title: "MoSCoW Method and RICE Prioritization with Examples",
+    description: "Try MoSCoW prioritization on a fixed deadline. Adjust team capacity, compare Must, Should and Could items, then use RICE for optional work.",
   },
   "/blog/setting-strong-product-vision": {
     keyword: "setting a product vision",
@@ -365,8 +365,9 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     title: "Long-Term vs Short-Term Product Strategy",
   },
   "/blog/decision-making-frameworks-product-leaders": {
-    keyword: "product decision-making frameworks",
-    title: "Decision-Making Frameworks for Product Leaders",
+    keyword: "decision matrix",
+    title: "Decision Matrix and Frameworks for Product Managers",
+    description: "Compare two product choices with a weighted decision matrix. Change the importance of impact and ease to see when the decision reverses.",
   },
   "/blog/data-driven-product-management": {
     keyword: "data-driven product management",
@@ -374,23 +375,23 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   },
   "/blog/metrics-that-matter-product-managers": {
     keyword: "product metrics",
-    title: "Product Metrics for PMs with Formulas and Examples",
-    description: "Build an AARRR dashboard for a payments app. See each event, denominator, time window and guardrail alongside a worked activation rate.",
+    title: "Product Metrics and AARRR Examples for Product Managers",
+    description: "Calculate activation, retention and revenue for a payments app. Learn which product metrics to investigate when first payments drop.",
   },
   "/blog/north-star-metrics-how-to": {
     keyword: "north star metric",
-    title: "North Star Metric Examples for Fintech, SaaS and Commerce",
-    description: "Choose a North Star metric using three examples, a metric tree for insurance purchases and guardrails for cancellations, failed exports and refunds.",
+    title: "North Star Metric Examples and Calculation Guide",
+    description: "Choose a North Star metric for fintech, SaaS or a marketplace. Follow a worked input tree from eligible shoppers to policies retained after cancellation.",
   },
   "/blog/funnel-analysis-product-managers": {
-    keyword: "conversion funnel analysis",
-    title: "Conversion Funnel Analysis and Calculator for Checkout",
-    description: "Edit six steps in an insurance checkout, compare losses and estimate how an extra percentage point at one stage could affect purchases.",
+    keyword: "funnel analysis",
+    title: "Funnel Analysis with a Conversion Rate Calculator",
+    description: "Enter six steps from your checkout to calculate conversion rate and see where the most users leave. Compare total losses and percentage drop-offs.",
   },
   "/blog/ab-testing-product-decisions": {
-    keyword: "ab testing in product management",
-    title: "A/B Testing in Product Management with a Checkout Example",
-    description: "Plan a checkout experiment with a hypothesis, meaningful lift, sample size inputs, observation period and guardrails for refunds.",
+    keyword: "ab testing",
+    title: "A/B Testing for Products with a Sample Size Calculator",
+    description: "Plan an A/B test from a baseline and target conversion rate. Calculate sample size and see why a checkout lift can disappear after refunds.",
   },
   "/blog/product-analytics-improve-retention": {
     keyword: "product analytics",
@@ -413,8 +414,8 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   },
   "/blog/ai-product-discovery-techniques": {
     keyword: "ai product discovery",
-    title: "AI Product Discovery for User Interviews",
-    description: "Review an illustrative transcript, spot an unsupported AI inference and test a corrected hypothesis against user interviews and event data.",
+    title: "AI Product Discovery with User Interview Examples",
+    description: "Use AI to review interviews while keeping claims tied to customer quotes. Compare conflicting evidence, test a hypothesis and choose the next question.",
   },
   "/blog/ai-roadmap-planning": {
     keyword: "AI for roadmap planning",
@@ -456,18 +457,18 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   },
   "/blog/retention-strategies-consumer-apps": {
     keyword: "customer retention strategies",
-    title: "Customer Retention Strategies for Consumer Apps",
-    description: "Choose when to intervene on Day 1, Day 7 and Day 30. Compare triggers, experiments and cases where a reminder could hurt retention.",
+    title: "Customer Retention Strategies for Mobile Apps",
+    description: "Compare customer retention strategies for day 1, day 7 and day 30. Choose a return event, measure repeat use and test reminders against a baseline.",
   },
   "/blog/monetization-models-digital-products": {
     keyword: "app monetization",
-    title: "App Monetization Models for Free and Paid Apps",
-    description: "Compare subscriptions, advertising and transaction fees. Calculate what a free app earns after failed payments and test when a paywall reduces profit.",
+    title: "App Monetization Models and How Free Apps Make Money",
+    description: "Compare ads, subscriptions and transaction fees using the same audience. Find the number of paying subscribers needed to match a fee model.",
   },
   "/blog/pricing-strategy-framework": {
     keyword: "pricing strategy",
-    title: "Pricing Strategy Examples for Apps and SaaS Products",
-    description: "Compare flat, usage-based and hybrid pricing at the same volume. See how gross profit changes as usage grows and which renewal signals to track.",
+    title: "Pricing Strategy Examples for SaaS and Mobile Apps",
+    description: "Test flat, usage-based and hybrid pricing in a calculator. See where prices cross and how volume changes the customer bill and gross profit.",
   },
   "/blog/product-led-growth-guide": {
     keyword: "product led growth",
@@ -489,19 +490,19 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     description: "Review a calculator example, test for unique search intent and check the canonical URL, internal links, sitemap and rendered output before publishing.",
   },
   "/blog/writing-effective-prds-guide": {
-    keyword: "how to write a prd",
-    title: "How to Write a PRD with Acceptance Criteria",
-    description: "Turn a product problem into a testable requirement. See how to specify failure states, a release rule and a filled PRD template in Word and PDF.",
+    keyword: "product requirements document",
+    title: "Product Requirements Document (PRD) with a Worked Example",
+    description: "Learn how to write a PRD with a problem statement, success metric and acceptance criteria. Review a fintech example and get the editable template.",
   },
   "/blog/agile-vs-scrum-vs-kanban": {
-    keyword: "agile vs scrum vs kanban",
-    title: "Agile vs Scrum vs Kanban for Product Teams",
-    description: "Compare how a team using Agile principles, Scrum or Kanban handles an urgent retry request without losing sight of planned work.",
+    keyword: "scrum vs kanban",
+    title: "Scrum vs Kanban and How Agile Fits Both",
+    description: "Compare Scrum and Kanban by planning cadence, work limits and urgent requests. See how a product team could handle a payment incident.",
   },
   "/blog/sprint-planning-best-practices": {
-    keyword: "sprint planning best practices",
-    title: "Sprint Planning Best Practices and a 45-Minute Agenda",
-    description: "Run sprint planning with named owners, time boxes and a capacity calculation. See how a four-person engineering team decides what fits.",
+    keyword: "sprint planning",
+    title: "Sprint Planning Meeting Agenda and Capacity Example",
+    description: "Run a 45-minute sprint planning meeting. Work out available person-days after leave and support work, then decide what fits the sprint goal.",
   },
   "/blog/managing-cross-functional-teams": {
     keyword: "managing cross-functional teams",
@@ -509,8 +510,8 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   },
   "/blog/roadmap-planning-practical-guide": {
     keyword: "product roadmap",
-    title: "How to Create a Product Roadmap with Three Examples",
-    description: "Compare outcome, timeline and Now, Next, Later roadmaps for one product. Get editable slides and a spreadsheet for your planning meeting.",
+    title: "How to Create a Product Roadmap with Examples",
+    description: "Turn one outcome into a product roadmap for executives, engineers and customers. See three examples and download the Excel and PowerPoint templates.",
   },
   "/blog/become-product-manager-india": {
     keyword: "how to become a product manager",
@@ -519,8 +520,8 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   },
   "/blog/product-manager-interview-questions": {
     keyword: "product manager interview questions",
-    title: "Product Manager Interview Questions and Answers with PDF",
-    description: "Practise six worked PM interview questions, including insurance conversion and two India guesstimates. Download the free practice sheet and scoring rubric.",
+    title: "Product Manager Interview Questions and Worked Answers",
+    description: "Practise product sense, metrics and estimation questions. Score a sample ride-booking guesstimate and see how changing an assumption changes the answer.",
   },
   "/blog/pm-skills-gap-analysis": {
     keyword: "product manager skills gap",
@@ -535,6 +536,51 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     keyword: "product manager career path",
     title: "Product Manager Career Path from APM to Product Lead",
     description: "Compare roles by decision scope, evidence and ownership. See what growth and fintech specialists can bring to a product leadership review.",
+  },
+  "/benchmarks/d1-retention/fintech": {
+    keyword: "banking app benchmarking",
+    title: "Day 1 Fintech Retention and Banking App Benchmarks",
+    description: "Compare a 28% fintech category median with your app. See how verified and pending accounts can produce very different day 1 retention rates.",
+  },
+  "/benchmarks/d30-retention/fintech": {
+    keyword: "fintech app retention rate",
+    title: "Day 30 Fintech App Retention Rate and Benchmark",
+    description: "Compare day 30 fintech retention with a 7% category median. Work through an example that separates app returns from on-time repayments.",
+  },
+  "/benchmarks/install-to-purchase/ecommerce": {
+    keyword: "install to purchase rate",
+    title: "Ecommerce App Install to Purchase Conversion Benchmark",
+    description: "Calculate retail app conversion from install to first purchase. Compare a published figure with orders after cancellations over a defined period.",
+  },
+  "/benchmarks/app-store-conversion/entertainment": {
+    keyword: "entertainment app conversion",
+    title: "Entertainment App Store Conversion and First Plays",
+    description: "Compare store impressions, downloads and first plays. See how an entertainment app can use a US store reference when category figures are missing.",
+  },
+  "/benchmarks/app-store-conversion/medical": {
+    keyword: "medical app conversion",
+    title: "Medical App Store Conversion Rate Benchmark",
+    description: "Compare medical app downloads from search with a US store reference. Separate referrals from discovery before setting your conversion target.",
+  },
+  "/benchmarks/app-store-conversion/subscription-apps": {
+    keyword: "app store conversion rate",
+    title: "App Store Conversion Rates for Subscription Apps",
+    description: "Compare installs per impression with installs per page view. See a subscription funnel example and the limits of all-category US App Store figures.",
+  },
+  "/benchmarks/arpu/gaming": {
+    keyword: "gaming ARPU",
+    title: "Gaming ARPU Benchmarks by Genre and Revenue Source",
+    description: "Compare 90-day purchase revenue per user for casual and casino games. Calculate monthly gaming ARPU with purchases and advertising shown separately.",
+  },
+  "/benchmarks/arpu/subscription-apps": {
+    keyword: "subscription ARPU",
+    title: "Subscription App ARPU, Revenue per Install and per Payer",
+    description: "Calculate monthly revenue per active user and per paying member. Compare subscription app revenue per install at 14 and 60 days separately.",
+  },
+  "/benchmarks/trial-to-paid/subscription-apps": {
+    keyword: "trial to paid conversion",
+    title: "Trial to Paid Conversion Benchmarks by Region",
+    description: "Compare published subscription trial medians for India and Southeast Asia, North America and Western Europe. Adjust a worked example for refunds.",
   },
 };
 

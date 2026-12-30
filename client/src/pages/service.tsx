@@ -1,3 +1,5 @@
+import { ReadingNote } from "./ReadingNote";
+import { notes } from "./CoreNotes";
 import { ServiceExample } from "@/components/ConsultingExamples";
 import { Link, useRoute } from "wouter";
 import Navbar from "@/components/layout/Navbar";
@@ -55,6 +57,7 @@ export default function ServicePage() {
             {service.heading}
           </h1>
           <ServiceExample slug={service.slug} />
+          <ReadingNote note={notes[path]} />
           <div className="space-y-4 mb-14">
             {service.intro.map((p) => (
               <p key={p.slice(0, 40)} className="text-lg text-muted-foreground">

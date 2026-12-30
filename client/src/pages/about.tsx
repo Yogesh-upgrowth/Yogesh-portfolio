@@ -1,3 +1,5 @@
+import { ReadingNote } from "./ReadingNote";
+import { notes } from "./CoreNotes";
 import { Link } from "wouter";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -284,7 +286,8 @@ export default function About() {
             </ul>
           </section>
         </div>
-      </main>
+      <div className="container mx-auto max-w-3xl px-5"><ReadingNote note={notes["/about-yogesh-yadav"]} /></div>
+          </main>
       <Footer />
     </div>
   );

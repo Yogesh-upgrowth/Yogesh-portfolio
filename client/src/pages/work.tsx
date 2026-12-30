@@ -1,3 +1,5 @@
+import { ReadingNote } from "./ReadingNote";
+import { notes } from "./CoreNotes";
 import { Offers } from "@/components/ConsultingExamples";
 import { proofStats } from "@shared/proof";
 import { useRef, useEffect, useState } from "react";
@@ -472,7 +474,8 @@ export default function Work() {
           </Reveal>
         </section>
 
-      </main>
+      <div className="container mx-auto max-w-3xl px-5"><ReadingNote note={notes["/work"]} /></div>
+          </main>
       <Footer />
     </div>
   );

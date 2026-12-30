@@ -1,3 +1,5 @@
+import { ReadingNote } from "./ReadingNote";
+import { notes } from "./CoreNotes";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ContactSection from "@/components/sections/Contact";
@@ -178,7 +180,8 @@ export default function ContactPage() {
             ))}
           </dl>
         </section>
-      </main>
+      <div className="container mx-auto max-w-3xl px-5"><ReadingNote note={notes["/contact"]} /></div>
+          </main>
       <Footer />
     </div>
   );

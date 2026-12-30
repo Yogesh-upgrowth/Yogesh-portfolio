@@ -1,3 +1,5 @@
+import { ReadingNote } from "./ReadingNote";
+import { notes } from "./CoreNotes";
 import { Link } from "wouter";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -115,7 +117,10 @@ export default function ResourcePage({ resource: r }: { resource: Resource }) {
       {data.files && <div className="flex flex-wrap gap-3 my-6">{data.files.map(([label,file]) =>
         <a key={file} download className="rounded-lg px-4 py-3 bg-primary text-white font-semibold" href={"/downloads/"+file}>{label} ↓</a>)}</div>}
       {r.id==="ltv" || r.id==="cac" ? <Economics key={r.id} ltv={r.id==="ltv"}/> : r.id==="rice" ? <Rice/> : r.id==="retention" ? <Retention/> : null}
-      {r.id==="prd" && <section><h2 className="font-serif text-2xl font-bold">Blank PRD and worked example</h2>
+      {r.id==="prd" && <section><details className="mb-5 border rounded-xl p-4">
+        <summary className="cursor-pointer font-semibold">Copy a blank PRD outline</summary>
+        <textarea aria-label="Blank product requirements document" className="w-full mt-3 text-sm border p-3 rounded" rows={10} readOnly onFocus={e=>e.target.select()} value={prd.map(([name,question])=>name+"\n"+question+"\n").join("\n")} />
+      </details><h2 className="font-serif text-2xl font-bold">Blank PRD and worked example</h2>
         {prd.map(([name,question,answer])=><div className="py-4 border-b" key={name}>
           <h3 className="font-semibold">{name}</h3><p className="text-sm text-muted-foreground mb-2">{question}</p><p>{answer}</p>
         </div>)}</section>}
@@ -130,7 +135,8 @@ export default function ResourcePage({ resource: r }: { resource: Resource }) {
       </table><p className="text-sm text-muted-foreground mt-2">A dash means the week is incomplete.</p></div>}
       <h2 className="font-serif font-bold text-2xl mt-10 mb-4">{data.heading}</h2>
       {data.paragraphs.map(s=><p className="leading-7 mb-4" key={s}>{s}</p>)}
-      <nav className="border-t mt-8 pt-6 grid gap-3" aria-label="Related resources">
+      <ReadingNote note={notes[r.path]} />
+          <nav className="border-t mt-8 pt-6 grid gap-3" aria-label="Related resources">
         {data.links.map(([name,href])=><Link key={href} href={href} className="text-primary font-semibold hover:underline">{name} →</Link>)}
       </nav>
     </main>

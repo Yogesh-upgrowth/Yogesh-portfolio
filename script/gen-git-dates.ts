@@ -136,6 +136,15 @@ export function genGitDates(): Record<string, string> {
     );
   }
 
+  // The December revision added a unique worked example or interpretation to every existing URL.
+  for (const file of ["GuideNotes", "CoreNotes", "BenchmarkNotes", "StudyNotes"]) {
+    const notes = readFileSync(PAGES + "/" + file + ".ts", "utf8");
+    for (const match of notes.matchAll(/^  "(\/[^"]*)": \{/gm)) {
+      const route = match[1];
+      if (!Object.hasOwn(dates, route)) throw new Error("Unknown note route " + route);
+      if (dates[route].slice(0,10) < "2026-12-30") dates[route] = "2026-12-30T00:00:00+05:30";
+    }
+  }
   const outFile = path.resolve("shared/git-dates.json");
   writeFileSync(outFile, JSON.stringify(dates, null, 2) + "\n", "utf8");
   const distinct = new Set(Object.values(dates)).size;

@@ -1,3 +1,5 @@
+import { ReadingNote } from "./ReadingNote";
+import { notes } from "./CoreNotes";
 import { Example } from "@/components/Example";
 import { event } from "@/lib/measurement";
 import { useState, useMemo } from "react";
@@ -262,7 +264,8 @@ export default function GrowthScore() {
             </dl>
           </section>
         </div>
-      </main>
+      <div className="container mx-auto max-w-3xl px-5"><ReadingNote note={notes["/product-growth-score"]} /></div>
+          </main>
       <Footer />
     </div>
   );

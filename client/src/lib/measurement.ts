@@ -32,6 +32,9 @@ export function startMeasurement() {
   document.addEventListener("click", e => {
     const link = e.target instanceof Element ? e.target.closest("a") : null;
     if (!link || link.origin !== SITE_URL) return;
+    if (link.closest("[data-reading-note]") && routes.has(link.pathname)) {
+      event("related_page_click", {resource:link.pathname});
+    }
     if (link.pathname.startsWith("/downloads/")) event("template_download", { resource:link.pathname });
     if (link.pathname === "/contact") {
       const key = new URL(link.href).searchParams.get("offer");
@@ -41,11 +44,11 @@ export function startMeasurement() {
   });
 }
 
-type Action = "page_view" | "template_download" | "calculator_complete" | "contact_click" | "diagnostic_start" | "diagnostic_complete" | "email_draft_request";
+type Action = "related_page_click" | "page_view" | "template_download" | "calculator_complete" | "contact_click" | "diagnostic_start" | "diagnostic_complete" | "email_draft_request";
 export function event(name: Action, detail: { offer?:string; resource?:string } = {}) {
   if (!active || !routes.has(location.pathname)) return;
   const path = location.pathname;
-  const group = /^\/blog\/(become-product|product-manager-interview|building-pm-portfolio|pm-career)/.test(path) ?
+  const group = /^\/blog\/(become-product|product-manager-interview|building-pm-portfolio|pm-career|pm-skills-gap)/.test(path) ?
     "careers" : path.split("/")[1] || "home";
   (window as TaggedWindow).gtag?.("event", name, {
     page_location: SITE_URL + path, content_group:group, ...detail,

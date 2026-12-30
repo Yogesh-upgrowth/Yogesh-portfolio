@@ -1,3 +1,5 @@
+import { ReadingNote } from "./ReadingNote";
+import { notes } from "./CoreNotes";
 import { resources } from "@shared/resources";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -247,7 +249,7 @@ export default function Blog() {
                 </h1>
 
                 <p className="text-muted-foreground text-lg leading-relaxed mb-8 max-w-lg">
-                  50 deep-dive articles on product management, growth strategy, and AI — from 9+ years of building real products.
+                  {BLOG_POSTS.length} deep-dive articles on product management, growth strategy, and AI — from 9+ years of building real products.
                 </p>
 
                 {/* Category quick-links */}
@@ -419,7 +421,8 @@ export default function Blog() {
           </div>
         </section>
 
-      </main>
+      <div className="container mx-auto max-w-3xl px-5"><ReadingNote note={notes["/blog"]} /></div>
+          </main>
       <Footer />
     </div>
   );
