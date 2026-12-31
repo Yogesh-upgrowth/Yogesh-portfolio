@@ -1,67 +1,57 @@
 import aiRobot from "@assets/generated_images/robot_hand_shaking_human_hand_product_decision.webp";
-import aiRobotSmall from "@assets/generated_images/robot_hand_shaking_human_hand_product_decision-480.webp";
 import aiAbstract from "@assets/generated_images/minimalist_abstract_line_art_representing_ai_and_data_flow.webp";
-import aiAbstractSmall from "@assets/generated_images/minimalist_abstract_line_art_representing_ai_and_data_flow-480.webp";
 import frameworkDiagram from "@assets/generated_images/product_framework_blueprint_schematic.webp";
-import frameworkDiagramSmall from "@assets/generated_images/product_framework_blueprint_schematic-480.webp";
 import growthChart from "@assets/generated_images/abstract_growth_chart_and_upward_trends_for_product_knowledge.webp";
-import growthChartSmall from "@assets/generated_images/abstract_growth_chart_and_upward_trends_for_product_knowledge-480.webp";
 import leadershipAbstract from "@assets/generated_images/abstract_concept_of_leadership_and_connection.webp";
-import leadershipAbstractSmall from "@assets/generated_images/abstract_concept_of_leadership_and_connection-480.webp";
 import leadershipCompass from "@assets/generated_images/leadership_steering_wheel_compass.webp";
-import leadershipCompassSmall from "@assets/generated_images/leadership_steering_wheel_compass-480.webp";
 import marketResearch from "@assets/generated_images/market_research_data_analysis_abstract.webp";
-import marketResearchSmall from "@assets/generated_images/market_research_data_analysis_abstract-480.webp";
 import magnifyingGlass from "@assets/generated_images/stylized_magnifying_glass_and_data_points_for_market_research.webp";
-import magnifyingGlassSmall from "@assets/generated_images/stylized_magnifying_glass_and_data_points_for_market_research-480.webp";
 import geometricFramework from "@assets/generated_images/abstract_composition_of_geometric_shapes_representing_product_frameworks.webp";
-import geometricFrameworkSmall from "@assets/generated_images/abstract_composition_of_geometric_shapes_representing_product_frameworks-480.webp";
 import scalableArch from "@assets/generated_images/scalable_product_architecture_abstract.webp";
-import scalableArchSmall from "@assets/generated_images/scalable_product_architecture_abstract-480.webp";
 import minimalBg from "@assets/generated_images/minimalist_professional_abstract_geometric_background_with_blue_and_gray_tones.webp";
-import minimalBgSmall from "@assets/generated_images/minimalist_professional_abstract_geometric_background_with_blue_and_gray_tones-480.webp";
 import productFrameworkDiagram from "@assets/image_1768738376698.webp";
-import productFrameworkDiagramSmall from "@assets/image_1768738376698-480.webp";
 
 import teamStock from "@assets/stock_images/product_management_t_88b107ee.webp";
-import teamStockSmall from "@assets/stock_images/product_management_t_88b107ee-480.webp";
 import dataStock from "@assets/stock_images/data_analytics_dashb_3073aad5.webp";
-import dataStockSmall from "@assets/stock_images/data_analytics_dashb_3073aad5-480.webp";
 import meetingStock from "@assets/stock_images/modern_office_meetin_da6ae2cf.webp";
-import meetingStockSmall from "@assets/stock_images/modern_office_meetin_da6ae2cf-480.webp";
 import officeStock from "@assets/stock_images/tech_startup_open_of_92404904.webp";
-import officeStockSmall from "@assets/stock_images/tech_startup_open_of_92404904-480.webp";
 import codingStock from "@assets/stock_images/coding_laptop_coffee_c93af597.webp";
-import codingStockSmall from "@assets/stock_images/coding_laptop_coffee_c93af597-480.webp";
 import startupStock from "@assets/stock_images/professional_startup_f5ba071b.webp";
-import startupStockSmall from "@assets/stock_images/professional_startup_f5ba071b-480.webp";
+
+/** URLs of the smaller copies made by script/gen-blog-pictures.ts, by file name. */
+const COPIES = Object.fromEntries(
+  Object.entries(
+    import.meta.glob<string>("@assets/**/*-{480,800}.webp", { eager: true, query: "?url", import: "default" })
+  ).map(([path, url]) => [path.split("/").pop()!.replace(".webp", ""), url])
+);
 
 /** What each picture shows, its width, and its 480px copy. */
-const PICTURES: Record<string, { small: string; width: number; alt: string }> = {
-  [aiRobot]: { small: aiRobotSmall, width: 1024, alt: "Robot hand shaking a human hand" },
-  [aiAbstract]: { small: aiAbstractSmall, width: 1024, alt: "Line drawing of a brain labelled AI with circuit lines flowing out of it" },
-  [frameworkDiagram]: { small: frameworkDiagramSmall, width: 1024, alt: "Technical drawing of a blue frame with its dimensions marked" },
-  [growthChart]: { small: growthChartSmall, width: 1024, alt: "Blue bars and arrows rising from left to right" },
-  [leadershipAbstract]: { small: leadershipAbstractSmall, width: 1024, alt: "Glowing blue node connected to a ring of smaller nodes" },
-  [leadershipCompass]: { small: leadershipCompassSmall, width: 1024, alt: "Ship's wheel with a compass at its centre" },
-  [marketResearch]: { small: marketResearchSmall, width: 1024, alt: "Magnifying glass over a field of small glowing symbols" },
-  [magnifyingGlass]: { small: magnifyingGlassSmall, width: 1024, alt: "Magnifying glass over scattered data points" },
-  [geometricFramework]: { small: geometricFrameworkSmall, width: 1024, alt: "Cluster of blue cubes drawn in perspective" },
-  [scalableArch]: { small: scalableArchSmall, width: 1024, alt: "Blue and grey blocks rising in steps" },
-  [minimalBg]: { small: minimalBgSmall, width: 1024, alt: "Overlapping grey and navy triangles" },
-  [productFrameworkDiagram]: { small: productFrameworkDiagramSmall, width: 1200, alt: "Nested circles: the product sits inside the entire product experience, which sits inside the customer experience" },
-  [teamStock]: { small: teamStockSmall, width: 1200, alt: "Four people bumping fists over a desk covered in printed reports" },
-  [dataStock]: { small: dataStockSmall, width: 1200, alt: "Laptop showing a line chart and a pie chart" },
-  [meetingStock]: { small: meetingStockSmall, width: 1200, alt: "Colleagues talking around desks in a bright office" },
-  [officeStock]: { small: officeStockSmall, width: 1200, alt: "Desk with a laptop, newspaper, calculator and coffee" },
-  [codingStock]: { small: codingStockSmall, width: 1200, alt: "Laptop with code on its screen beside a coffee mug" },
-  [startupStock]: { small: startupStockSmall, width: 1200, alt: "People working over printed plans at a shared table" },
+const PICTURES: Record<string, { file: string; width: number; alt: string }> = {
+  [aiRobot]: { file: "robot_hand_shaking_human_hand_product_decision", width: 1024, alt: "Robot hand shaking a human hand" },
+  [aiAbstract]: { file: "minimalist_abstract_line_art_representing_ai_and_data_flow", width: 1024, alt: "Line drawing of a brain labelled AI with circuit lines flowing out of it" },
+  [frameworkDiagram]: { file: "product_framework_blueprint_schematic", width: 1024, alt: "Technical drawing of a blue frame with its dimensions marked" },
+  [growthChart]: { file: "abstract_growth_chart_and_upward_trends_for_product_knowledge", width: 1024, alt: "Blue bars and arrows rising from left to right" },
+  [leadershipAbstract]: { file: "abstract_concept_of_leadership_and_connection", width: 1024, alt: "Glowing blue node connected to a ring of smaller nodes" },
+  [leadershipCompass]: { file: "leadership_steering_wheel_compass", width: 1024, alt: "Ship's wheel with a compass at its centre" },
+  [marketResearch]: { file: "market_research_data_analysis_abstract", width: 1024, alt: "Magnifying glass over a field of small glowing symbols" },
+  [magnifyingGlass]: { file: "stylized_magnifying_glass_and_data_points_for_market_research", width: 1024, alt: "Magnifying glass over scattered data points" },
+  [geometricFramework]: { file: "abstract_composition_of_geometric_shapes_representing_product_frameworks", width: 1024, alt: "Cluster of blue cubes drawn in perspective" },
+  [scalableArch]: { file: "scalable_product_architecture_abstract", width: 1024, alt: "Blue and grey blocks rising in steps" },
+  [minimalBg]: { file: "minimalist_professional_abstract_geometric_background_with_blue_and_gray_tones", width: 1024, alt: "Overlapping grey and navy triangles" },
+  [productFrameworkDiagram]: { file: "image_1768738376698", width: 1200, alt: "Nested circles: the product sits inside the entire product experience, which sits inside the customer experience" },
+  [teamStock]: { file: "product_management_t_88b107ee", width: 1200, alt: "Four people bumping fists over a desk covered in printed reports" },
+  [dataStock]: { file: "data_analytics_dashb_3073aad5", width: 1200, alt: "Laptop showing a line chart and a pie chart" },
+  [meetingStock]: { file: "modern_office_meetin_da6ae2cf", width: 1200, alt: "Colleagues talking around desks in a bright office" },
+  [officeStock]: { file: "tech_startup_open_of_92404904", width: 1200, alt: "Desk with a laptop, newspaper, calculator and coffee" },
+  [codingStock]: { file: "coding_laptop_coffee_c93af597", width: 1200, alt: "Laptop with code on its screen beside a coffee mug" },
+  [startupStock]: { file: "professional_startup_f5ba071b", width: 1200, alt: "People working over printed plans at a shared table" },
 };
 
 /** Props for a post's <img>. `sizes` is how wide the layout shows it. */
 export function pictureProps(post: BlogPost, sizes: string) {
-  const { small, width, alt } = PICTURES[post.image];
-  return { src: post.image, srcSet: `${small} 480w, ${post.image} ${width}w`, sizes, alt };
+  const { file, width, alt } = PICTURES[post.image];
+  const srcSet = `${COPIES[`${file}-480`]} 480w, ${COPIES[`${file}-800`]} 800w, ${post.image} ${width}w`;
+  return { src: post.image, srcSet, sizes, alt };
 }
 
 export interface BlogPost {

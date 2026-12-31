@@ -257,7 +257,7 @@ export default function Blog() {
                         onClick={() => { handleCategoryChange(cat); document.getElementById("articles")?.scrollIntoView({ behavior: "smooth" }); }}
                         className="inline-flex items-center gap-1.5 text-sm font-medium px-3.5 py-1.5 rounded-full border border-border hover:border-primary/40 hover:bg-primary/5 hover:text-primary transition-all text-foreground"
                       >
-                        <span className={`w-2 h-2 rounded-full shrink-0 ${CAT_DOT[cat]}`} />
+                        <span className={`w-2 h-2 rounded-full shrink-0 ${CAT_DOT[cat] || "bg-muted-foreground"}`} />
                         {cat}
                         <span className="text-muted-foreground text-xs">{categoryCounts[cat] ?? 0}</span>
                       </button>
@@ -311,7 +311,7 @@ export default function Blog() {
                       : "bg-background border-border text-muted-foreground hover:border-primary/40 hover:text-foreground hover:bg-primary/5"
                   }`}
                 >
-                  <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${activeCategory === cat ? "bg-white" : CAT_DOT[cat]}`} />
+                  <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${activeCategory === cat ? "bg-white" : CAT_DOT[cat] || "bg-muted-foreground"}`} />
                   {cat}
                   <span className={`text-xs rounded-full px-1.5 py-0.5 font-bold leading-none ${activeCategory === cat ? "bg-white text-primary" : "bg-muted text-muted-foreground"}`}>
                     {categoryCounts[cat] ?? 0}

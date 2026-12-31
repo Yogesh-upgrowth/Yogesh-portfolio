@@ -153,11 +153,11 @@ for (const [slug, figure] of Object.entries(CASE_STUDY_FIGURES)) {
     .render()
     .asPng();
   if (png.length < 12000) throw new Error(`${slug}: the chart drew almost nothing. Are the fonts installed?`);
-  for (const size of ["small", "large"] as const) {
+  for (const width of FIGURE_WIDTHS) {
     await sharp(png)
-      .resize(FIGURE_WIDTHS[size])
+      .resize(width)
       .webp({ quality: 90, effort: 6 })
-      .toFile(path.resolve("client/public" + figureSrc(slug, size)));
+      .toFile(path.resolve("client/public" + figureSrc(slug, width)));
   }
 }
 console.log(`[figures] wrote ${only.size || Object.keys(CASE_STUDY_FIGURES).length} charts to client/public/figures/`);

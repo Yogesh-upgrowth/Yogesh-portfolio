@@ -50,15 +50,17 @@ function outputFileFor(routePath: string): string {
 }
 
 /**
- * Pages are complete without JavaScript, so load it after the first paint, when
- * it no longer competes with the fonts. Hidden tabs never paint: start at once.
+ * Pages are complete without JavaScript, so it loads once they are on screen,
+ * when it no longer competes with the fonts. The timer covers tabs opened in the
+ * background and crawlers, which may never paint. A module only ever runs once,
+ * so it does not matter that both fire.
  */
 function deferScript(template: string): string {
   const [tag, src] = template.match(/<script type="module"[^>]* src="([^"]+)"><\/script>/) ?? [];
   if (!tag) throw new Error("dist/public/index.html has no module script to defer.");
   return template.replace(
     tag,
-    `<script>(()=>{const go=()=>{const s=document.createElement("script");s.type="module";s.crossOrigin="";s.src="${src}";document.head.append(s)};document.hidden?go():requestAnimationFrame(()=>setTimeout(go))})()</script>`
+    `<script>{const go=()=>import("${src}");new PerformanceObserver(go).observe({type:"paint",buffered:true});addEventListener("load",()=>setTimeout(go,1000))}</script>`
   );
 }
 

@@ -6,7 +6,7 @@
 import { existsSync, readFileSync } from "fs";
 import path from "path";
 import { CASE_STUDY_SLUGS, getAllRoutePaths, ogImagePath } from "../shared/seo-data";
-import { CASE_STUDY_FIGURES, figureNumbers, figureSrc } from "../client/src/data/case-study-figures";
+import { CASE_STUDY_FIGURES, FIGURE_WIDTHS, figureNumbers, figureSrc } from "../client/src/data/case-study-figures";
 
 /** What a reader sees on the page, without the chart's own caption. */
 function pageText(slug: string): string {
@@ -34,9 +34,9 @@ export function checkImages() {
       errors.push(`"${slug}" has no chart`);
       continue;
     }
-    for (const size of ["small", "large"] as const) {
-      if (!existsSync(path.resolve("client/public" + figureSrc(slug, size)))) {
-        errors.push(`"${slug}" is missing ${figureSrc(slug, size)}`);
+    for (const width of FIGURE_WIDTHS) {
+      if (!existsSync(path.resolve("client/public" + figureSrc(slug, width)))) {
+        errors.push(`"${slug}" is missing ${figureSrc(slug, width)}`);
       }
     }
     const text = pageText(slug);

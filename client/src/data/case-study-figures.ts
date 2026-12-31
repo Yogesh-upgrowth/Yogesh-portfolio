@@ -262,17 +262,17 @@ export function figureAlt(figure: CaseStudyFigure): string {
   return `${figure.title}: ${figure.rows.map((r) => `${r.value} ${r.label}`).join("; ")}.`;
 }
 
-export const FIGURE_WIDTHS = { small: 480, large: 1200 } as const;
+export const FIGURE_WIDTHS = [480, 800, 1200] as const;
 
-export function figureSrc(slug: string, size: keyof typeof FIGURE_WIDTHS = "large"): string {
-  return `/figures/${slug}-${FIGURE_WIDTHS[size]}.webp`;
+export function figureSrc(slug: string, width: (typeof FIGURE_WIDTHS)[number] = 1200): string {
+  return `/figures/${slug}-${width}.webp`;
 }
 
 /** Props for the chart's <img>, shared by the listing card and the page. */
 export function figureImage(slug: string, sizes: string) {
   return {
     src: figureSrc(slug),
-    srcSet: `${figureSrc(slug, "small")} ${FIGURE_WIDTHS.small}w, ${figureSrc(slug)} ${FIGURE_WIDTHS.large}w`,
+    srcSet: FIGURE_WIDTHS.map((width) => `${figureSrc(slug, width)} ${width}w`).join(", "),
     sizes,
     alt: figureAlt(CASE_STUDY_FIGURES[slug]),
     width: 1200,
