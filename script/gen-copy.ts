@@ -15,12 +15,18 @@ import { writeFileSync, mkdirSync } from "fs";
 import { pathToFileURL } from "url";
 import { PROOF } from "../shared/proof";
 import { OFFERS } from "../shared/services";
+import { getAllRoutePaths } from "../shared/seo-data";
 import { MARKETPLACE_SERVICES, RATE_CARD } from "../shared/marketplace-services";
 
 const SITE = "pmyogesh.com";
 
 /** Facts. Nothing here may be asserted that the proof database cannot back. */
 const N = Object.fromEntries(PROOF.map((c) => [c.id, `${c.value} ${c.label}`]));
+
+/** The dollar price of a site offer, so profile texts cannot quote an old one. */
+function usd(offer: string): string {
+  return OFFERS.find((o) => o.name === offer)!.price!.split(" / ")[0]!;
+}
 
 interface PlatformCopy {
   platform: string;
@@ -147,7 +153,7 @@ const COPY: PlatformCopy[] = [
       "Two kinds of people get hired for growth roles: the ones who write the strategy and the ones who wire it up. I have had to be both, mostly because the handoff between them is where most growth work dies.\n\nRecent shape of the work: taking a consumer utility to 45M+ monthly actives; an insurance funnel rebuild delivering 1200% revenue growth in a year; a notification system for over a million users that raised revenue per user 34% while cutting unsubscribes 61%; a programmatic SEO engine that brought organic acquisition cost to ₹31 and eventually supplied 61% of new users.\n\nI am comfortable owning a number end to end and equally comfortable being the person who tells you the number you are tracking is the wrong one.\n\nWriting and case studies at " + SITE + ".",
     bio1200: "",
     skills: ["Product Management", "Growth", "Monetization", "Pricing Strategy", "SEO", "Programmatic SEO", "Retention", "Activation", "Funnel Optimization", "Product Analytics", "A/B Testing", "Fintech", "Marketplaces", "Automation", "Content Strategy"],
-    deepLink: "https://" + SITE + "/case-study/notification-system-34-arpu",
+    deepLink: "https://" + SITE + "/case-study/scalable-notification-system",
   },
   {
     platform: "ateam",
@@ -171,7 +177,7 @@ const COPY: PlatformCopy[] = [
       "Most growth marketing engagements end at the click. Mine start there, because the expensive problem is almost always what happens after it.\n\nI come from product rather than agency, which changes what I can touch. Instead of reallocating budget across channels I can change the onboarding step that loses 40% of a cohort, or the price point that is quietly selecting for users who churn. Results that came from working that way: blended customer acquisition cost reduced 30% without giving up volume; revenue per user up 34% on a base of over a million; organic acquisition cost down to ₹31 through a programmatic SEO engine that went on to supply 61% of new users.\n\n10+ years, fintech and consumer apps, all of it documented with numbers at " + SITE + ".",
     bio1200: "",
     skills: ["Growth Marketing", "Customer Acquisition", "Retention Marketing", "Lifecycle Marketing", "CRO", "SEO", "Programmatic SEO", "Marketing Analytics", "Attribution", "Pricing", "Monetization", "A/B Testing", "Fintech", "Mobile Growth", "Content Strategy"],
-    deepLink: "https://" + SITE + "/consulting/growth-funnel-audit",
+    deepLink: "https://" + SITE + "/consulting/consumer-app-growth-consultant",
   },
   {
     platform: "growth-collective",
@@ -195,7 +201,7 @@ const COPY: PlatformCopy[] = [
       "I consult on product growth and monetisation, working mainly with Indian fintech, mobility and consumer companies.\n\nMy background is operating rather than advisory: a decade in product roles at Loanwiser, CarInfo, KNIPEX Tools and UpGrowth, leading teams of 50+ and owning products through scale. That matters for the Indian market specifically, where unit economics are tight enough that growth advice written for Western SaaS usually does not survive contact with the P&L. The work I point to was all done here: a consumer product taken past 45M monthly actives, an insurance funnel rebuilt into 1200% revenue growth, organic acquisition cost brought to ₹31, and an intent scoring engine worth ₹4.2Cr in incremental revenue.\n\nBased in Jaipur. Engagements from two-week diagnostics to fractional leadership. Thirty case studies at " + SITE + ".",
     bio1200: "",
     skills: ["Product Consulting", "Growth Strategy", "Monetization", "Unit Economics", "Pricing", "Fintech", "Mobility", "Consumer Internet", "Product Analytics", "Team Leadership", "Go-to-Market", "SEO", "Marketplaces", "Digital Transformation", "Fractional Product Leadership"],
-    deepLink: "https://" + SITE + "/consulting",
+    deepLink: "https://" + SITE + "/consulting/fractional-product-manager",
   },
   {
     platform: "glg",
@@ -258,7 +264,7 @@ const COPY: PlatformCopy[] = [
       "A one-person consulting practice based in Jaipur, Rajasthan, serving fintech, consumer app and marketplace businesses remotely.\n\nEngagement types range from a two-week product growth diagnostic through funnel and monetisation audits to 90-day growth sprints and ongoing fractional product growth leadership. Programmatic SEO builds and content programmes are offered as separate engagements.\n\nThe practice is built on a decade of in-house product experience across lending, insurance distribution, consumer mobility and industrial tooling. Documented outcomes include organic sessions taken from zero to 100K per month with 380+ top-ten rankings, customer acquisition cost reduced 30% at constant volume, and revenue per user increased 34% across a base exceeding one million users.\n\nThirty case studies, each with its numbers and its failures, are published at " + SITE + ".",
     bio1200: "",
     skills: ["Product Consulting", "Growth Consulting", "Monetization Strategy", "SEO Services", "Conversion Optimization", "Product Analytics", "Content Strategy", "Fintech Consulting", "Mobile App Consulting", "Marketplace Strategy"],
-    deepLink: "https://" + SITE + "/consulting",
+    deepLink: "https://" + SITE + "/work",
     notes: "NAP (name, address, phone) must be byte-identical to the Clutch and Google Business Profile listings or the citation signal is wasted. Decide the canonical NAP string once, before creating any of the three.",
   },
   {
@@ -271,7 +277,7 @@ const COPY: PlatformCopy[] = [
       "Product growth and monetisation consulting for fintech, consumer app and marketplace companies.\n\nServices: product growth diagnostics, growth funnel audits, monetisation and pricing audits, 90-day growth sprints, fractional product growth leadership, and programmatic SEO builds.\n\n10+ years of in-house product experience across lending, insurance distribution, consumer mobility and industrial tooling, including scaling a consumer product beyond 45M monthly active users.\n\nServing clients remotely worldwide from Jaipur, Rajasthan. Case studies and pricing at " + SITE + ".",
     bio1200: "",
     skills: ["Business consultant", "Marketing consultant", "Internet marketing service", "Software company"],
-    deepLink: "https://" + SITE + "/consulting",
+    deepLink: "https://" + SITE + "/work",
     notes: "GBP requires video verification for service-area businesses and will ask you to show the workspace and proof of trading. Primary category: 'Business consultant'. Set it as a service-area business with no displayed street address unless you are willing to publish one. The four 'skills' above are GBP categories, not free text.",
   },
   {
@@ -281,10 +287,10 @@ const COPY: PlatformCopy[] = [
     headline120: "Available for product growth, monetisation, funnel and programmatic SEO engagements | Fintech & consumer apps",
     oneLiner150: "Taking on product growth, monetisation, funnel and programmatic SEO engagements. Fixed scope, fixed price, published rates.",
     bio300:
-      "Available for project work in product growth, monetisation and programmatic SEO.\n\nWhat an engagement usually looks like: a two-week diagnostic at $1,500 that produces a ranked list of what is actually costing you revenue; a funnel or monetisation audit at $2,500; a 90-day sprint at $9,000 where I stay through implementation; or fractional growth leadership at $4,000 a month. Content and SEO work is priced separately and published on the site.\n\nI publish rates because withholding them wastes a call. I also publish the interventions that failed, for the same reason.\n\n10+ years in product across Indian fintech, mobility and consumer apps. Thirty case studies with the numbers attached at " + SITE + ".",
+      "Available for project work in product growth, monetisation and programmatic SEO.\n\nWhat an engagement usually looks like: a two-week diagnostic at " + usd("Product Growth Diagnostic") + " that produces a ranked list of what is actually costing you revenue; a funnel or monetisation audit at " + usd("Growth Funnel Audit") + "; a 90-day sprint at " + usd("90-Day Growth Sprint") + " where I stay through implementation; or fractional growth leadership at " + usd("Fractional Product Growth Lead") + " a month. Content and SEO work is priced separately and published on the site.\n\nI publish rates because withholding them wastes a call. I also publish the interventions that failed, for the same reason.\n\n10+ years in product across Indian fintech, mobility and consumer apps. Thirty case studies with the numbers attached at " + SITE + ".",
     bio1200: "",
     skills: ["Product Management", "Growth Strategy", "Monetization", "Pricing Strategy", "Search Engine Optimization (SEO)", "Content Strategy", "Conversion Rate Optimization", "Product Analytics", "Fintech", "Management Consulting"],
-    deepLink: "https://" + SITE + "/consulting",
+    deepLink: "https://" + SITE + "/work",
   },
   {
     platform: "fiverr",
@@ -332,6 +338,11 @@ function overlap(a: string, b: string): number {
 }
 
 export function genCopy() {
+  const routes = new Set(getAllRoutePaths());
+  const links = [...COPY.map((c) => c.deepLink), ...MARKETPLACE_SERVICES.map((m) => m.evidenceUrl)];
+  const dead = links.filter((link) => !routes.has(new URL(link).pathname));
+  if (dead.length) throw new Error(`[copy] these links are not pages on the site: ${dead.join(", ")}`);
+
   mkdirSync("copy", { recursive: true });
 
   for (const c of COPY) {

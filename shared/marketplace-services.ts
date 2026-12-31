@@ -12,6 +12,11 @@
  * case studies; anything that is not stays off the list.
  */
 
+import { OFFERS } from "./services";
+import { BLOG_SLUGS, CASE_STUDY_SLUGS } from "./seo-data";
+
+const [diagnostic, funnelAudit] = OFFERS;
+
 export interface MarketplaceService {
   name: string;
   /** The category buyers actually browse on marketplaces. */
@@ -30,64 +35,64 @@ export const MARKETPLACE_SERVICES: MarketplaceService[] = [
     category: "Product Management / Growth",
     evidence: "3.8M to 45M+ monthly active users; 1200% insurance revenue growth in 12 months",
     evidenceUrl: "https://pmyogesh.com/case-study/carinfo-45m-mau",
-    entryPrice: "$149 / ₹12,000 — 48-hour growth teardown",
-    corePrice: "$1,500 / ₹1,25,000 — 2-week diagnostic",
+    entryPrice: "$149 / ₹14,500 — 48-hour growth teardown",
+    corePrice: `${diagnostic.price} — 2-week diagnostic`,
   },
   {
     name: "Programmatic SEO builds",
     category: "SEO / Technical SEO",
     evidence: "0 to 100K monthly organic sessions; 380+ top-10 rankings; organic CAC ₹31",
     evidenceUrl: "https://pmyogesh.com/case-study/seo-0-to-100k",
-    entryPrice: "$199 / ₹16,000 — programmatic SEO opportunity audit",
-    corePrice: "$4,000 / ₹3,30,000 — full build",
+    entryPrice: "$199 / ₹19,000 — programmatic SEO opportunity audit",
+    corePrice: "$4,000 / ₹3,85,000 — full build",
   },
   {
     name: "SEO strategy & competitor teardowns",
     category: "SEO",
     evidence: "#1 rankings in a competitive fintech niche; 10x traffic growth by reverse-engineering competitors",
     evidenceUrl: "https://pmyogesh.com/case-study/rank-1-fintech-keywords",
-    entryPrice: "$149 / ₹12,000 — competitor SEO teardown",
-    corePrice: "$2,000 / ₹1,65,000 — strategy engagement",
+    entryPrice: "$149 / ₹14,500 — competitor SEO teardown",
+    corePrice: "$2,000 / ₹1,90,000 — strategy engagement",
   },
   {
     name: "Long-form content & content strategy",
     category: "Writing / Content Strategy",
-    evidence: "57 published long-form articles and 30 case studies; content engine behind 100K monthly sessions",
+    evidence: `${BLOG_SLUGS.length} published long-form articles and ${CASE_STUDY_SLUGS.length} case studies; content engine behind 100K monthly sessions`,
     evidenceUrl: "https://pmyogesh.com/blog",
-    entryPrice: "$99 / ₹8,000 per article",
-    corePrice: "$1,200 / ₹1,00,000 per month — content programme",
+    entryPrice: "$99 / ₹9,500 per article",
+    corePrice: "$1,200 / ₹1,15,000 per month — content programme",
   },
   {
     name: "PRDs, specs & product documentation",
     category: "Technical Writing / Product",
     evidence: "Experience writing product specs across fintech, mobility and multi-product teams",
     evidenceUrl: "https://pmyogesh.com/blog/writing-effective-prds-guide",
-    entryPrice: "$99 / ₹8,000 per PRD",
-    corePrice: "$75 / ₹6,000 per hour",
+    entryPrice: "$99 / ₹9,500 per PRD",
+    corePrice: "$75 / ₹7,200 per hour",
   },
   {
     name: "Product analytics & funnel instrumentation",
     category: "Data & Analytics",
     evidence: "Channel-level attribution rebuilt from scratch, cutting blended CAC 30% with volume held",
     evidenceUrl: "https://pmyogesh.com/case-study/user-acquisition-cac-30",
-    entryPrice: "$149 / ₹12,000 — funnel instrumentation review",
-    corePrice: "$2,500 / ₹2,10,000 — full audit",
+    entryPrice: "$149 / ₹14,500 — funnel instrumentation review",
+    corePrice: `${funnelAudit.price} — full audit`,
   },
   {
     name: "ML-driven growth & scoring models",
     category: "Machine Learning / Growth",
     evidence: "Intent scoring worth ₹4.2Cr incremental revenue; LTV modelling at 81% precision",
     evidenceUrl: "https://pmyogesh.com/case-study/real-time-intent-scoring-engine",
-    entryPrice: "$199 / ₹16,000 — model opportunity assessment",
-    corePrice: "$5,000 / ₹4,10,000 — build",
+    entryPrice: "$199 / ₹19,000 — model opportunity assessment",
+    corePrice: "$5,000 / ₹4,80,000 — build",
   },
   {
     name: "Workflow automation (n8n)",
     category: "Automation",
     evidence: "Automation pipelines for content and growth operations",
     evidenceUrl: "https://pmyogesh.com/about-yogesh-yadav",
-    entryPrice: "$99 / ₹8,000 per workflow",
-    corePrice: "$75 / ₹6,000 per hour",
+    entryPrice: "$99 / ₹9,500 per workflow",
+    corePrice: "$75 / ₹7,200 per hour",
   },
 ];
 
@@ -100,5 +105,5 @@ export const RATE_CARD = {
   fx_rate: 95.89,
   fx_as_of: "2026-09-25",
   note:
-    "Derived from seo/config/rate-benchmarks.json, not chosen. Marketplace hourly sits above Upwork's $25-45 PM median band and below the $60-130 experienced-freelancer band, which is where a nine-year operator belongs on a surface that still has to earn its first reviews. Direct hourly sits between the experienced-freelance average ($103) and the fractional-CMO floor ($200). The expert-network rate is unchanged: $300 is mid-band for those networks and they do not negotiate. None of these is discounted to match a marketplace.",
+    "Derived from seo/config/rate-benchmarks.json, not chosen. Marketplace hourly sits above Upwork's $25-45 PM median band and below the $60-130 experienced-freelancer band, which is where 10+ years of experience belongs on a surface that still has to earn its first reviews. Direct hourly sits between the experienced-freelance average ($103) and the fractional-CMO floor ($200). The expert-network rate is unchanged: $300 is mid-band for those networks and they do not negotiate. None of these is discounted to match a marketplace.",
 };

@@ -9,7 +9,7 @@
 import { readFileSync } from "fs";
 import { fileURLToPath } from "url";
 import { OFFERS } from "../shared/services";
-import { RATE_CARD } from "../shared/marketplace-services";
+import { MARKETPLACE_SERVICES, RATE_CARD } from "../shared/marketplace-services";
 
 /** How far a pair may drift before it is a different price in each currency. */
 const TOLERANCE = 0.03;
@@ -40,8 +40,14 @@ export function checkRates(): void {
   }
 
   const problems: string[] = [];
-  for (const o of OFFERS) {
-    if (!o.price) continue;
+  const priced = [
+    ...OFFERS.flatMap((o) => (o.price ? [{ name: o.name, price: o.price }] : [])),
+    ...MARKETPLACE_SERVICES.flatMap((m) => [
+      { name: m.name, price: m.entryPrice },
+      { name: m.name, price: m.corePrice },
+    ]),
+  ];
+  for (const o of priced) {
     const pair = parsePair(o.price);
     if (!pair) {
       problems.push(`${o.name}: "${o.price}" does not carry both currencies (G15)`);
@@ -69,7 +75,7 @@ export function checkRates(): void {
       problems.map((p) => `  - ${p}`).join("\n"));
   }
   console.log(
-    `[rates] ${OFFERS.filter((o) => o.price).length} priced offers consistent at ` +
+    `[rates] ${priced.length} prices consistent at ` +
       `₹${rate}/$1 (${as_of})`,
   );
 }
