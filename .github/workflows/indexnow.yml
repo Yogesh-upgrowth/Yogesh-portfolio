@@ -1,0 +1,17 @@
+# Tells Bing and the other IndexNow search engines which pages changed after a
+# production deploy. Previews are skipped.
+name: indexnow
+
+on:
+  deployment_status:
+
+permissions:
+  contents: read
+
+jobs:
+  submit:
+    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node script/indexnow.mjs
