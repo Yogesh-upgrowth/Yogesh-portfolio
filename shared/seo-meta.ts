@@ -89,7 +89,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   "/consulting/saas-product-consultant": {
     keyword: "saas product consultant",
     title: "SaaS Product Consultant for Activation and Pricing",
-    description: "Look inside an illustrative trial-to-paid funnel, check CAC payback and explore published B2B platform work before booking a growth diagnostic.",
+    description: "Review SaaS onboarding with Yogesh Yadav. Find where workspaces stall between a trial, the first shared result, payment and renewal. See a worked example.",
   },
 
   /* ── Case-study topic hubs ────────────────────────────────── */
@@ -346,7 +346,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   },
   "/blog/prioritization-frameworks-every-pm": {
     keyword: "moscow method",
-    title: "MoSCoW Prioritization Method with Examples and RICE",
+    title: "MoSCoW Prioritization Examples and RICE for Sprint Planning",
     description: "Try MoSCoW prioritization on a fixed deadline. Adjust team capacity, compare Must, Should and Could items, then use RICE for optional work.",
   },
   "/blog/setting-strong-product-vision": {
@@ -382,7 +382,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   "/blog/north-star-metrics-how-to": {
     keyword: "north star metric",
     title: "North Star Metric Examples for SaaS, Apps and E-commerce",
-    description: "Choose a North Star metric for SaaS, apps, e-commerce or insurance. Follow a worked example and test whether repeat use delivers value.",
+    description: "Compare North Star metric examples for SaaS, ecommerce and consumer apps. Count shared reports, completed driver tasks and kept orders step by step.",
   },
   "/blog/funnel-analysis-product-managers": {
     keyword: "funnel analysis",
@@ -392,7 +392,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   "/blog/ab-testing-product-decisions": {
     keyword: "ab testing",
     title: "A/B Testing for Products with a Sample Size Calculator",
-    description: "Plan an A/B test from a baseline and target conversion rate. Calculate sample size and see why a checkout lift can disappear after refunds.",
+    description: "Use a checkout UX A/B testing framework to set a hypothesis, calculate sample size and check whether an apparent conversion lift survives returns.",
   },
   "/blog/product-analytics-improve-retention": {
     keyword: "product analytics",

@@ -13,7 +13,7 @@ export const resources = [
   },
   {
     path: "/templates/prd", id: "prd",
-    title: "Free PRD Template with Fintech and SaaS Examples",
+    title: "Free PRD Template in Word and PDF with a Filled Example",
     keyword: "PRD template",
     description: "Download a blank PRD and a filled fintech example in Word or PDF. Adapt the acceptance criteria to a SaaS invite flow using the example on this page.",
   },
@@ -25,7 +25,7 @@ export const resources = [
   },
   {
     path: "/templates/cohort-analysis", id: "cohort",
-    title: "Cohort Analysis Example and Template for Excel and Sheets",
+    title: "Cohort Analysis Template for Excel and Google Sheets",
     keyword: "cohort analysis template",
     description: "Download an editable app retention matrix with weekly cohorts, formulas and a channel mix example. Learn how to exclude incomplete observation periods.",
   },
