@@ -34,7 +34,7 @@ function Sample() {
   const valid=p>=0.0001 && p<=0.9999 && q>=0.0001 && q<=0.9999 && Math.abs(q-p)+Number.EPSILON>=0.0001;
   const n=Math.ceil(((1.959964*Math.sqrt(2*m*(1-m))+0.841621*Math.sqrt(p*(1-p)+q*(1-q)))/(q-p))**2);
   return <div className="mt-5 rounded-xl p-4 bg-muted/40">
-    <h3 className="text-lg font-semibold">A/B test sample size calculator</h3>
+    <h3 className="text-lg font-semibold">A/B testing sample size calculator</h3>
     <p className="text-sm mt-2">Two independent groups of equal size, two-sided 5% significance and 80% power. This normal approximation needs enough successes and failures per group.</p>
     <div className="grid gap-3 sm:grid-cols-2 my-3">{[a,b].map((v,i)=><label className="text-sm font-medium" key={i}>{i?"Target conversion (%)":"Baseline conversion (%)"}
       <input type="number" min="0.01" max="99.99" step="0.01" value={v} className="w-full bg-background p-2 border rounded block" onChange={e=>(i?setB:setA)(e.target.value)} onBlur={()=>{if(valid&&n*Math.min(p,q,1-p,1-q)>=10&&(a!=="10"||b!=="11")) calculatedOnce()}}/>

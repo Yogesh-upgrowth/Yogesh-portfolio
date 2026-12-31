@@ -61,6 +61,19 @@ export default function Home() {
             <Link className="text-primary underline" href="/work/carinfo">CarInfo growth story</Link> or{" "}
             <Link className="text-primary underline" href="/about-yogesh-yadav">check my role and measurement notes</Link>.
           </p>
+          <div className="mt-8 rounded-xl bg-muted/60 p-5 sm:p-6">
+            <h3 className="font-serif text-xl font-bold">Bring a product decision to your next review</h3>
+            <div className="mt-3 grid gap-4 sm:grid-cols-3">
+              {[
+                ["/templates/cohort-analysis", "Compare customer cohorts", "Check whether people return at the same point in their journey."],
+                ["/tools/rice-score-calculator", "Rank ideas with RICE", "See which feature moves up when your assumptions change."],
+                ["/templates/prd", "Download a PRD template", "Turn the chosen idea into a requirement someone can test."],
+              ].map(([url,label,detail]) => <div key={url}>
+                <Link href={url} className="font-semibold text-primary underline underline-offset-4">{label}</Link>
+                <p className="text-sm text-muted-foreground mt-1">{detail}</p>
+              </div>)}
+            </div>
+          </div>
         </section>
         <Suspense fallback={<SectionLoader />}>
           <TrustStack />
