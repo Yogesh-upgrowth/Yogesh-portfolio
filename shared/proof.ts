@@ -44,15 +44,15 @@ export const PROOF: ProofClaim[] = [
   },
   {
     id: "industries",
-    value: "5",
-    label: "Industries",
+    value: "6",
+    label: "Product areas",
     source: { kind: "biographical" },
-    note: "Fintech, Mobility, SaaS, Marketplaces, E-commerce.",
+    note: "SaaS, automotive and mobility, insurtech, consumer apps, e-commerce and marketplaces, fintech.",
   },
   {
     id: "insurance-growth",
     value: "680×",
-    label: "Insurance Growth",
+    label: "Growth in one insurance revenue line",
     source: {
       kind: "work-story",
       slug: "carinfo",

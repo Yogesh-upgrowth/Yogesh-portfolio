@@ -203,8 +203,9 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "marketplace-product-consultant",
-    heading: "Marketplace & Comparison Platform Consultant",
+    heading: "E-commerce Growth & Marketplace Product Consultant",
     intro: [
+      "For a D2C store, I start with the product someone wanted, the variants in stock and the price including delivery. For a marketplace, I also need to know whether a seller could fulfil the order in that postcode.",
       "Comparison platforms look like content problems and are actually data problems. The interface is the easy part; keeping upstream prices, rates and availability honest at scale is what decides whether anyone returns, and it is where most of these products quietly fail.",
       "The work here covers a real-time cab fare engine aggregating across Uber, Ola and InDrive, a remittance comparison platform built for the Indian market, and scaling one of them from 1K to 100K monthly users on organic acquisition alone.",
     ],
@@ -239,8 +240,8 @@ export const SERVICES: Service[] = [
     slug: "saas-product-consultant",
     heading: "B2B & SaaS Product Consultant",
     intro: [
-      "A caveat worth stating before you read further: the deepest published work on this site is consumer and fintech, not subscription SaaS. If your question is specifically about trial conversion, net revenue retention or seat expansion, that is a different problem from the ones documented below, and you should ask me directly what I have actually done rather than take a service page's word for it.",
-      "What the work here does cover is the B2B side of platform products: systems that hold under transaction volume, lead conversion engines that move real revenue, and the operational architecture underneath both. That is usually what breaks first in a B2B product, and it is what the case studies below are about.",
+      "My published B2B work covers lead conversion and platforms handling high transaction volumes. The SaaS trial and pricing examples here show how I would design a review. They use illustrative numbers so you can test the method against your own workspace data.",
+      "I start with the workspace that signed up. Then I follow its first shared result, the decision to pay and the first renewal. Counting individual seats can make one large customer look like a whole cohort of new teams.",
     ],
     workItems: [
       {

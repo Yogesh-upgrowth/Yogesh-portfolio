@@ -7,15 +7,15 @@ export const resources = [
   },
   {
     path: "/tools/retention-rate-calculator", id: "retention",
-    title: "Retention Rate Calculator for Customers and Apps",
+    title: "Retention Rate Formula and Calculator for Customers and Apps",
     keyword: "retention rate calculator",
     description: "Calculate customer retention and churn or measure exact-day app retention for D1, D7 and D30. See both formulas and compare worked examples.",
   },
   {
     path: "/templates/prd", id: "prd",
-    title: "Free PRD Template with a Filled Fintech Example",
+    title: "Free PRD Template with Fintech and SaaS Examples",
     keyword: "PRD template",
-    description: "Download a product requirements document and a filled mobile onboarding PRD. See failure states, acceptance criteria and a release rule in Word or PDF.",
+    description: "Download a blank PRD and a filled fintech example in Word or PDF. Adapt the acceptance criteria to a SaaS invite flow using the example on this page.",
   },
   {
     path: "/tools/customer-acquisition-cost-calculator", id: "cac",
@@ -25,13 +25,13 @@ export const resources = [
   },
   {
     path: "/templates/cohort-analysis", id: "cohort",
-    title: "Cohort Analysis Template for Google Sheets and Excel",
+    title: "Cohort Analysis Example and Template for Excel and Sheets",
     keyword: "cohort analysis template",
     description: "Download an editable app retention matrix with weekly cohorts, formulas and a channel mix example. Learn how to exclude incomplete observation periods.",
   },
   {
     path: "/tools/rice-score-calculator", id: "rice",
-    title: "RICE Score Calculator and Prioritization Framework",
+    title: "RICE Framework and RICE Score Calculator",
     keyword: "RICE score calculator",
     description: "Rank three product ideas by reach, impact, confidence and effort. Change the inputs to test how much uncertainty would reverse your decision.",
   },
