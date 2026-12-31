@@ -25,8 +25,9 @@ export const notes: Record<string, Reading> = {
     ]
   },
   "/work/carinfo": {
+    "application": {"heading": "How would I measure vehicle ownership app retention?", "example": "As an automotive app growth consultant, I would time vehicle service reminders around the next task a driver actually has. Suppose 1,000 consenting drivers have a service due this month. Randomly send an optional reminder to 500 and leave 500 on the usual journey.", "action": "If 105 reminded drivers record a service within 30 days versus 90 in the other group, that is 21% versus 18%. Check uncertainty and opt-outs before expanding the test. A recorded service confirms an app action. It takes a garage record to verify the visit.", "link": ["/tools/retention-rate-calculator", "Calculate retention for a group of drivers"]},
     "heading": "How should a team reconcile active-user growth?",
-    "body": "At CarInfo, the team grew daily active users from about 350,000 to over 1.2 million. Monthly active users grew from 3.8 million to over 45 million. When checking growth, count a driver only once in each reporting window, even if they open several vehicle records. Check changes to identifiers and event definitions before attributing an increase to a new feature.",
+    "body": "I’m Yogesh Yadav. As a Senior Product Manager at CarInfo, I worked on the automotive app’s growth. Our team grew daily active users from about 350,000 to over 1.2 million. Monthly active users grew from 3.8 million to over 45 million. When checking growth, count a driver only once in each reporting window, even if they open several vehicle records. Check changes to identifiers and event definitions before attributing an increase to a new feature.",
     "links": [
       [
         "/case-study/carinfo-45m-mau",
@@ -121,8 +122,9 @@ export const notes: Record<string, Reading> = {
     ]
   },
   "/case-study/insurance-funnel-1200-growth": {
+    "application": {"heading": "Where does insurance checkout conversion break down?", "example": "As an insurtech product consultant, I would follow each selected quote for seven days. If 500 customers choose a quote, 400 pay and 380 receive a policy, quote to policy conversion is 76%. Of the 400 who paid, 5% still have no policy.", "action": "First reconcile the 20 payments with insurer records and refunds. Then split the 100 unpaid quotes by premium changes, document requests and payment errors. Assign each customer one final outcome so retries cannot inflate conversion.", "link": ["/consulting/product-monetisation-consultant", "Review payment conversion and revenue per policy"]},
     "heading": "How do you diagnose payment failures in an insurance app?",
-    "body": "Moving from 39 to 71 completed payments for every 100 eligible starts is a 32 percentage point gain, or about 82% relative growth. It cannot explain the full revenue change alone. Compare the number reaching payment, the number of policies actually issued and the amount per policy in the same period. To diagnose a payment failure, match the order ID to the attempt, callback and final policy state. Resolve successful charges without a policy before asking anyone to retry.",
+    "body": "I’m Yogesh Yadav. I worked on the motor insurance journey at CarInfo. Moving from 39 to 71 completed payments for every 100 eligible starts is a 32 percentage point gain, or about 82% relative growth. It cannot explain the full revenue change alone. Compare the number reaching payment, the number of policies actually issued and the amount per policy in the same period. To diagnose a payment failure, match the order ID to the attempt, callback and final policy state. Resolve successful charges without a policy before asking anyone to retry.",
     "links": [
       [
         "/blog/funnel-analysis-product-managers",

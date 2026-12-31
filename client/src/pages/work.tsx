@@ -99,7 +99,7 @@ const companies = [
     name: "CarInfo / AppFlix",
     role: "Senior Product Manager",
     metric: "680×",
-    metricLabel: "Insurance Growth",
+    metricLabel: "Growth in one insurance revenue line",
     insight: "Monetisation breaks when product teams chase revenue before understanding why users are ready to pay.",
     desc: "The real problem wasn't conversion — it was misaligned friction. We rebuilt journeys based on real intent signals, fixed sequencing issues, and introduced context-aware nudges instead of aggressive CTAs.",
   },
@@ -252,6 +252,22 @@ export default function Work() {
           </div>
         </section>
         <Offers />
+        <section className="container mx-auto px-4 md:px-6 py-12">
+          <h2 className="font-serif text-3xl font-bold mb-6">Which product journey are you working on?</h2>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              ["/consulting/saas-product-consultant", "SaaS product consultant", "Trial onboarding and renewals"],
+              ["/work/carinfo", "Automotive app growth consultant", "CarInfo and driver retention"],
+              ["/case-study/insurance-funnel-1200-growth", "Insurtech product consultant", "Quote to policy conversion"],
+              ["/consulting/consumer-app-growth-consultant", "Consumer app growth consultant", "First use and repeat visits"],
+              ["/consulting/marketplace-product-consultant", "E-commerce growth consultant", "Checkout and returns"],
+              ["/consulting/fintech-product-consultant", "Fintech product consultant", "KYC and lending decisions"],
+            ].map(([url,role,detail]) => <Link href={url} key={url} className="block rounded-lg border p-4 hover:border-primary">
+              <span className="block font-semibold text-primary">{role}</span>
+              <span className="block text-sm mt-1 text-muted-foreground">{detail} →</span>
+            </Link>)}
+          </div>
+        </section>
 
         {/* ── WHO THIS IS FOR ─────────────────────────────────── */}
         <section className="py-24 bg-muted/25 border-y border-border/50">

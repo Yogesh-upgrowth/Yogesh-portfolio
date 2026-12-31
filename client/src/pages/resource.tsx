@@ -31,7 +31,7 @@ const content: Record<Resource["id"], { intro: string; heading: string; paragrap
     links: [["Estimate lifetime value","/tools/customer-lifetime-value-calculator"],["See the segmentation case","/case-study/ml-reduce-cac-segmentation"],["Explore a funnel audit","/consulting/consumer-app-growth-consultant"]],
   },
   retention: {
-    intro: "Use Customers for active accounts at the end of a period. Choose App cohort when you know how many original installers came back on one particular day.",
+    intro: "The customer retention rate formula is (end customers − new customers) ÷ starting customers × 100. Use Customers for active accounts at the end of a period. Choose App cohort when you know how many original installers came back on one particular day.",
     heading: "Why 82% customer retention and 7% Day 30 retention can coexist",
     paragraphs: [
       "Customer retention rate = (customers at end − new customers still active) ÷ customers at start × 100. With 1,000 original customers, 940 at the end and 120 new ones, 820 original customers remain. Churn is 18% under this definition.",
@@ -41,7 +41,7 @@ const content: Record<Resource["id"], { intro: string; heading: string; paragrap
     links: [["Build a cohort matrix","/templates/cohort-analysis"],["Compare Day 30 fintech retention","/benchmarks/d30-retention/fintech"],["Review activation and retention","/consulting/consumer-app-growth-consultant"]],
   },
   rice: {
-    intro: "Enter three competing product ideas for the same quarter. The ranked list updates as you change the assumptions.",
+    intro: "The RICE framework ranks ideas by reach × impact × confidence ÷ effort. Enter three competing product ideas for the same quarter. The ranked list updates as you change the assumptions.",
     heading: "How much confidence would change your priority?",
     paragraphs: [
       "RICE score = reach × impact × confidence as a fraction ÷ effort. Count unique people reached per quarter. Use a consistent impact scale, for example 0.25 for minimal, 0.5 for low, 1 for medium, 2 for high and 3 for massive. Include engineering, design and QA in effort.",
@@ -61,7 +61,7 @@ const content: Record<Resource["id"], { intro: string; heading: string; paragrap
     links: [["How to write a PRD","/blog/writing-effective-prds-guide"],["Plan the release","/templates/product-roadmap"],["See an insurance funnel case","/case-study/insurance-funnel-1200-growth"]],
   },
   cohort: {
-    intro: "Open the workbook in Excel or import it into Google Sheets. Each row follows an install week. Each column measures the proportion of that same cohort active at a given age.",
+    intro: "Cohort analysis compares groups that started at different times at the same point in their journey. Open the workbook in Excel or import it into Google Sheets. Each row follows an install week. Each column measures the proportion of that same cohort active at a given age.",
     heading: "How a change in channel mix disguises a decline",
     paragraphs: [
       "Enter the Monday of each install week and the number of first-time installers. Count unique users who opened during each subsequent calendar week. Enter zero for an observed week with no returns. Leave missing data blank. The matrix hides weeks that have yet to finish.",

@@ -40,17 +40,23 @@ export default function Home() {
           <Trust />
         </Suspense>
         <section className="container mx-auto max-w-6xl px-5 py-10">
-          <h2 className="text-3xl font-serif font-bold mb-6">Where is growth slowing down?</h2>
-          <div className="grid md:grid-cols-3 gap-6">
+          <h2 className="text-3xl font-serif font-bold mb-6">What should your product team fix first?</h2>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-5" data-sectors="">
             {[
-              ["Fintech onboarding","Payment completion rose from 39% to 71% in the insurance funnel.","fintech-product-consultant"],
-              ["Consumer app growth","At CarInfo our team grew daily active users from about 350K to 1.2M+. Monthly active users grew separately from 3.8M to 45M+.","consumer-app-growth-consultant"],
-              ["Product monetisation","Blended acquisition cost fell from ₹340 to ₹238 in the CAC case.","product-monetisation-consultant"],
-            ].map(([name,proof,slug])=><div key={slug} className="border-t py-4">
-              <Link className="text-lg text-primary font-semibold hover:underline" href={"/consulting/"+slug}>{name} →</Link>
+              ["SaaS activation", "See where teams stall between starting a trial, sharing their first result and paying for a workspace.", "/consulting/saas-product-consultant"],
+              ["Automotive apps", "At CarInfo our team grew daily users from about 350K to 1.2M+. Monthly users grew separately from 3.8M to 45M+.", "/work/carinfo"],
+              ["Insurtech checkout", "Trace a motor insurance quote through payment and policy issuance. Payment completion rose from 39% to 71% in this case.", "/case-study/insurance-funnel-1200-growth"],
+              ["Consumer app retention", "Find the first useful task people repeat. Check whether an offer brings them back or gets in the way.", "/consulting/consumer-app-growth-consultant"],
+              ["E-commerce and marketplaces", "Compare carts, paid orders and purchases kept after returns. Find out where demand turns into lost margin.", "/consulting/marketplace-product-consultant"],
+              ["Fintech onboarding", "Separate KYC retries, lender decisions and first payments with a lending funnel calculator and a downloadable audit.", "/consulting/fintech-product-consultant"],
+            ].map(([name,proof,path])=><div key={path} className="border-t py-4">
+              <Link className="text-lg text-primary font-semibold hover:underline" href={path}>{name} →</Link>
               <p className="text-muted-foreground mt-2">{proof}</p></div>)}
           </div>
-          <Link className="text-primary underline" href="/work">Compare consulting packages and fees</Link>
+          <div className="flex flex-wrap gap-x-6 gap-y-2 text-primary underline">
+            <Link href="/work">Compare consulting packages and fees</Link>
+            <Link href="/consulting/product-monetisation-consultant">Review product monetisation</Link>
+          </div>
           <p className="mt-4 text-sm text-muted-foreground">These are self-reported team outcomes. Read the{" "}
             <Link className="text-primary underline" href="/work/carinfo">CarInfo growth story</Link> or{" "}
             <Link className="text-primary underline" href="/about-yogesh-yadav">check my role and measurement notes</Link>.

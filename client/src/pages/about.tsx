@@ -119,8 +119,14 @@ export default function About() {
           <div className="space-y-4 mb-14">
             <p className="text-lg text-muted-foreground">
               I’m Yogesh Yadav, a product growth and monetisation consultant in India.
-              I have 10+ years of professional experience. I work with founders on
-              lending applications, app retention, insurance checkout and pricing.
+              I have 10+ years of professional experience. My work spans SaaS, automotive products,
+              insurtech, consumer apps, e-commerce and fintech.
+            </p>
+            <p>
+              At Loanwiser I worked on lender matching. At CarInfo I worked on vehicle ownership and motor insurance.
+              I also led product work across four consumer and B2B platforms at UpGrowth.
+              For a SaaS team, I look at the first task completed with a colleague. For an online store, I follow the
+              customer from choosing a product through delivery, returns and the next order.
             </p>
             <p className="text-muted-foreground">
               As Senior Product Manager at CarInfo, I worked on acquisition, activation and repeat use.
