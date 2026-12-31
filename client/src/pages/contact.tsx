@@ -52,7 +52,7 @@ const FAQ = [
   {
     question: "What kind of companies do you work with?",
     answer:
-      "I work with fintech, mobility, marketplace and consumer internet teams. The work travels well to any product with a measurable funnel and a monetisation question, whether that is a consumer app at scale or an early team trying to find its first repeatable revenue loop.",
+      "I work with SaaS, automotive, insurtech, consumer app, e-commerce and fintech teams. Bring one decision, such as which trial step to change or why paid orders are being returned. Aggregate counts are enough for the first conversation.",
   },
   {
     question: "How do engagements usually work?",
@@ -108,7 +108,7 @@ export default function ContactPage() {
             What I help with
           </h2>
           <p className="text-muted-foreground mb-10 max-w-2xl">
-            My work spans fintech, mobility, marketplace and consumer products. Start with the decision your team needs to make.
+            Tell me where customers get stuck, from a SaaS trial or a vehicle service reminder to insurance checkout, a repeat purchase or a lending application.
           </p>
           <div className="grid gap-8 md:grid-cols-2">
             {SERVICES.map((s) => (

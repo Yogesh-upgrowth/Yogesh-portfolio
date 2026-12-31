@@ -22,8 +22,8 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   /* ── Static pages ─────────────────────────────────────────── */
   "/": {
     keyword: "product growth consultant",
-    title: "Product Growth Consultant for Fintech Apps | Yogesh Yadav",
-    description: "Fix lost signups, retention and revenue with Yogesh Yadav. Explore fintech, consumer app and monetisation case studies and compare consulting packages.",
+    title: "Product Growth & Monetisation Consultant | Yogesh Yadav",
+    description: "Yogesh Yadav helps SaaS, automotive, insurtech, consumer app, e-commerce and fintech teams improve activation, retention and revenue. See examples and fees.",
   },
   "/work": {
     keyword: "product management consultant",
@@ -44,14 +44,14 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     keyword: "hire a product growth consultant",
     title: "Hire a Product Growth Consultant | Yogesh Yadav",
     description:
-      "Get in touch with Yogesh Yadav for product growth, monetisation, SEO strategy and fintech advisory. Based in India. Response within 24 hours.",
+      "Contact Yogesh Yadav in India for product growth, conversion, retention and monetisation reviews. Share the decision and the customer journey you want to fix.",
   },
 
   "/about-yogesh-yadav": {
     keyword: "Yogesh Yadav product consultant",
     title: "About Yogesh Yadav \u2014 Product Growth Consultant",
     description:
-      "Yogesh Yadav, product growth consultant in India with 10+ years of professional experience. Explore CarInfo growth, Loanwiser onboarding and his role in each.",
+      "Yogesh Yadav has 10+ years of experience. Read about his work on automotive apps, insurance, lending and B2B products at CarInfo, Loanwiser and UpGrowth.",
   },
   "/benchmarks": {
     keyword: "mobile app retention benchmarks",
@@ -72,7 +72,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   },
   "/consulting/consumer-app-growth-consultant": {
     keyword: "app growth consultant",
-    title: "App Growth Consultant for Activation and Retention",
+    title: "Consumer App Growth Consultant for Activation and Retention",
     description: "Find where consumer app users leave. See a worked activation funnel, retention tools, published growth cases and a three-week audit with fees.",
   },
   "/consulting/product-monetisation-consultant": {
@@ -83,8 +83,8 @@ export const PAGE_SEO: Record<string, PageSeo> = {
 
   "/consulting/marketplace-product-consultant": {
     keyword: "marketplace product consulting",
-    title: "Marketplace Product Consulting for Growth and Liquidity",
-    description: "Measure take rate, buyer and seller liquidity using a worked example. Review comparison platform cases and product growth consulting options.",
+    title: "E-commerce Growth & Marketplace Product Consulting",
+    description: "Check cart abandonment, checkout conversion and the cost of returns for a D2C store. For marketplaces, compare buyer demand, available supply and take rate.",
   },
   "/consulting/saas-product-consultant": {
     keyword: "saas product consultant",
@@ -131,7 +131,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   },
   "/work/carinfo": {
     keyword: "carinfo product growth story",
-    title: "CarInfo Growth to 1.2M+ DAU and 45M+ MAU | Yogesh Yadav",
+    title: "CarInfo Automotive App Growth to 1.2M+ DAU and 45M+ MAU",
     description:
       "Yogesh Yadav reports how the CarInfo team grew daily active users from about 350K to 1.2M+ and monthly active users from 3.8M to 45M+. See his role and limits.",
   },
@@ -155,7 +155,8 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   },
   "/case-study/insurance-funnel-1200-growth": {
     keyword: "insurance funnel conversion optimisation",
-    title: "Insurance Funnel: 1200% Revenue Growth | Case Study",
+    title: "Insurtech Case Study | Motor Insurance Checkout Growth",
+    description: "How a motor insurance team improved payment completion from 39% to 71%. Follow quote selection, checkout and policy issuance with Yogesh Yadav.",
   },
   "/case-study/crm-180k-transactions": {
     keyword: "building a high transaction CRM",
@@ -345,7 +346,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   },
   "/blog/prioritization-frameworks-every-pm": {
     keyword: "moscow method",
-    title: "MoSCoW Method and RICE Prioritization with Examples",
+    title: "MoSCoW Prioritization Method with Examples and RICE",
     description: "Try MoSCoW prioritization on a fixed deadline. Adjust team capacity, compare Must, Should and Could items, then use RICE for optional work.",
   },
   "/blog/setting-strong-product-vision": {
@@ -380,8 +381,8 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   },
   "/blog/north-star-metrics-how-to": {
     keyword: "north star metric",
-    title: "North Star Metric Examples and Calculation Guide",
-    description: "Choose a North Star metric for fintech, SaaS or a marketplace. Follow a worked input tree from eligible shoppers to policies retained after cancellation.",
+    title: "North Star Metric Examples for SaaS, Apps and E-commerce",
+    description: "Choose a North Star metric for SaaS, apps, e-commerce or insurance. Follow a worked example and test whether repeat use delivers value.",
   },
   "/blog/funnel-analysis-product-managers": {
     keyword: "funnel analysis",

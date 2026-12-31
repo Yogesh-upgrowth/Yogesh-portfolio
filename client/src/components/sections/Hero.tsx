@@ -48,14 +48,13 @@ export default function Hero() {
 
             {/* Headline */}
             <h1 className="hero-title text-3xl md:text-5xl font-serif font-bold tracking-tight text-foreground leading-[1.1]">
-              Product Growth &amp; Monetisation Consultant for{" "}
-              <span className="text-primary">Fintech</span> &amp;{" "}
-              <span className="text-primary">Consumer Apps</span>
+              Product Growth &amp;{" "}
+              <span className="text-primary">Monetisation Consultant</span>
             </h1>
 
             {/* Subtext */}
             <p className="hero-sub text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto md:mx-0 leading-relaxed">
-              <strong className="text-foreground">Yogesh Yadav</strong> · 10+ years of professional experience across fintech, mobility, SaaS and marketplaces.
+              <strong className="text-foreground">Yogesh Yadav</strong> · 10+ years of professional experience. I help teams improve activation, repeat use and revenue across SaaS, automotive, insurtech, consumer apps, e-commerce and fintech.
             </p>
 
             {/* CTA Buttons */}

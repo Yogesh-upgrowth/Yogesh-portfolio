@@ -36,7 +36,7 @@ const offers: Record<string, Guide> = {
     proof: ["/case-study/insurance-funnel-1200-growth", "How the insurance checkout changed"],
   },
   "marketplace-product-consultant": {
-    summary: "I’m Yogesh Yadav. I review marketplace growth by local supply, buyer intent, successful matches and contribution after incentives. The review identifies the market segment where the next experiment should run.",
+    summary: "I’m Yogesh Yadav. As an e-commerce growth consultant, I review product discovery, cart abandonment and checkout conversion. For marketplaces, I also check local supply, successful matches and contribution after incentives. The review identifies the market segment where the next experiment should run.",
     questions: [
       ["Why can sales grow while marketplace liquidity falls?", "Look at the same category, location and time window. A few large orders can lift sales while more buyers find no viable option. Compare the share of searches with an available match and the time to fulfilment."],
       ["Which side of the marketplace needs investment?", "If many searches return nothing, test supply in the weakest segment. If buyers see several viable offers but leave before checkout, compare total price, availability and trust signals."],
@@ -45,7 +45,7 @@ const offers: Record<string, Guide> = {
     proof: ["/case-study/comparison-platform-india", "How a comparison platform matched buyer intent"],
   },
   "saas-product-consultant": {
-    summary: "I’m Yogesh Yadav. I help B2B SaaS teams connect trial activation to paid conversion and renewal. The review starts with a workspace that completes a customer task and follows it through billing.",
+    summary: "I’m Yogesh Yadav. As a SaaS product consultant, I help B2B teams connect trial activation to paid conversion and renewal. The review starts with a workspace that completes a customer task and follows it through billing.",
     questions: [
       ["What is an activated workspace?", "Define a shared result, such as a teammate acting on a report created by another user. Count each workspace once. Check whether the result predicts continued use after the trial."],
       ["Why did trial conversion improve while revenue fell?", "Split by plan and company size. More self-serve customers on the smallest plan can raise the paid share while larger contracts disappear. Compare net revenue per eligible workspace over the same window."],

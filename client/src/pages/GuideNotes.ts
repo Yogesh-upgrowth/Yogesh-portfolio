@@ -342,6 +342,7 @@ export const notes: Record<string, Reading> = {
     ]
   },
   "/blog/prioritization-frameworks-every-pm": {
+    "application": {"heading": "MoSCoW prioritization for a vehicle reminder release", "example": "Give the team one release goal. A consenting driver can receive a useful reminder and stop future messages. Consent checks, the correct vehicle and a working opt-out are Must haves. Changing the reminder time is a Should. A custom icon is a Could. A garage marketplace is a Won’t for this release.", "action": "If opt-out testing takes two more days, drop the icon and defer time selection. If the opt-out still fails, hold the release. That decision is the reason to agree on the categories before planning begins.", "link": ["/tools/rice-score-calculator", "Use RICE to compare the remaining optional ideas"]},
     "heading": "How does MoSCoW prioritisation work with twelve days available?",
     "body": "Classify work by what would prevent a safe release. Then check whether the essential tasks fit the available days. Must items protect the minimum viable release. Should and Could items compete for what remains. Won’t means deliberately deferred for this period. Cut the example below from 15 person-days to 12. The ten essential days still fit. Explaining the retry takes two days and fits on its own. Saving progress needs three. Keep the higher-scoring item for the next release if it cannot safely be split.",
     "links": [
@@ -510,6 +511,7 @@ export const notes: Record<string, Reading> = {
     ]
   },
   "/blog/north-star-metrics-how-to": {
+    "application": {"heading": "North Star metric examples for SaaS, consumer apps and e-commerce", "example": "For a SaaS reporting tool, count workspaces where a colleague reads a shared report each week. For a vehicle app, count drivers who complete a task when it falls due. For an online store, count customers who keep a delivered order beyond the return window each month.", "action": "Suppose 1,000 shoppers each place one order, 900 receive it and 90 return it in full. The store delivered lasting value to 810 shoppers by this definition. Count each shopper once, compare groups with a closed return window and check margin alongside the total.", "link": ["/consulting/marketplace-product-consultant", "Follow paid orders through delivery and returns"]},
     "heading": "How do you calculate a North Star metric?",
     "body": "Define one repeatable customer success event and count the distinct people or teams that achieve it during the chosen period. Start with 1,000 eligible shoppers. If 500 request a quote, 200 pay and 180 receive a policy, the result is 0.18 policies per eligible shopper. Eighteen cancellations bring retained cover down to 0.162 per shopper. A team optimising issued policies alone might miss that loss. Keep the cancellation period fixed when comparing weeks.",
     "links": [
@@ -558,6 +560,7 @@ export const notes: Record<string, Reading> = {
     ]
   },
   "/blog/ab-testing-product-decisions": {
+    "application": {"heading": "What if checkout wins but returns rise?", "example": "In an e-commerce A/B test, each arm has 10,000 shoppers with at most one order each. The original checkout produces 800 orders and 80 full returns. The new checkout produces 850 orders and 145 returns. Paid conversion rises from 8% to 8.5%, yet kept orders fall from 720 to 705.", "action": "Define the return window and primary outcome before launch. If paid conversion was primary, report it alongside the return rate. Wait until both groups have equal follow-up and check uncertainty before deciding whether to roll out.", "link": ["/consulting/marketplace-product-consultant", "Review cart abandonment and margin after returns"]},
     "heading": "When should you roll out an A/B test winner?",
     "body": "Roll out only when the primary outcome improves with enough evidence and the agreed refund, retention and support limits hold. For a checkout experiment, randomise eligible shoppers once and keep their assignment across visits. Suppose each arm has 15,000 shoppers. Control records 1,500 orders and 30 full refunds. The variant records 1,650 orders and 210 full refunds. The headline rises from 10% to 11%, but retained orders fall from 1,470 to 1,440. Pause expansion and investigate refunds after both windows close.",
     "links": [
@@ -970,6 +973,7 @@ export const notes: Record<string, Reading> = {
     ]
   },
   "/blog/pricing-strategy-framework": {
+    "application": {"heading": "Should a SaaS team switch from seat pricing to workspace pricing?", "example": "At ₹600 per seat, a six-seat customer pays ₹3,600 per month. A ₹3,000 workspace plan costs that customer less. With ₹600 in monthly service costs per workspace, monthly contribution falls from ₹3,000 to ₹2,400.", "action": "You would need 125 paying workspaces on the new plan to equal the contribution from 100 on the old plan. Check how often teams add seats and how support costs change before assuming that a 25% increase in buyers will cover the gap.", "link": ["/consulting/saas-product-consultant", "Trace the effect on SaaS trials and renewals"]},
     "heading": "Which pricing strategy fits a growing customer?",
     "body": "A flat subscription gives a predictable bill. Usage pricing ties spend to activity. A hybrid price combines a base fee with a charge per action. The flat and hybrid bills below meet at 1,000 actions. Move the slider to test how a larger account changes your margin and what the customer pays.",
     "links": [
@@ -1080,6 +1084,7 @@ export const notes: Record<string, Reading> = {
     ]
   },
   "/blog/writing-effective-prds-guide": {
+    "application": {"heading": "What belongs in a SaaS requirement?", "example": "“Make sharing easier” leaves the team guessing. Try this requirement instead. A workspace owner can invite a reader to one report and inspect exactly what that reader will see. Other reports stay private.", "action": "Test an expired invite and a forwarded link. Neither should disclose report content. Record the first authorised read once per workspace and track access errors alongside successful sharing. Leave bulk invitations for a later release.", "link": ["/templates/prd", "Copy the invite acceptance criteria into a PRD template"]},
     "heading": "What is a product requirements document?",
     "body": "A product requirements document (PRD) sets out who needs a change, what the product should do and how the team will judge success. Take an application that times out after verification. The user needs to resume safely. The team needs one application ID after any number of retries. Count successful recoveries within 24 hours and stop expansion if a duplicate appears.",
     "links": [
@@ -1216,6 +1221,7 @@ export const notes: Record<string, Reading> = {
     ]
   },
   "/blog/product-manager-interview-questions": {
+    "application": {"heading": "Why did trial conversion fall while paid signups grew?", "example": "“I’d check that every trial had time to convert. If the first cohort had 100 buyers from 1,000 trials and the second had 128 from 1,600, paid signups grew 28% while conversion fell from 10% to 8%.”", "action": "“Next I’d compare channels. If the original channel still converted 100 of 1,000 and a new one converted 28 of 600, the change in mix explains the drop. I’d compare renewal and acquisition costs before changing onboarding.”", "link": ["/templates/cohort-analysis", "Practice comparing two cohorts at the same age"]},
     "heading": "How should you answer a product manager interview guesstimate?",
     "body": "State the unit, split the estimate into independent drivers and check the result against a second method. How many app-booked rides might an Indian city generate per day? Assume one million adults, 30% ride-app adoption, 10% daily use among adopters and 1.2 trips per rider. That gives 36,000 trips a day. Halving daily use cuts the estimate to 18,000. Award one point each for scope, assumptions, units and sensitivity. These figures are hypothetical.",
     "links": [

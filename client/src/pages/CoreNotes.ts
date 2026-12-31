@@ -156,6 +156,7 @@ export const notes: Record<string, Reading> = {
     ]
   },
   "/tools/customer-lifetime-value-calculator": {
+    "application": {"heading": "What is a repeat shopper worth after returns?", "example": "A shopper places four ₹1,000 orders a year and returns one in full. At 40% gross margin, three kept orders yield ₹1,200. If handling the return costs another ₹100, the store keeps ₹1,100 before acquisition and other costs.", "action": "At the same pace over two years, gross profit is ₹2,400. Deduct ₹200 in return handling and ₹800 for acquisition to get ₹1,400 before overhead. If your margin already includes handling, skip that second deduction.", "link": ["/consulting/marketplace-product-consultant", "Review the checkout and return journey"]},
     "heading": "When more revenue buys less growth",
     "body": "A buyer spending ₹8,000 over two years at a 20% margin contributes ₹1,600 before acquisition. Another spending ₹5,000 at 45% contributes ₹2,250. With ₹1,000 acquisition cost each, the second leaves ₹650 more. Cut the second buyer’s expected lifetime in half and the ranking reverses. Try both assumptions before setting a bid.",
     "links": [
@@ -179,6 +180,7 @@ export const notes: Record<string, Reading> = {
     ]
   },
   "/tools/retention-rate-calculator": {
+    "application": {"heading": "When does the retention rate formula overstate repeat use?", "example": "Start with 400 active subscribers. Finish with 390, including 70 brand-new customers and 20 returning from an earlier lapse. Subtracting just the 70 new ones gives 80%. Only 300 of the original 400 stayed active, so the original group retained 75%.", "action": "Match account IDs across both dates when you have reactivations. For the calculator, exclude those 20 from the end count when measuring the original group. Report reactivations separately so the team can see which work brought customers back.", "link": ["/consulting/consumer-app-growth-consultant", "See how repeat use differs by first action"]},
     "heading": "Customer retention rate and churn rate formula",
     "body": "Start with 100 active accounts. At month end, 95 are active, including 12 new accounts and three returning from an older inactive group. Remove the three reactivations before entering 92 as the adjusted end count. Subtracting 12 leaves 80 retained customers and 20% churn. For a specific install day, use the app cohort mode instead.",
     "links": [
@@ -202,6 +204,7 @@ export const notes: Record<string, Reading> = {
     ]
   },
   "/templates/prd": {
+    "application": {"heading": "SaaS PRD template example for a report invitation", "example": "Goal. Help a new team share its first report safely. Given an owner has invited a specific reader, when that reader signs in within 48 hours, they can open only that report. When another account uses the link, it sees no report data.", "action": "Acceptance test. Revoke the invitation, then retry it from the correct account. Access must fail. Count the first successful reader view once per workspace within seven days. Block release if any revoked invitation exposes data. Bulk invites are out of scope.", "link": ["/consulting/saas-product-consultant", "Connect a first shared report to a paid workspace"]},
     "heading": "Acceptance criteria for a verification retry",
     "body": "Given a pending application, when a customer retries twice, then show the current status, keep one application ID and log one completed request. A reviewer should also try closing the app before the response arrives. Can the customer see the same outcome after reopening it?",
     "links": [
@@ -246,6 +249,7 @@ export const notes: Record<string, Reading> = {
     ]
   },
   "/templates/cohort-analysis": {
+    "application": {"heading": "How do you compare repeat purchases in a cohort analysis?", "example": "In April, 40 of 200 first-time customers buy again within 30 days. In May, 54 of 300 do so. May has more repeat buyers, but its repeat rate is 18% versus April’s 20%.", "action": "Use first purchase as the row date and a second kept order as the return event. Leave incomplete windows blank. Compare the same acquisition channels before changing the offer, then check whether higher order values offset lower frequency.", "link": ["/tools/customer-lifetime-value-calculator", "Estimate customer lifetime value from repeat purchasing"]},
     "heading": "How to read a cohort analysis in Excel",
     "body": "Read across a row to follow one install group through time. Read down a column to compare groups of the same age. In the last row, 25% of 800 means 200 returning users. Leave the following cells blank until those weeks finish. Entering zero would make recent cohorts look worse simply because they are younger.",
     "links": [
@@ -269,6 +273,7 @@ export const notes: Record<string, Reading> = {
     "label": "Illustrative example"
   },
   "/tools/rice-score-calculator": {
+    "application": {"heading": "How much uncertainty changes a RICE framework decision?", "example": "A search fix reaches 600 people per quarter with impact 2, confidence 50% and effort 3 person-months. Its score is 200. A checkout fix reaches 400 with impact 2, confidence 80% and effort 4. Its score is 160.", "action": "The search fix ties at 40% confidence. Below that, checkout leads. Check the failed searches before funding the larger idea. Use the same time period and effort units in both rows, and handle mandatory safety work separately.", "link": ["/blog/prioritization-frameworks-every-pm", "Separate release requirements from optional improvements"]},
     "heading": "What changes a RICE prioritization decision?",
     "body": "Suppose saving progress scores 300 and explaining a retry scores 225. Halving confidence in the first estimate halves its score to 150. Check a sample of failed sessions to see how often people actually lose progress. That evidence matters more than adding a decimal place to the score.",
     "links": [
@@ -430,6 +435,7 @@ export const notes: Record<string, Reading> = {
     ]
   },
   "/consulting/fintech-product-consultant": {
+    "application": {"heading": "How should a lending funnel audit handle retries?", "example": "For KYC drop-off analysis, suppose 120 applicants make 160 verification attempts. Ninety people pass on the first attempt and 15 more pass on retry. The completion rate is 105 ÷ 120, or 87.5%. Counting attempts instead would give 65.6%.", "action": "Separate the 15 unresolved applicants by pending review, missing evidence and technical failure. Resolve pending decisions before reporting final abandonment. Give applicants a way to resume without uploading the same proof twice.", "link": ["/templates/prd", "Use the verification retry acceptance criteria"]},
     "heading": "Sample fintech onboarding audit",
     "body": "If the same applicant makes three KYC attempts, the funnel still contains one person. Compare first-time successes, recovered retries and unresolved failures by provider. Give operations the unresolved group and give engineering the timeout trace. Test whether clearer status messages reduce duplicate attempts without lowering completion.",
     "links": [
@@ -456,6 +462,7 @@ export const notes: Record<string, Reading> = {
     ]
   },
   "/consulting/consumer-app-growth-consultant": {
+    "application": {"heading": "Does better consumer app activation lead to repeat use?", "example": "As a mobile app retention consultant I would check whether the first useful task predicts a second one. Of 800 new users, 200 save a list. If 80 savers and 60 other users return on day seven, retention is 40% and 10% respectively. Overall it is 140 ÷ 800, or 17.5%.", "action": "Test an easier way to save a list with a randomly chosen group. Compare repeat use for everyone assigned to each version. People with a reason to come back may also be the most likely to save.", "link": ["/templates/cohort-analysis", "Compare return rates in the cohort workbook"]},
     "heading": "What I would check in an app growth review",
     "body": "Compare first value within 24 hours, day seven return and channel mix for the same install weeks. A drop in overall return with stable channel-level rates may come from a change in spend. Keep the onboarding flow stable while testing that explanation.",
     "links": [
@@ -521,6 +528,7 @@ export const notes: Record<string, Reading> = {
     ]
   },
   "/consulting/marketplace-product-consultant": {
+    "application": {"heading": "E-commerce checkout optimization for an apparel store", "example": "Start a cart abandonment analysis with 1,000 carts. If 700 reach checkout and 560 pay, 44% of carts are abandoned. Checkout abandonment alone is 140 ÷ 700, or 20%. If 84 orders come back in full, only 476 purchases remain.", "action": "I would split unavailable sizes from delivery fees revealed late. Show delivery cost before checkout to one group and compare margin per cart after the return window. If lost sizes explain most exits, fix stock visibility first.", "link": ["/benchmarks/install-to-purchase/ecommerce", "Measure the path from app install to first purchase"]},
     "heading": "Marketplace take rate after incentives",
     "body": "Of 100 orders at ₹500, ten cancel. A 12% fee on ₹45,000 of completed value earns ₹5,400. Paying ₹30 per completed order leaves ₹2,700 before other costs, an effective 6%. If buyers still see too few offers, inspect seller coverage by time and locality before increasing fees.",
     "links": [
@@ -544,6 +552,7 @@ export const notes: Record<string, Reading> = {
     ]
   },
   "/consulting/saas-product-consultant": {
+    "application": {"heading": "What would a SaaS onboarding audit uncover?", "example": "Suppose all 12 paying workspaces in the trial above shared a report. Trial to paid conversion is 30% among the 40 that shared one. Of the other 60, imagine 45 created a report but never shared it.", "action": "I would watch how an admin previews permissions before inviting a colleague. Test a read-only preview with randomly selected workspaces. Compare paid workspaces per trial after 30 days, even if a team never sends an invite. Teams that already intended to buy might share more.", "link": ["/blog/pricing-strategy-framework", "Compare a workspace price with a seat price"]},
     "heading": "A SaaS trial review by workspace",
     "body": "Twenty employees in one organisation can produce 20 logins and one buying decision. Of 100 trial workspaces, 40 share a first report and 12 upgrade. That is 12% of all trials. Check whether those paid teams are still sharing reports next month before rewarding the change.",
     "links": [

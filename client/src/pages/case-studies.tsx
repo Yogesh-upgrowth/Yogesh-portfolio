@@ -1,3 +1,4 @@
+import { proof } from "@shared/proof";
 import { ReadingNote } from "./ReadingNote";
 import { notes } from "./CoreNotes";
 import { Example } from "@/components/Example";
@@ -151,9 +152,9 @@ export default function CaseStudies() {
           {/* Stats strip */}
           <div className="inline-flex items-center gap-6 md:gap-10 bg-white/90 backdrop-blur-sm border border-border rounded-2xl px-6 md:px-10 py-4 shadow-sm mx-auto">
             {[
-              { value: "30", label: "Case Studies" },
-              { value: "9+", label: "Years Experience" },
-              { value: "5", label: "Industries" },
+              { value: String(caseStudies.length), label: "Case Studies" },
+              proof("years-experience"),
+              proof("industries"),
             ].map(({ value, label }) => (
               <div key={label} className="text-center">
                 <p className="text-2xl font-serif font-bold text-primary leading-none">{value}</p>

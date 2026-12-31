@@ -170,7 +170,7 @@ export function personSchema() {
     image: DEFAULT_OG_IMAGE,
     jobTitle: "Product Growth & Monetisation Consultant",
     description:
-      "Product growth and monetisation consultant in India with 10+ years of professional experience. Yogesh Yadav works on fintech onboarding, consumer app retention and payment conversion.",
+      "Product growth and monetisation consultant in India with 10+ years of professional experience. Yogesh Yadav works on SaaS, automotive, insurtech, consumer apps, e-commerce and fintech.",
     email: `mailto:${CONTACT_EMAIL}`,
     nationality: "Indian",
     knowsAbout: [
@@ -178,6 +178,11 @@ export function personSchema() {
       "Monetisation",
       "Growth",
       "Fintech",
+      "SaaS activation and pricing",
+      "Automotive app growth",
+      "Insurtech and insurance checkout",
+      "Consumer app retention",
+      "E-commerce conversion",
       "SEO Strategy",
       "Marketplaces",
     ],
