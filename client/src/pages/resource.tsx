@@ -11,7 +11,7 @@ import { Economics, Retention, Rice } from "@/components/Worksheets";
 
 const content: Record<Resource["id"], { intro: string; heading: string; paragraphs: string[]; links: [string,string][]; files?: [string,string][] }> = {
   ltv: {
-    intro: "How much can you spend to acquire one customer? Compare two channels using the gross profit you expect to earn before acquisition costs.",
+    intro: "How much can you afford to spend to acquire one customer? Compare two channels using the gross profit you expect to earn before acquisition costs.",
     heading: "What changes when a cheaper customer orders less often?",
     paragraphs: [
       "Revenue LTV equals average order value × orders per year × years retained. Multiply by gross margin to estimate lifetime gross profit. Divide that profit by acquisition cost for the LTV to CAC ratio.",
@@ -31,7 +31,7 @@ const content: Record<Resource["id"], { intro: string; heading: string; paragrap
     links: [["Estimate lifetime value","/tools/customer-lifetime-value-calculator"],["See the segmentation case","/case-study/ml-reduce-cac-segmentation"],["Explore a funnel audit","/consulting/consumer-app-growth-consultant"]],
   },
   retention: {
-    intro: "The customer retention rate formula is (end customers − new customers) ÷ starting customers × 100. Use Customers for active accounts at the end of a period. Choose App cohort when you know how many original installers came back on one particular day.",
+    intro: "The customer retention rate formula is (end customers − new customers still active at the end) ÷ starting customers × 100. Exclude reactivated accounts outside the original group. Use Customers for active accounts at the end of a period. Choose App cohort when you know how many original installers came back on one particular day.",
     heading: "Why 82% customer retention and 7% Day 30 retention can coexist",
     paragraphs: [
       "Customer retention rate = (customers at end − new customers still active) ÷ customers at start × 100. With 1,000 original customers, 940 at the end and 120 new ones, 820 original customers remain. Churn is 18% under this definition.",
@@ -52,7 +52,7 @@ const content: Record<Resource["id"], { intro: string; heading: string; paragrap
   },
   prd: {
     intro: "Start with a blank product requirements document or adapt the filled example below. It follows one mobile onboarding decision from a failed verification request to a release review.",
-    heading: "How to use the PRD in a product review",
+    heading: "How to use a PRD template in a product review",
     paragraphs: [
       "Ask design to walk through the timeout state, engineering to simulate two taps and analytics to reconstruct the denominator. A requirement is ready when all three can describe what happens on the second attempt.",
       "The example uses illustrative targets. Replace them with your baseline, sample plan and agreed risk limits. Keep a visible record of the release decision so the next reviewer can see which assumptions held.",

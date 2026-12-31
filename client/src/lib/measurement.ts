@@ -4,6 +4,14 @@ import { OFFERS } from "@shared/services";
 const id = import.meta.env.VITE_GA_MEASUREMENT_ID as string | undefined;
 export const preference = "pmyogesh.analytics";
 const routes = new Set(getAllRoutePaths());
+const sectors = new Map([
+  ["/consulting/saas-product-consultant", "saas"],
+  ["/work/carinfo", "automotive"],
+  ["/case-study/insurance-funnel-1200-growth", "insurtech"],
+  ["/consulting/consumer-app-growth-consultant", "consumer"],
+  ["/consulting/marketplace-product-consultant", "ecommerce"],
+  ["/consulting/fintech-product-consultant", "fintech"],
+]);
 let active = false;
 let current = "";
 let calculated = false;
@@ -32,6 +40,9 @@ export function startMeasurement() {
   document.addEventListener("click", e => {
     const link = e.target instanceof Element ? e.target.closest("a") : null;
     if (!link || link.origin !== SITE_URL) return;
+    if (sectors.has(link.pathname) && link.pathname !== location.pathname) {
+      event("sector_visit_click", {resource:link.pathname});
+    }
     if (link.closest("[data-reading-note]") && routes.has(link.pathname)) {
       event("related_page_click", {resource:link.pathname});
     }
@@ -41,17 +52,19 @@ export function startMeasurement() {
       const offer = key && /^\d+$/.test(key) ? OFFERS[Number(key)] : null;
       event("contact_click", { offer:offer?.name ?? "general" });
     }
-  });
+  }, { capture: true });
 }
 
-type Action = "related_page_click" | "page_view" | "template_download" | "calculator_complete" | "contact_click" | "diagnostic_start" | "diagnostic_complete" | "email_draft_request";
+type Action = "sector_visit_click" | "related_page_click" | "page_view" | "template_download" | "calculator_complete" | "contact_click" | "diagnostic_start" | "diagnostic_complete" | "email_draft_request";
 export function event(name: Action, detail: { offer?:string; resource?:string } = {}) {
   if (!active || !routes.has(location.pathname)) return;
   const path = location.pathname;
   const group = /^\/blog\/(become-product|product-manager-interview|building-pm-portfolio|pm-career|pm-skills-gap)/.test(path) ?
     "careers" : path.split("/")[1] || "home";
   (window as TaggedWindow).gtag?.("event", name, {
-    page_location: SITE_URL + path, content_group:group, ...detail,
+    page_location: SITE_URL + path, content_group:group,
+    sector:sectors.get(detail.resource ?? "") ?? sectors.get(path) ?? "general",
+    ...detail,
   });
 }
 
