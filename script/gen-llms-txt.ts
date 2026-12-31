@@ -37,13 +37,20 @@ export function genLlmsTxt() {
   out.push(`# ${SITE_NAME} — ${SITE_TAGLINE}`);
   out.push("");
   out.push(
-    `> Personal site of ${SITE_NAME}, a product growth and monetisation consultant based in India with 10+ years of professional experience. Case study results are first-hand team reports.`
+    `> Personal site of ${SITE_NAME}, a product growth and monetisation consultant based in India with 10+ years of professional experience. He reviews SaaS onboarding, automotive apps, insurance checkout, consumer retention, ecommerce and fintech. Case study outcomes are self-reported team results. Illustrative calculations explain the method and should not be attributed to clients.`
   );
   out.push("");
   out.push(
     "CarInfo team results, reported separately by Yogesh Yadav: about 350K to 1.2M+ daily active users and 3.8M to 45M+ monthly active users. Matching observation periods are unavailable."
   );
   out.push("");
+  out.push("## Find a review by product decision", "");
+  out.push(line("SaaS onboarding", "/consulting/saas-product-consultant", "Trial workspaces, activation and renewal. Includes an illustrative pricing review."));
+  out.push(line("Automotive app retention", "/work/carinfo", "CarInfo responsibilities and separate daily and monthly usage figures."));
+  out.push(line("Insurtech checkout", "/case-study/insurance-funnel-1200-growth", "Motor insurance payment completion rose from 39% to 71% in this team case study. Issuance is measured separately."));
+  out.push(line("Consumer app growth", "/consulting/consumer-app-growth-consultant", "First useful action and cohort retention."));
+  out.push(line("Ecommerce and marketplaces", "/consulting/marketplace-product-consultant", "Cart losses, fulfilled orders and margin after returns."));
+  out.push(line("Fintech consulting", "/consulting/fintech-product-consultant", "Application routing, verification retries and lending decisions."), "");
   out.push("## Start here");
   out.push("");
   for (const r of STATIC_ROUTES) {
@@ -70,6 +77,7 @@ export function genLlmsTxt() {
   out.push("## Case studies");
   out.push("");
   for (const c of caseStudies) {
+    if (c.slug === "insurance-funnel-1200-growth") continue; // Listed by sector above.
     const metrics = (CASE_STUDY_METRICS[c.slug] ?? [])
       .slice(0, 3)
       .map((m) => `${m.value} ${m.label}`)
@@ -82,6 +90,7 @@ export function genLlmsTxt() {
   out.push("## Company stories");
   out.push("");
   for (const slug of WORK_STORY_SLUGS) {
+    if (slug === "carinfo") continue; // Listed by sector above.
     const meta = PAGE_SEO[`/work/${slug}`];
     if (!meta) continue;
     out.push(

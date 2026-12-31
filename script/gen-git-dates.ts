@@ -146,6 +146,18 @@ export function genGitDates(): Record<string, string> {
       if (dates[route].slice(0,10) < "2026-12-30") dates[route] = "2026-12-30T00:00:00+05:30";
     }
   }
+  // These pages received substantive new instructions and examples in the
+  // December 31 review. Preserve later source edits and other pages' dates.
+  for (const file of ["GuideNotes", "CoreNotes", "StudyNotes"]) {
+    const sections = readFileSync(PAGES + "/" + file + ".ts", "utf8").split(/^  "(\/[^"]*)": \{/m);
+    for (let i = 1; i < sections.length; i += 2) {
+      const route = sections[i];
+      if (sections[i+1].includes('"review": {') && dates[route].slice(0,10) < "2026-12-31") {
+        dates[route] = "2026-12-31T00:00:00+05:30";
+      }
+    }
+  }
+
   const outFile = path.resolve("shared/git-dates.json");
   writeFileSync(outFile, JSON.stringify(dates, null, 2) + "\n", "utf8");
   const distinct = new Set(Object.values(dates)).size;
