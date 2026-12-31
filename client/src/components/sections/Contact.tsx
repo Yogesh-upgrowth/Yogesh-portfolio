@@ -13,6 +13,17 @@ import { useState, useEffect } from "react";
 import { OFFERS } from "@shared/services";
 import { useInView } from "@/hooks/useInView";
 
+const briefs = new Map([
+  ["SaaS onboarding", "I’d like to improve trial conversion. The first task our workspaces struggle with is "],
+  ["Automotive retention", "I’d like drivers to return for a useful task. The next event they need to manage is "],
+  ["Insurance checkout", "I’d like to review our quote-to-policy conversion. The step with the most unresolved cases is "],
+  ["Consumer app growth", "I’d like to improve repeat use. The first action we want a new user to complete is "],
+  ["Ecommerce conversion", "I’d like to review checkout and returns. Most of the lost orders occur when "],
+  ["Lending and KYC", "I’d like to review verification and loan approvals. Our applicants get stuck when "],
+]);
+
+function briefId(area: string) { return "brief-" + area.toLowerCase().replaceAll(" ", "-"); }
+
 const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters."),
   email: z.string().email("Invalid email address."),
@@ -32,6 +43,12 @@ export default function Contact() {
   useEffect(() => {
     const key = new URLSearchParams(window.location.search).get("offer");
     const offer = key && /^\d+$/.test(key) ? OFFERS[Number(key)] : undefined;
+    const area = Array.from(briefs.keys()).find(a => "#" + briefId(a) === window.location.hash);
+    const brief = area && briefs.get(area);
+    if (!offer && area && brief && !form.getValues("message") && window.location.pathname === "/contact") {
+      form.setValue("message", brief);
+      document.getElementById(briefId(area))?.scrollIntoView({block: "start"});
+    }
     if (offer && !form.getValues("message")) {
       form.setValue("message", "I would like to discuss the " + offer.name + ". ");
     }
@@ -109,6 +126,8 @@ export default function Contact() {
           >
             <Card className="border-none shadow-xl">
               <CardContent className="p-5 sm:p-8">
+                {Array.from(briefs.keys()).map(a =>
+                  <span key={a} id={briefId(a)} aria-hidden="true" className="block scroll-mt-24" />)}
                 <Form {...form}>
                   <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
                     <FormField
