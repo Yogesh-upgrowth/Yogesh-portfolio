@@ -1,6 +1,5 @@
 import AnalyticsChoice from "@/components/AnalyticsChoice";
 import { Switch, Route } from "wouter";
-import { Toaster } from "@/components/ui/toaster";
 import NotFound from "@/pages/not-found";
 import { Suspense, lazy } from "react";
 
@@ -62,7 +61,6 @@ function Router() {
 function App() {
   return (
     <>
-      <Toaster />
       <Router />
       <AnalyticsChoice />
     </>

@@ -87,7 +87,7 @@ export const BLOG_CONTENT: Record<string, string> = {
       </ul>
 
       <div class="bg-muted/30 p-6 rounded-xl border border-border/50 my-8">
-        <h4 class="text-lg font-bold mb-2 mt-0">Key Insight</h4>
+        <p class="mb-2"><strong>Key Insight</strong></p>
         <p class="mb-0 text-muted-foreground">
           Ignoring business constraints doesn't make you user-first. It makes you fragile. Every feature either strengthens or weakens the business model. There is no neutral ground.
         </p>
@@ -118,7 +118,7 @@ export const BLOG_CONTENT: Record<string, string> = {
       </p>
 
       <div class="bg-primary/5 p-6 rounded-xl border border-primary/10 my-8">
-        <h4 class="text-lg font-bold mb-2 mt-0">Questions I Ask</h4>
+        <p class="mb-2"><strong>Questions I Ask</strong></p>
         <ul class="mb-0 text-muted-foreground space-y-2">
           <li>What other parts of the product does this touch?</li>
           <li>What unintended behaviors could this encourage?</li>
@@ -263,9 +263,9 @@ export const BLOG_CONTENT: Record<string, string> = {
       </p>
 
       <div class="bg-muted/30 p-6 rounded-xl border border-border/50 my-8">
-        <h4 class="text-lg font-bold mb-2 mt-0">Data Insight</h4>
+        <p class="mb-2"><strong>Data Insight</strong></p>
         <p class="mb-0 text-muted-foreground">
-          Teams using AI-driven insights platforms report a <strong>40% reduction</strong> in decision-making time and a <strong>3x increase</strong> in experiment velocity.
+          The usual gain is speed: a question that waited days for an analyst can be answered the same afternoon. Measure that on your own team, and check the answer against the raw data before acting on it.
         </p>
       </div>
 
@@ -336,7 +336,7 @@ export const BLOG_CONTENT: Record<string, string> = {
         Most PRDs start with technical constraints. "We have this database, so we can do X." This is backwards. Start with the customer experience. If you can't write a compelling one-page press release about why a customer would care, you shouldn't build it.
       </p>
       <div class="bg-muted/30 p-6 rounded-xl border border-border/50 my-8">
-        <h4 class="text-lg font-bold mb-2 mt-0">Pro Tip</h4>
+        <p class="mb-2"><strong>Pro Tip</strong></p>
         <p class="mb-0 text-muted-foreground">
           Don't just write the features. Write the <em>quote</em> from the happy customer in your press release. That quote is your North Star.
         </p>
@@ -427,7 +427,7 @@ export const BLOG_CONTENT: Record<string, string> = {
       </p>
 
       <div class="bg-muted/30 p-6 rounded-xl border border-border/50 my-8">
-        <h4 class="text-lg font-bold mb-2 mt-0">Common Mistake</h4>
+        <p class="mb-2"><strong>Common Mistake</strong></p>
         <p class="mb-0 text-muted-foreground">
           Don't just copy features. Copy the <em>solution to the pain</em>. If users hate the complexity of Salesforce, don't build a lighter Salesforce; build a tool that removes the need for manual entry entirely.
         </p>
@@ -506,7 +506,7 @@ export const BLOG_CONTENT: Record<string, string> = {
       </p>
 
       <div class="bg-muted/30 p-6 rounded-xl border border-border/50 my-8">
-        <h4 class="text-lg font-bold mb-2 mt-0">Strategic Question</h4>
+        <p class="mb-2"><strong>Strategic Question</strong></p>
         <p class="mb-0 text-muted-foreground">
           Look at your roadmap. How many items are "Features" (linear value) vs. "Platforms" (exponential value)? If you aren't building leverage, you're just building a to-do list.
         </p>
@@ -568,7 +568,7 @@ export const BLOG_CONTENT: Record<string, string> = {
       </p>
 
       <div class="bg-muted/30 p-6 rounded-xl border border-border/50 my-8">
-        <h4 class="text-lg font-bold mb-2 mt-0">Leadership Mantra</h4>
+        <p class="mb-2"><strong>Leadership Mantra</strong></p>
         <p class="mb-0 text-muted-foreground">
           "My success is measured by how well my team operates when I am not in the room."
         </p>

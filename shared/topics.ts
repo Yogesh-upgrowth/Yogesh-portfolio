@@ -83,6 +83,14 @@ export const TOPICS: Topic[] = [
     specificity: 4,
     benchmarks: ["app-store-conversion/medical"],
   },
+  {
+    id: "product-leadership",
+    name: "Roadmaps & product leadership",
+    matches: /roadmap|leadership|founder notes|prioriti[sz]|product strategy|product vision|delegat/i,
+    service: "fractional-product-manager",
+    specificity: 3,
+    benchmarks: [],
+  },
 ];
 
 /** Topics a piece of content belongs to, best match first. */

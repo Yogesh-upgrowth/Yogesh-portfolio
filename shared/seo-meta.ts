@@ -86,6 +86,11 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     title: "E-commerce Growth & Marketplace Product Consulting",
     description: "Check cart abandonment, checkout conversion and the cost of returns for a D2C store. For marketplaces, compare buyer demand, available supply and take rate.",
   },
+  "/consulting/fractional-product-manager": {
+    keyword: "fractional product manager",
+    title: "Fractional Product Manager for Startups in India",
+    description: "Hire a fractional product manager to own your roadmap, priorities and requirements. See the first month, the fee and when to hire full time instead.",
+  },
   "/consulting/saas-product-consultant": {
     keyword: "saas product consultant",
     title: "SaaS Product Consultant for Activation and Pricing",
@@ -132,8 +137,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   "/work/carinfo": {
     keyword: "carinfo product growth story",
     title: "CarInfo Automotive App Growth to 1.2M+ DAU and 45M+ MAU",
-    description:
-      "Yogesh Yadav reports how the CarInfo team grew daily active users from about 350K to 1.2M+ and monthly active users from 3.8M to 45M+. See his role and limits.",
+    description: "Yogesh Yadav reports how the CarInfo team grew daily active users from about 350K to 1.2M+ and monthly active users from 3.8M to 45M+, and his role.",
   },
   "/work/knipex": {
     keyword: "product lessons selling in india",
@@ -169,90 +173,112 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   "/case-study/ml-insurance-prediction": {
     keyword: "ML insurance purchase prediction",
     title: "ML to Predict Insurance Buyers | Case Study",
+    description: "ML insurance purchase prediction built on 50,000+ user sessions: how messaging likely buyers raised insurance conversions 32% within 90 days.",
   },
   "/case-study/predict-high-ltv-users-ml": {
     keyword: "predict high-LTV users with ML",
     title: "Predicting High-LTV Users with ML | Case Study",
+    description: "How to predict high-LTV users with ML and bid for them: their share of new users rose from 2.3% to 6.1% as blended CAC fell from ₹340 to ₹225.",
   },
   "/case-study/real-time-intent-scoring-engine": {
     keyword: "real-time intent scoring engine",
     title: "Real-Time Intent Scoring Engine | Case Study",
+    description: "Designing a real-time intent scoring engine: why a message within 15 minutes converted 31% of users against 8% for a next-day batch.",
   },
   "/case-study/ml-reduce-cac-segmentation": {
     keyword: "reduce CAC with ML segmentation",
     title: "Cutting CAC 31% with ML Segmentation | Case Study",
+    description: "How to reduce CAC with ML segmentation: spend down 31% at the same volume, LTV:CAC from 1.8× to 3.8×, and payback cut from 68 to 41 days.",
   },
   "/case-study/predict-user-dropoff-churn-model": {
     keyword: "churn prediction model for apps",
     title: "Churn Prediction Model for Apps | Case Study",
+    description: "A churn prediction model for apps that scores active users daily and matches help to risk, cutting monthly churn from 8.4% to 5.1%.",
   },
   "/case-study/ml-user-clustering-insurance": {
     keyword: "ML user clustering for insurance",
     title: "ML User Clustering for Insurance | Case Study",
+    description: "ML user clustering for insurance: a separate journey for each buyer archetype raised lapsed-renewer conversion from 44.8% to 68.2%.",
   },
   "/case-study/scaling-moneyratefinder-growth": {
     keyword: "scaling a fintech product with SEO",
     title: "Scaling MoneyRateFinder to 100K Users | Case Study",
+    description: "Scaling a fintech product with SEO: 92× traffic growth in nine months from 4,700 indexed pages, with provider conversion up from 1.9% to 6.2%.",
   },
   "/case-study/insurance-cta-2x-growth": {
     keyword: "increase insurance CTA clicks",
     title: "Doubling Insurance CTA Clicks | Case Study",
+    description: "How to increase insurance CTA clicks: the reframing that took click-through from 6.8% to 14.9%, the 14 experiments behind it, and what failed.",
   },
   "/case-study/growth-loop-repeat-users": {
     keyword: "growth loop for repeat users",
-    title: "A Growth Loop Driving 30% Repeat Users | Case Study",
+    title: "A Growth Loop for Repeat Users: 4.5× Retention | Case Study",
+    description: "A growth loop for repeat users that raised Day 30 retention from 4% to 18% and organic return from 18% to 43%, with what each loop does.",
   },
   "/case-study/funnel-dropoff-ux-optimization": {
     keyword: "funnel drop-off UX optimisation",
     title: "Fixing Funnel Drop-Off with UX | Case Study",
+    description: "Fixing funnel drop-off with UX optimisation: redesigning step 3 raised its completion from 42% to 74% and the full funnel from 26% to 47%.",
   },
   "/case-study/zero-cost-growth-engine": {
     keyword: "zero-cost growth engine",
     title: "Building a Zero-Cost Growth Engine | Case Study",
+    description: "A zero-cost growth engine from referrals, community and SEO: organic sessions grew from 12,400 to 28,800 a month and CAC dropped 53%.",
   },
   "/case-study/cab-fare-comparison-engine": {
     keyword: "cab fare comparison engine",
     title: "Real-Time Cab Fare Comparison Engine | Case Study",
+    description: "Building a cab fare comparison engine: live fares across ride-hailing apps, saved routes, and surge prediction that went from 61% to 78% accurate.",
   },
   "/case-study/comparison-platform-india": {
     keyword: "comparison platform for India",
     title: "Building a Comparison Platform for India | Case Study",
+    description: "Building a comparison platform for India in five languages: 180K monthly users in 18 months and 3.8× the application completion of incumbents.",
   },
   "/case-study/scalable-notification-system": {
     keyword: "scalable notification system",
     title: "Scalable Notification System for 1M+ | Case Study",
+    description: "A scalable notification system that sends less: average monthly sends fell from 11 to 4.2 as click-through rose 28% and revenue per user 34%.",
   },
   "/case-study/finance-calculator-app-retention": {
     keyword: "finance calculator app retention",
     title: "Finance Calculator App Retention | Case Study",
+    description: "How decision calculators improved finance calculator app retention, growing from 8,400 users in the first month to 134,000 a month within six.",
   },
   "/case-study/mvp-in-7-days": {
     keyword: "build an MVP in 7 days",
     title: "From Idea to MVP in 7 Days | Case Study",
+    description: "How to build an MVP in 7 days: four hypotheses, pass marks set in advance, and the results from 2,400 visitors with no paid traffic.",
   },
   "/case-study/ux-redesign-conversion-28": {
     keyword: "UX redesign for conversion",
     title: "UX Redesign That Lifted Conversion 28% | Case Study",
+    description: "A UX redesign for conversion driven by heatmaps and user testing: rage clicks fell from 28% to 9% of sessions and conversion rose 28%.",
   },
   "/case-study/fintech-trust-ui-patterns": {
     keyword: "fintech trust UI patterns",
     title: "Fintech Trust UI Patterns | Case Study",
+    description: "Fintech trust UI patterns from a real crisis: what broke, how it was contained in 72 hrs, and the redesign that lifted conversion 34%.",
   },
   "/case-study/microcopy-ctr-increase": {
     keyword: "microcopy click through rate",
-    title: "Microcopy That Lifted CTR by 35% | Case Study",
+    title: "Microcopy That Lifted CTR by 22% | Case Study",
+    description: "Microcopy that lifts click-through rate: 342 strings rewritten, with the wording before and after, and application completion up 23%.",
   },
   "/case-study/reduce-cognitive-load": {
     keyword: "reduce cognitive load in UX",
     title: "Reducing Cognitive Load to Lift Conversion | Case Study",
+    description: "How to reduce cognitive load in UX without hiding what people need: a first attempt that cost 18% of conversion, then one that added 31%.",
   },
   "/case-study/seo-0-to-100k": {
     keyword: "programmatic SEO to 100K traffic",
     title: "Programmatic SEO: 0 to 100K Traffic | Case Study",
+    description: "Programmatic SEO to 100K traffic on a new domain: 64,000 sessions by month 6, 100,000+ by month 14, and why month 3 looked like failure.",
   },
   "/case-study/seo-moat-remittance": {
     keyword: "reverse engineer competitor SEO",
     title: "Building an SEO Moat in Remittance | Case Study",
+    description: "How to reverse engineer competitor SEO: the remittance playbook that took monthly traffic from about 1,000 to 10,000 visits in 90 days.",
   },
   "/case-study/rank-1-fintech-keywords": {
     keyword: "fintech seo case study",
@@ -262,14 +288,17 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   "/case-study/programmatic-seo-calculators": {
     keyword: "programmatic SEO for calculators",
     title: "Programmatic SEO for Calculators | Case Study",
+    description: "Programmatic SEO for calculators: 1,400 pages, the quality gate that held back 18% of them, and 40K+ monthly sessions by month five.",
   },
   "/case-study/ai-recommendation-engine": {
     keyword: "AI recommendation engine for finance",
     title: "AI Recommendation Engine for Fintech | Case Study",
+    description: "How an AI recommendation engine for finance matched advice to each stage of a decision, raising conversion 19% and post-quote clicks to 14.2%.",
   },
   "/case-study/ml-ux-growth-3x-conversion": {
     keyword: "ML, UX and growth for 3x conversion",
-    title: "ML + UX + Growth for 3X Conversion | Case Study",
+    title: "ML + UX + Growth for 28% More Conversion | Case Study",
+    description: "ML, UX and growth in one project: an interface that adapts to intent raised high-intent conversion 31% and cut at-risk exits 34%.",
   },
 
   /* ── Blog posts ───────────────────────────────────────────── */
@@ -286,18 +315,22 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   "/blog/product-frameworks-at-scale": {
     keyword: "product frameworks at scale",
     title: "Product Frameworks I Actually Use at Scale",
+    description: "Three product frameworks that hold up at scale: working backwards, simplified RICE scoring and the pre-mortem, with advice on when to use each.",
   },
   "/blog/research-beyond-surveys": {
     keyword: "market research beyond surveys",
     title: "Market Research Beyond Surveys",
+    description: "Five ways to do market research beyond surveys: fake door tests, search volume, competitor reviews, sales calls and support tickets.",
   },
   "/blog/what-makes-product-scalable": {
     keyword: "what makes a product scalable",
-    title: "What Makes a Product Scalable",
+    title: "What Makes a Product Scalable? 3 Kinds of Leverage",
+    description: "What makes a product scalable beyond its code: operational, design and data leverage, plus a worked example of clearing a peak-load queue.",
   },
   "/blog/leadership-not-feature-ownership": {
     keyword: "product leadership",
     title: "Product Leadership Is Not Feature Ownership",
+    description: "Product leadership means owning outcomes and teams, not tickets. How to define the why, delegate the how and set limits on a risky release.",
   },
   "/blog/what-does-a-pm-actually-do": {
     keyword: "what does a product manager do",
@@ -326,6 +359,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   "/blog/user-centric-product-thinking": {
     keyword: "user-centric product thinking",
     title: "Understanding User-Centric Product Thinking",
+    description: "User-centric product thinking in practice: what users say against what they need, the jobs-to-be-done lens, and mapping a failed payment.",
   },
   "/blog/how-pms-balance-business-tech-ux": {
     keyword: "balancing business, tech and UX",
@@ -334,6 +368,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   "/blog/product-management-misconceptions": {
     keyword: "product management misconceptions",
     title: "Common Product Management Misconceptions",
+    description: "Six product management misconceptions, from the PM as CEO of the product to more features making a better product, and what is true instead.",
   },
   "/blog/outcome-driven-roadmaps": {
     keyword: "outcome-driven roadmaps",
@@ -352,6 +387,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   "/blog/setting-strong-product-vision": {
     keyword: "setting a product vision",
     title: "Setting a Strong Product Vision Teams Follow",
+    description: "How to write a product vision statement that guides decisions, why most visions fail in practice, and a worked example from a lending team.",
   },
   "/blog/product-leadership-vs-management": {
     keyword: "product leadership vs management",
@@ -364,6 +400,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   "/blog/long-term-vs-short-term-product-strategy": {
     keyword: "long-term vs short-term strategy",
     title: "Long-Term vs Short-Term Product Strategy",
+    description: "How to balance long-term vs short-term strategy: when a quick fix is right, when to fund the deeper change, and what to check at each review.",
   },
   "/blog/decision-making-frameworks-product-leaders": {
     keyword: "decision matrix",
@@ -421,6 +458,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   "/blog/ai-roadmap-planning": {
     keyword: "AI for roadmap planning",
     title: "AI for Roadmap Planning: Reality vs Hype",
+    description: "Where AI for roadmap planning helps, where it falls short, and how to stop a rare but severe problem being outvoted by popular requests.",
   },
   "/blog/ai-improve-product-analytics": {
     keyword: "AI for product analytics",

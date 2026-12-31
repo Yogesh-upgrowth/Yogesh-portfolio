@@ -2,7 +2,7 @@ import { OFFERS } from "@shared/services";
 import { Example, type ExampleData } from "./Example";
 import { Link } from "wouter";
 
-const cases: Record<string, ExampleData & { offer: number }> = {
+const cases: Record<string, ExampleData & { offer: number; label?: string }> = {
   "fintech-product-consultant": {
     title:"Digital onboarding in banking · where did applicants stop?",
     rows:[["Event","Unique applicants","From previous step"],["consent_given","1,000","Base"],["kyc_started","800","80%"],["kyc_verified","600","75%"],["approved","480","80%"],["first_payment","240","50%"]],
@@ -33,13 +33,20 @@ const cases: Record<string, ExampleData & { offer: number }> = {
     note:"Define activation as a colleague opening the team’s first shared report within seven days. At ₹2,000 CAC and ₹500 monthly gross profit, payback takes four months. Check early cancellations before increasing trial spend. My published B2B example covers platform operations.",
     links:[["B2B CRM case","/case-study/crm-180k-transactions"],["Estimate payback","/tools/customer-acquisition-cost-calculator"]],offer:0,
   },
+  "fractional-product-manager":{
+    label:"Illustrative plan",
+    title:"What happens in the first month?",
+    rows:[["Week","Work","What you have at the end"],["1","Interview the team and check the analytics","A list of decisions nobody owns"],["2","Rank the roadmap against one metric","A shorter roadmap with a reason for each cut"],["3","Write the first requirement and its measure","Work engineers can estimate"],["4","Review what shipped or was learned","A decision to widen, change or stop"]],
+    note:"Before week one, agree the metric and which decisions I can make without you. If week two shows that the team already agrees on priorities, you need delivery help rather than a product manager, and I would say so.",
+    links:[["How the UpGrowth roadmap meeting worked","/work/upgrowth"],["Plan with the roadmap template","/templates/product-roadmap"]],offer:4,
+  },
 };
 
 export function ServiceExample({ slug }: { slug: string }) {
   const item = cases[slug];
   if (!item) return null;
   const offer = OFFERS[item.offer];
-  return <Example label="Illustrative audit" data={item}>
+  return <Example label={item.label ?? "Illustrative audit"} data={item}>
     <p className="mt-4 text-sm font-semibold">{offer.name} · {offer.timeframe} · {offer.price}</p>
     <Link className="block text-primary underline mt-2" href={`/contact?offer=${item.offer}`}>Ask about the {offer.name}</Link>
   </Example>;

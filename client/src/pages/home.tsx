@@ -56,6 +56,7 @@ export default function Home() {
           <div className="flex flex-wrap gap-x-6 gap-y-2 text-primary underline">
             <Link href="/work">Compare consulting packages and fees</Link>
             <Link href="/consulting/product-monetisation-consultant">Review product monetisation</Link>
+            <Link href="/consulting/fractional-product-manager">Hire a fractional product manager</Link>
           </div>
           <p className="mt-4 text-sm text-muted-foreground">These are self-reported team outcomes. Read the{" "}
             <Link className="text-primary underline" href="/work/carinfo">CarInfo growth story</Link> or{" "}

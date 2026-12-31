@@ -1,4 +1,4 @@
-import { ConsultingReview, LendingFunnel } from "./ConsultingReview";
+import { ConsultingReview, LendingFunnel, consultingQuestions } from "./ConsultingReview";
 import { ReadingNote } from "./ReadingNote";
 import { notes } from "./CoreNotes";
 import { ServiceExample } from "@/components/ConsultingExamples";
@@ -16,6 +16,7 @@ import { getPageSeo } from "@shared/seo-meta";
 import {
   Seo,
   breadcrumbSchema,
+  faqSchema,
   serviceSchema,
   getModifiedDate,
 } from "@/lib/seo";
@@ -43,6 +44,7 @@ export default function ServicePage() {
         modifiedAt={getModifiedDate(path)}
         schema={[
           serviceSchema(path, service.heading, meta.description!),
+          faqSchema(consultingQuestions(service.slug)),
           breadcrumbSchema([
             { name: "Home", path: "/" },
             { name: service.heading, path },
@@ -91,8 +93,8 @@ export default function ServicePage() {
               The work behind this
             </h2>
             <p className="text-muted-foreground mb-8">
-              Every claim above comes from one of these. They include what did
-              not work, not only what did.
+              Every claim above comes from one of these or from the work linked
+              at the top. They include what did not work, not only what did.
             </p>
             <ul className="space-y-7">
               {studies.map((s) => {

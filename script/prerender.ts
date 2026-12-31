@@ -7,6 +7,7 @@ import {
   CASE_STUDY_SLUGS,
 } from "../shared/seo-data";
 import type { RenderResult } from "../client/src/entry-server";
+import { createCriticalCss } from "./lib/critical-css";
 
 const PUBLIC_DIR = path.resolve("dist/public");
 const SERVER_ENTRY = path.resolve("dist/server/entry-server.js");
@@ -48,6 +49,29 @@ function outputFileFor(routePath: string): string {
   return path.join(PUBLIC_DIR, clean, "index.html");
 }
 
+/**
+ * Pages are complete without JavaScript, so load it after the first paint, when
+ * it no longer competes with the fonts. Hidden tabs never paint: start at once.
+ */
+function deferScript(template: string): string {
+  const [tag, src] = template.match(/<script type="module"[^>]* src="([^"]+)"><\/script>/) ?? [];
+  if (!tag) throw new Error("dist/public/index.html has no module script to defer.");
+  return template.replace(
+    tag,
+    `<script>(()=>{const go=()=>{const s=document.createElement("script");s.type="module";s.crossOrigin="";s.src="${src}";document.head.append(s)};document.hidden?go():requestAnimationFrame(()=>setTimeout(go))})()</script>`
+  );
+}
+
+/** Inline the rules a page uses and let the full stylesheet load behind them. */
+async function stylesheetInliner(template: string): Promise<(html: string) => string> {
+  const [link, href] = template.match(/<link rel="stylesheet"[^>]* href="([^"]+\.css)">/) ?? [];
+  if (!link) throw new Error("dist/public/index.html has no stylesheet link to inline.");
+  const criticalCss = createCriticalCss(await readFile(path.join(PUBLIC_DIR, href), "utf8"));
+  const deferred = link.replace(">", ` media="print" onload="this.media='all'">`);
+  return (html) =>
+    html.replace(link, () => `<style>${criticalCss(html)}</style>${deferred}<noscript>${link}</noscript>`);
+}
+
 function buildHtml(template: string, r: RenderResult): string {
   let html = template
     .replace("<!--ssr-head-->", () => r.head)
@@ -59,7 +83,7 @@ function buildHtml(template: string, r: RenderResult): string {
 }
 
 export async function prerender() {
-  const template = await readFile(path.join(PUBLIC_DIR, "index.html"), "utf8");
+  const template = deferScript(await readFile(path.join(PUBLIC_DIR, "index.html"), "utf8"));
 
   if (!template.includes("<!--ssr-outlet-->") || !template.includes("<!--ssr-head-->")) {
     throw new Error(
@@ -67,6 +91,7 @@ export async function prerender() {
     );
   }
 
+  const inlineCss = await stylesheetInliner(template);
   const mod: ServerModule = await import(pathToFileURL(SERVER_ENTRY).href);
   validateRegistry(mod);
 
@@ -83,13 +108,13 @@ export async function prerender() {
     }
     const outFile = outputFileFor(route);
     await mkdir(path.dirname(outFile), { recursive: true });
-    await writeFile(outFile, buildHtml(template, result), "utf8");
+    await writeFile(outFile, inlineCss(buildHtml(template, result)), "utf8");
     ok++;
   }
 
   // Real 404 page (an unmatched route renders <NotFound/>, not the app shell).
   const notFound = await mod.render(NOT_FOUND_ROUTE);
-  await writeFile(path.join(PUBLIC_DIR, "404.html"), buildHtml(template, notFound), "utf8");
+  await writeFile(path.join(PUBLIC_DIR, "404.html"), inlineCss(buildHtml(template, notFound)), "utf8");
 
   console.log(`[prerender] wrote ${ok} routes + 404.html to dist/public`);
 }

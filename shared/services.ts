@@ -270,6 +270,43 @@ export const SERVICES: Service[] = [
     ],
     relatedPosts: ["writing-effective-prds-guide", "product-led-growth-guide"],
   },
+  {
+    slug: "fractional-product-manager",
+    heading: "Fractional Product Manager",
+    intro: [
+      "A fractional product manager owns your roadmap for part of the week. You get someone who decides what to build, writes it down and answers for the result, before there is enough product work to fill a senior full-time job.",
+      "The working method below comes from UpGrowth, where I ran four products with a team of 50+. Twelve months after we introduced it alongside work on technical debt, critical production bugs were down 45% and feature delivery was up 28%. Those are team results.",
+    ],
+    workItems: [
+      {
+        title: "Run one roadmap",
+        body: "Every two weeks, everyone who builds the product spends an hour on the same list: what shipped, what is next, who depends on whom, and which new requests are a go, a defer or a no. At UpGrowth this connected four roadmaps that had been kept separately.",
+      },
+      {
+        title: "Put a gate in front of unplanned work",
+        body: "A request that needs more than a day of engineering and was not in the quarterly plan gets an explicit decision before anyone starts. Without that gate, the roadmap turns into a queue.",
+      },
+      {
+        title: "Test the expensive idea cheaply",
+        body: "An MVP built in 7 days had to pass marks set before launch. Email capture reached 11.4% against a target of 8%, and Day 3 return reached 29% against 20%. The decision to build the full product came the next day.",
+      },
+      {
+        title: "Fix the step that loses the most",
+        body: "Redesigning one step of a funnel raised its completion from 42% to 74%, and completion of the whole funnel from 26% to 47%.",
+      },
+      {
+        title: "Leave a record behind",
+        body: "Decisions and the reasons for them go into a shared log as they are made. A full-time hire can start from that record instead of starting over.",
+      },
+    ],
+    caseStudies: [
+      "mvp-in-7-days",
+      "funnel-dropoff-ux-optimization",
+      "crm-180k-transactions",
+      "comparison-platform-india",
+    ],
+    relatedPosts: ["outcome-driven-roadmaps", "product-leadership-vs-management"],
+  },
 ];
 
 /** Commercial pages live under /consulting/ so the buyer-intent surface is one

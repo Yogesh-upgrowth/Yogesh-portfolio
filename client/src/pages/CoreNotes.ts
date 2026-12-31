@@ -674,6 +674,15 @@ export const notes: Record<string, Reading> = {
       "GOV.UK · setting performance metrics"
     ]
   },
+  "/consulting/fractional-product-manager": {
+    "application": {"heading": "What does a roadmap without an owner look like?", "example": "Suppose 14 decisions waited more than a week. Nine were disputes over priority between sales and engineering, three were about pricing and two about design.", "action": "Priority is the gap, so the role needs authority over the roadmap before anything else. Settle the nine first and record the reason for each. Count how many come back the following month.", "link": ["/blog/prioritization-frameworks-every-pm", "Choose a way to rank competing requests"]},
+    "heading": "Do you need a fractional product manager yet?",
+    "body": "List the product decisions that waited more than a week last month. Include scope, pricing, priority and anything two people each thought the other would settle. A founder can still handle two or three. When the list fills a page, the team is waiting for an owner. Then check who could have made each decision. One that needed a lawyer or a security specialist does not count, because a product manager would not have settled it either.",
+    "links": [
+      ["/tools/rice-score-calculator", "Score the waiting requests"],
+      ["https://www.gov.uk/service-manual/the-team/what-each-role-does-in-service-team", "Compare with GOV.UK’s description of the role"]
+    ]
+  },
   "/consulting/saas-product-consultant": {
     "application": {"heading": "What would a SaaS onboarding audit uncover?", "example": "Suppose all 12 paying workspaces in the trial above shared a report. Trial to paid conversion is 30% among the 40 that shared one. Of the other 60, imagine 45 created a report but never shared it.", "action": "I would watch how an admin previews permissions before inviting a colleague. Test a read-only preview with randomly selected workspaces. Compare paid workspaces per trial after 30 days, even if a team never sends an invite. Teams that already intended to buy might share more.", "link": ["/blog/pricing-strategy-framework", "Compare a workspace price with a seat price"]},
     "heading": "Where do B2B SaaS trials stall before the first payment?",

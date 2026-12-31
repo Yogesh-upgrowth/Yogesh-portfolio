@@ -1,24 +1,68 @@
 import aiRobot from "@assets/generated_images/robot_hand_shaking_human_hand_product_decision.webp";
+import aiRobotSmall from "@assets/generated_images/robot_hand_shaking_human_hand_product_decision-480.webp";
 import aiAbstract from "@assets/generated_images/minimalist_abstract_line_art_representing_ai_and_data_flow.webp";
+import aiAbstractSmall from "@assets/generated_images/minimalist_abstract_line_art_representing_ai_and_data_flow-480.webp";
 import frameworkDiagram from "@assets/generated_images/product_framework_blueprint_schematic.webp";
+import frameworkDiagramSmall from "@assets/generated_images/product_framework_blueprint_schematic-480.webp";
 import growthChart from "@assets/generated_images/abstract_growth_chart_and_upward_trends_for_product_knowledge.webp";
+import growthChartSmall from "@assets/generated_images/abstract_growth_chart_and_upward_trends_for_product_knowledge-480.webp";
 import leadershipAbstract from "@assets/generated_images/abstract_concept_of_leadership_and_connection.webp";
+import leadershipAbstractSmall from "@assets/generated_images/abstract_concept_of_leadership_and_connection-480.webp";
 import leadershipCompass from "@assets/generated_images/leadership_steering_wheel_compass.webp";
+import leadershipCompassSmall from "@assets/generated_images/leadership_steering_wheel_compass-480.webp";
 import marketResearch from "@assets/generated_images/market_research_data_analysis_abstract.webp";
+import marketResearchSmall from "@assets/generated_images/market_research_data_analysis_abstract-480.webp";
 import magnifyingGlass from "@assets/generated_images/stylized_magnifying_glass_and_data_points_for_market_research.webp";
+import magnifyingGlassSmall from "@assets/generated_images/stylized_magnifying_glass_and_data_points_for_market_research-480.webp";
 import geometricFramework from "@assets/generated_images/abstract_composition_of_geometric_shapes_representing_product_frameworks.webp";
+import geometricFrameworkSmall from "@assets/generated_images/abstract_composition_of_geometric_shapes_representing_product_frameworks-480.webp";
 import scalableArch from "@assets/generated_images/scalable_product_architecture_abstract.webp";
+import scalableArchSmall from "@assets/generated_images/scalable_product_architecture_abstract-480.webp";
 import minimalBg from "@assets/generated_images/minimalist_professional_abstract_geometric_background_with_blue_and_gray_tones.webp";
+import minimalBgSmall from "@assets/generated_images/minimalist_professional_abstract_geometric_background_with_blue_and_gray_tones-480.webp";
 import productFrameworkDiagram from "@assets/image_1768738376698.webp";
+import productFrameworkDiagramSmall from "@assets/image_1768738376698-480.webp";
 
 import teamStock from "@assets/stock_images/product_management_t_88b107ee.webp";
+import teamStockSmall from "@assets/stock_images/product_management_t_88b107ee-480.webp";
 import dataStock from "@assets/stock_images/data_analytics_dashb_3073aad5.webp";
+import dataStockSmall from "@assets/stock_images/data_analytics_dashb_3073aad5-480.webp";
 import meetingStock from "@assets/stock_images/modern_office_meetin_da6ae2cf.webp";
+import meetingStockSmall from "@assets/stock_images/modern_office_meetin_da6ae2cf-480.webp";
 import officeStock from "@assets/stock_images/tech_startup_open_of_92404904.webp";
+import officeStockSmall from "@assets/stock_images/tech_startup_open_of_92404904-480.webp";
 import codingStock from "@assets/stock_images/coding_laptop_coffee_c93af597.webp";
-import professionalOne from "@assets/stock_images/professional_busines_c657916d.webp";
-import professionalTwo from "@assets/stock_images/professional_busines_d09c7189.webp";
+import codingStockSmall from "@assets/stock_images/coding_laptop_coffee_c93af597-480.webp";
 import startupStock from "@assets/stock_images/professional_startup_f5ba071b.webp";
+import startupStockSmall from "@assets/stock_images/professional_startup_f5ba071b-480.webp";
+
+/** What each picture shows, its width, and its 480px copy. */
+const PICTURES: Record<string, { small: string; width: number; alt: string }> = {
+  [aiRobot]: { small: aiRobotSmall, width: 1024, alt: "Robot hand shaking a human hand" },
+  [aiAbstract]: { small: aiAbstractSmall, width: 1024, alt: "Line drawing of a brain labelled AI with circuit lines flowing out of it" },
+  [frameworkDiagram]: { small: frameworkDiagramSmall, width: 1024, alt: "Technical drawing of a blue frame with its dimensions marked" },
+  [growthChart]: { small: growthChartSmall, width: 1024, alt: "Blue bars and arrows rising from left to right" },
+  [leadershipAbstract]: { small: leadershipAbstractSmall, width: 1024, alt: "Glowing blue node connected to a ring of smaller nodes" },
+  [leadershipCompass]: { small: leadershipCompassSmall, width: 1024, alt: "Ship's wheel with a compass at its centre" },
+  [marketResearch]: { small: marketResearchSmall, width: 1024, alt: "Magnifying glass over a field of small glowing symbols" },
+  [magnifyingGlass]: { small: magnifyingGlassSmall, width: 1024, alt: "Magnifying glass over scattered data points" },
+  [geometricFramework]: { small: geometricFrameworkSmall, width: 1024, alt: "Cluster of blue cubes drawn in perspective" },
+  [scalableArch]: { small: scalableArchSmall, width: 1024, alt: "Blue and grey blocks rising in steps" },
+  [minimalBg]: { small: minimalBgSmall, width: 1024, alt: "Overlapping grey and navy triangles" },
+  [productFrameworkDiagram]: { small: productFrameworkDiagramSmall, width: 1200, alt: "Nested circles: the product sits inside the entire product experience, which sits inside the customer experience" },
+  [teamStock]: { small: teamStockSmall, width: 1200, alt: "Four people bumping fists over a desk covered in printed reports" },
+  [dataStock]: { small: dataStockSmall, width: 1200, alt: "Laptop showing a line chart and a pie chart" },
+  [meetingStock]: { small: meetingStockSmall, width: 1200, alt: "Colleagues talking around desks in a bright office" },
+  [officeStock]: { small: officeStockSmall, width: 1200, alt: "Desk with a laptop, newspaper, calculator and coffee" },
+  [codingStock]: { small: codingStockSmall, width: 1200, alt: "Laptop with code on its screen beside a coffee mug" },
+  [startupStock]: { small: startupStockSmall, width: 1200, alt: "People working over printed plans at a shared table" },
+};
+
+/** Props for a post's <img>. `sizes` is how wide the layout shows it. */
+export function pictureProps(post: BlogPost, sizes: string) {
+  const { small, width, alt } = PICTURES[post.image];
+  return { src: post.image, srcSet: `${small} 480w, ${post.image} ${width}w`, sizes, alt };
+}
 
 export interface BlogPost {
   id: string;
@@ -73,7 +117,7 @@ export const BLOG_POSTS: BlogPost[] = [
 
   // ── PM FUNDAMENTALS (8 blogs) ─────────────────────────────────────────────
   { id: "pmf-1", slug: "what-does-a-pm-actually-do", title: "What Does a Product Manager Do? Roles and Examples", description: "Follow a product manager through a typical week, from identifying a signup problem to reviewing a release with design and engineering.", category: "PM Career", date: "2025-04-10", readTime: "15 min read", image: teamStock, author: "Yogesh Yadav", isMostPopular: true },
-  { id: "pmf-2", slug: "evolution-of-product-management", title: "The Evolution of Product Management: From Feature Owner to Business Owner", description: "How the PM role has been quietly redefined over the past decade — and what it means for your career.", category: "PM Career", date: "2025-04-09", readTime: "8 min read", image: professionalTwo, author: "Yogesh Yadav" },
+  { id: "pmf-2", slug: "evolution-of-product-management", title: "The Evolution of Product Management: From Feature Owner to Business Owner", description: "How the PM role has been quietly redefined over the past decade — and what it means for your career.", category: "PM Career", date: "2025-04-09", readTime: "8 min read", image: scalableArch, author: "Yogesh Yadav" },
   { id: "pmf-3", slug: "core-skills-every-product-manager", title: "Product Manager Skills with Practical Examples", description: "See how to demonstrate product judgment, analysis and delivery using a rejected request, a conversion calculation and a testable requirement.", category: "PM Career", date: "2025-04-08", readTime: "9 min read", image: startupStock, author: "Yogesh Yadav", isMostPopular: true },
   { id: "pmf-4", slug: "pm-vs-product-owner-vs-project-manager", title: "Product Manager vs Product Owner vs Project Manager", description: "Compare responsibilities, decision rights and examples of who sets priorities, manages the backlog and coordinates a delayed release.", category: "Comparisons", date: "2025-04-07", readTime: "7 min read", image: geometricFramework, author: "Yogesh Yadav" },
   { id: "pmf-5", slug: "product-lifecycle-explained", title: "Product Life Cycle Stages, Diagram and Examples", description: "Explore the four stages of the product life cycle with a diagram, a payments app example and practical decisions for growth, maturity and decline.", category: "PM Career", date: "2025-04-06", readTime: "7 min read", image: growthChart, author: "Yogesh Yadav" },
@@ -86,7 +130,7 @@ export const BLOG_POSTS: BlogPost[] = [
   { id: "pms-2", slug: "how-to-build-winning-product-strategy", title: "How to Build a Winning Product Strategy", description: "Strategy is not a vision statement. It's a set of choices that exclude other choices. Here's how to make the right ones.", category: "Founder Notes", date: "2025-04-09", readTime: "5 min read", image: frameworkDiagram, author: "Yogesh Yadav" },
   { id: "pms-3", slug: "prioritization-frameworks-every-pm", title: "MoSCoW Method and RICE Prioritization with Examples", description: "Try MoSCoW prioritization on a fixed deadline. Adjust team capacity, compare Must, Should and Could items, then use RICE for optional work.", category: "PM Career", date: "2025-04-08", readTime: "4 min read", image: geometricFramework, author: "Yogesh Yadav" },
   { id: "pms-4", slug: "setting-strong-product-vision", title: "Setting a Strong Product Vision That Teams Follow", description: "Most product visions are forgotten within 3 months. Here's what makes one actually stick.", category: "Founder Notes", date: "2025-04-07", readTime: "4 min read", image: leadershipAbstract, author: "Yogesh Yadav" },
-  { id: "pms-5", slug: "product-leadership-vs-management", title: "Product Leadership vs Product Management: What Changes at the Top", description: "When you stop managing features and start managing direction. The shift is more disorienting than people tell you.", category: "Comparisons", date: "2025-04-06", readTime: "3 min read", image: professionalOne, author: "Yogesh Yadav" },
+  { id: "pms-5", slug: "product-leadership-vs-management", title: "Product Leadership vs Product Management: What Changes at the Top", description: "When you stop managing features and start managing direction. The shift is more disorienting than people tell you.", category: "Comparisons", date: "2025-04-06", readTime: "3 min read", image: leadershipCompass, author: "Yogesh Yadav" },
   { id: "pms-6", slug: "strategic-thinking-senior-pm", title: "Strategic Thinking for Senior Product Managers", description: "What strategic thinking actually looks like in practice — not in MBA frameworks, but in daily product decisions.", category: "Founder Notes", date: "2025-04-05", readTime: "3 min read", image: scalableArch, author: "Yogesh Yadav" },
   { id: "pms-7", slug: "long-term-vs-short-term-product-strategy", title: "Building Long-Term vs Short-Term Product Strategy", description: "The tension between quarterly goals and three-year vision. How to hold both without losing either.", category: "Founder Notes", date: "2025-04-04", readTime: "3 min read", image: leadershipCompass, author: "Yogesh Yadav" },
   { id: "pms-8", slug: "decision-making-frameworks-product-leaders", title: "Decision Matrix and Frameworks for Product Managers", description: "Compare two product choices with a weighted decision matrix. Change the importance of impact and ease to see when the decision reverses.", category: "Founder Notes", date: "2025-04-03", readTime: "3 min read", image: minimalBg, author: "Yogesh Yadav" },
@@ -127,14 +171,14 @@ export const BLOG_POSTS: BlogPost[] = [
   { id: "ex-1", slug: "writing-effective-prds-guide", title: "Product Requirements Document (PRD) with a Worked Example", description: "Learn how to write a PRD with a problem statement, success metric and acceptance criteria. Review a fintech example and get the editable template.", category: "PM Career", date: "2025-04-10", readTime: "4 min read", image: codingStock, author: "Yogesh Yadav" },
   { id: "ex-2", slug: "agile-vs-scrum-vs-kanban", title: "Scrum vs Kanban and How Agile Fits Both", description: "Compare Scrum and Kanban by planning cadence, work limits and urgent requests. See how a product team could handle a payment incident.", category: "Comparisons", date: "2025-04-09", readTime: "4 min read", image: geometricFramework, author: "Yogesh Yadav" },
   { id: "ex-3", slug: "sprint-planning-best-practices", title: "Sprint Planning Meeting Agenda and Capacity Example", description: "Run a 45-minute sprint planning meeting. Work out available person-days after leave and support work, then decide what fits the sprint goal.", category: "PM Career", date: "2025-04-08", readTime: "3 min read", image: meetingStock, author: "Yogesh Yadav" },
-  { id: "ex-4", slug: "managing-cross-functional-teams", title: "Managing Cross-Functional Product Teams", description: "You have accountability but no authority. Here's how to make cross-functional teams work despite that impossible dynamic.", category: "PM Career", date: "2025-04-07", readTime: "3 min read", image: professionalTwo, author: "Yogesh Yadav" },
+  { id: "ex-4", slug: "managing-cross-functional-teams", title: "Managing Cross-Functional Product Teams", description: "You have accountability but no authority. Here's how to make cross-functional teams work despite that impossible dynamic.", category: "PM Career", date: "2025-04-07", readTime: "3 min read", image: meetingStock, author: "Yogesh Yadav" },
   { id: "ex-5", slug: "roadmap-planning-practical-guide", title: "How to Create a Product Roadmap with Examples", description: "Turn one outcome into a product roadmap for executives, engineers and customers. See three examples and download the Excel and PowerPoint templates.", category: "PM Career", date: "2025-04-06", readTime: "3 min read", image: frameworkDiagram, author: "Yogesh Yadav" },
 
   // ── PM CAREER & INTERVIEWS (5 blogs) ──────────────────────────────────────
   { id: "cr-1", slug: "become-product-manager-india", title: "How to Become a Product Manager in India", description: "From CS grad to startup PM to FAANG — the realistic paths into product management in the Indian ecosystem.", category: "PM Career", date: "2025-04-10", readTime: "6 min read", image: startupStock, author: "Yogesh Yadav", isMostPopular: true },
   { id: "cr-2", slug: "product-manager-interview-questions", title: "Product Manager Interview Questions and Worked Answers", description: "Practise product sense, metrics and estimation questions. Score a sample ride-booking guesstimate and see how changing an assumption changes the answer.", category: "PM Career", date: "2025-04-09", readTime: "5 min read", image: meetingStock, author: "Yogesh Yadav", isMostPopular: true },
   { id: "cr-3", slug: "pm-skills-gap-analysis", title: "The PM Skills Gap: What to Learn Before Your Next Role", description: "Run an honest inventory against the skills PM roles actually test for — then close the two or three gaps that are holding you back.", category: "PM Career", date: "2025-04-08", readTime: "3 min read", image: codingStock, author: "Yogesh Yadav" },
-  { id: "cr-4", slug: "building-pm-portfolio", title: "How to Build a Product Manager Portfolio", description: "A PM portfolio is not a folder of screenshots. It is curated evidence that you can think, execute and move outcomes like a PM.", category: "PM Career", date: "2025-04-07", readTime: "3 min read", image: professionalOne, author: "Yogesh Yadav" },
+  { id: "cr-4", slug: "building-pm-portfolio", title: "How to Build a Product Manager Portfolio", description: "A PM portfolio is not a folder of screenshots. It is curated evidence that you can think, execute and move outcomes like a PM.", category: "PM Career", date: "2025-04-07", readTime: "3 min read", image: officeStock, author: "Yogesh Yadav" },
   { id: "cr-5", slug: "pm-career-path-complete-guide", title: "Career Path for Product Managers: A Complete Guide", description: "APM to CPO — what each level actually expects, how long each stage takes, and what accelerates the climb.", category: "PM Career", date: "2025-04-06", readTime: "3 min read", image: leadershipAbstract, author: "Yogesh Yadav" },
 ];
 

@@ -2,7 +2,7 @@ import GuideExample from "@/components/GuideExample";
 import { useRoute, Link } from "wouter";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import { getPostBySlug, formatDate, BLOG_POSTS } from "@/lib/blog-data";
+import { getPostBySlug, formatDate, BLOG_POSTS, pictureProps } from "@/lib/blog-data";
 import { guideBodies } from "./GuideBodies";
 import { ReadingNote } from "./ReadingNote";
 import { notes } from "./GuideNotes";
@@ -183,8 +183,7 @@ export default function BlogPost() {
 
             <div className="aspect-[2/1] w-full rounded-2xl overflow-hidden mb-12 border border-border/50 bg-muted">
               <img 
-                src={post.image} 
-                alt={`${post.title} — ${post.category} article by Yogesh Yadav`}
+                {...pictureProps(post, "(min-width: 896px) 832px, 100vw")}
                 className="w-full h-full object-cover"
                 loading="eager"
                 decoding="async"

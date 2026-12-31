@@ -11,6 +11,7 @@ const sectors = new Map([
   ["/consulting/consumer-app-growth-consultant", "consumer"],
   ["/consulting/marketplace-product-consultant", "ecommerce"],
   ["/consulting/fintech-product-consultant", "fintech"],
+  ["/consulting/fractional-product-manager", "fractional"],
 ]);
 let active = false;
 let current = "";

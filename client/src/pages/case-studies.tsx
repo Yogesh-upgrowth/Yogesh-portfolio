@@ -8,6 +8,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { ArrowRight } from "lucide-react";
 import { caseStudies, categoryColors } from "@/data/caseStudies";
+import { figureImage } from "@/data/case-study-figures";
 import { useInView } from "@/hooks/useInView";
 import { Seo, breadcrumbSchema } from "@/lib/seo";
 import { getPageSeo } from "@shared/seo-meta";
@@ -30,15 +31,12 @@ function CaseStudyCard({ study, index }: { study: typeof caseStudies[0]; index: 
         data-testid={`case-study-card-${study.slug}`}
         style={{ animationDelay: `${(index % 3) * 0.09}s` }}
       >
-        {/* Thumbnail */}
-        <div className="relative overflow-hidden h-48 bg-muted shrink-0">
+        {/* Results chart */}
+        <div className="relative overflow-hidden border-b border-border shrink-0">
           <img
-            src={study.image}
-            alt={study.title}
-            width={400}
-            height={225}
+            {...figureImage(study.slug, "(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw")}
             loading="lazy"
-            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            className="w-full h-auto"
           />
           {/* Overlay on hover */}
           <div className="absolute inset-0 bg-primary/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
@@ -46,8 +44,11 @@ function CaseStudyCard({ study, index }: { study: typeof caseStudies[0]; index: 
               Read Case Study <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
             </span>
           </div>
-          {/* Category pill */}
-          <div className="absolute top-3 left-3 flex gap-2">
+        </div>
+
+        {/* Content */}
+        <div className="p-5 flex flex-col flex-1">
+          <div className="flex flex-wrap gap-2 mb-3">
             <span className={`text-xs font-semibold px-3 py-1 rounded-full border ${categoryColors[study.category] ?? "bg-muted text-muted-foreground"}`}>
               {study.category}
             </span>
@@ -57,10 +58,6 @@ function CaseStudyCard({ study, index }: { study: typeof caseStudies[0]; index: 
               </span>
             )}
           </div>
-        </div>
-
-        {/* Content */}
-        <div className="p-5 flex flex-col flex-1">
           <h2 className="font-serif font-bold text-foreground text-base leading-snug mb-2 line-clamp-2 group-hover:text-primary transition-colors">
             {study.title}
           </h2>
@@ -96,7 +93,6 @@ function CaseStudyCard({ study, index }: { study: typeof caseStudies[0]; index: 
 
 export default function CaseStudies() {
   const [activeCategory, setActiveCategory] = useState("All");
-  const { ref: heroRef, inView: heroVisible } = useInView<HTMLDivElement>();
   const { ref: gridRef, inView: gridVisible } = useInView<HTMLDivElement>();
 
   const filtered = activeCategory === "All"
@@ -129,10 +125,7 @@ export default function CaseStudies() {
           }}
         />
 
-        <div
-          ref={heroRef}
-          className={`relative container px-4 md:px-6 mx-auto text-center reveal ${heroVisible ? "in-view" : ""}`}
-        >
+        <div className="relative container px-4 md:px-6 mx-auto text-center">
           {/* Badge */}
           <div className="inline-flex items-center rounded-full border border-primary/25 bg-white/80 shadow-sm px-4 py-1.5 text-sm font-semibold text-primary mb-6 backdrop-blur-sm">
             <span className="flex h-2 w-2 rounded-full bg-primary mr-2 animate-pulse" />

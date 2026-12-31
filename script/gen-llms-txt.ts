@@ -50,7 +50,8 @@ export function genLlmsTxt() {
   out.push(line("Insurtech checkout", "/case-study/insurance-funnel-1200-growth", "Motor insurance payment completion rose from 39% to 71% in this team case study. Issuance is measured separately."));
   out.push(line("Consumer app growth", "/consulting/consumer-app-growth-consultant", "First useful action and cohort retention."));
   out.push(line("Ecommerce and marketplaces", "/consulting/marketplace-product-consultant", "Cart losses, fulfilled orders and margin after returns."));
-  out.push(line("Fintech consulting", "/consulting/fintech-product-consultant", "Application routing, verification retries and lending decisions."), "");
+  out.push(line("Fintech consulting", "/consulting/fintech-product-consultant", "Application routing, verification retries and lending decisions."));
+  out.push(line("Fractional product management", "/consulting/fractional-product-manager", "Roadmap, priorities and requirements for teams without a senior product hire. Monthly fee and first-month plan."), "");
   out.push("## Start here");
   out.push("");
   for (const r of STATIC_ROUTES) {

@@ -2,7 +2,7 @@ import { ReadingNote } from "./ReadingNote";
 import { notes } from "./CoreNotes";
 import { Offers } from "@/components/ConsultingExamples";
 import { proofStats } from "@shared/proof";
-import { useRef, useEffect, useState } from "react";
+import { useInView } from "@/hooks/useInView";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
@@ -12,23 +12,6 @@ import { Seo, breadcrumbSchema } from "@/lib/seo";
 import { getPageSeo } from "@shared/seo-meta";
 
 const meta = getPageSeo("/work")!;
-
-/* ── Utility hook ─────────────────────────────────────────── */
-function useInView(threshold = 0.12) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(
-      ([e]) => { if (e.isIntersecting) { setVisible(true); obs.disconnect(); } },
-      { threshold, rootMargin: "0px 0px -40px 0px" }
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, []);
-  return { ref, visible };
-}
 
 /* ── Animation styles (CSS-only keyframes) ─────────────────── */
 const ANIM_CSS = `
@@ -88,7 +71,7 @@ const companies = [
     category: "Fintech",
     name: "Loanwiser",
     role: "Associate Product Manager",
-    metric: "+90%",
+    metric: "90%+",
     metricLabel: "Disbursement Rate",
     insight: "Banks don't want more leads — they want fewer, better decisions.",
     desc: "Banks didn't lack leads — they lacked trust in lead quality. We built a decision layer that deeply analyzed bank statements, combined credit scores with behavioral signals, and routed users only where disbursement probability was high.",
@@ -142,7 +125,7 @@ const cantHelp = [
 
 /* ── Animated section wrapper ───────────────────────────────── */
 function Reveal({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  const { ref, visible } = useInView();
+  const { ref, inView: visible } = useInView<HTMLDivElement>();
   return (
     <div ref={ref} className={visible ? `wv ${className}` : `opacity-0 ${className}`}>
       {children}
@@ -151,7 +134,7 @@ function Reveal({ children, className = "" }: { children: React.ReactNode; class
 }
 
 function RevealGrid({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  const { ref, visible } = useInView();
+  const { ref, inView: visible } = useInView<HTMLDivElement>();
   return (
     <div ref={ref} className={visible ? `wv-grid ${className}` : `opacity-0 ${className}`}>
       {children}
@@ -160,7 +143,7 @@ function RevealGrid({ children, className = "" }: { children: React.ReactNode; c
 }
 
 function RevealRows({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  const { ref, visible } = useInView();
+  const { ref, inView: visible } = useInView<HTMLDivElement>();
   return (
     <div ref={ref} className={visible ? `wv-rows ${className}` : `opacity-0 ${className}`}>
       {children}
@@ -262,6 +245,7 @@ export default function Work() {
               ["/consulting/consumer-app-growth-consultant", "Consumer app growth consultant", "First use and repeat visits"],
               ["/consulting/marketplace-product-consultant", "E-commerce growth consultant", "Checkout and returns"],
               ["/consulting/fintech-product-consultant", "Fintech product consultant", "KYC and lending decisions"],
+              ["/consulting/fractional-product-manager", "Fractional product manager", "Roadmap and priorities, part time"],
             ].map(([url,role,detail]) => <Link href={url} key={url} className="block rounded-lg border p-4 hover:border-primary">
               <span className="block font-semibold text-primary">{role}</span>
               <span className="block text-sm mt-1 text-muted-foreground">{detail} →</span>

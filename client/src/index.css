@@ -192,7 +192,8 @@
 .animate-pulse        { animation: pulse 1.5s cubic-bezier(0.4,0,0.6,1) infinite; }
 
 /* ---- Scroll-triggered reveal ---- */
-/* Elements start invisible; JS adds .in-view to trigger the animation.
+/* Prerendered with .in-view, so nothing waits for JS. useInView removes the
+   class from elements below the screen and adds it back when they are reached.
    NO will-change by default — avoids creating GPU layers for every element.
    will-change is set only at the moment of animation trigger. */
 .reveal {
@@ -322,6 +323,12 @@
   font-size: 1.25rem;
   line-height: 1.8;
   color: hsl(var(--foreground));
+}
+
+/* Dark title panel on case studies and company stories. */
+.hero-panel {
+  background-color: hsl(var(--foreground));
+  background-image: radial-gradient(ellipse at 85% 0%, hsl(var(--primary) / 0.5), transparent 60%);
 }
 
 /* Hide scrollbar for horizontal scroll sections */

@@ -20,7 +20,7 @@ const UpGrowthStory   = lazy(() => import("@/pages/story-upgrowth"));
 const stories: Record<string, {
   title: string; company: string; role: string; category: string;
   metric: string; metricLabel: string; readTime: string;
-  image: string; tagline: string;
+  tagline: string;
   component: React.LazyExoticComponent<React.ComponentType<any>>;
   toc: { id: string; label: string }[];
 }> = {
@@ -29,10 +29,9 @@ const stories: Record<string, {
     company: "Loanwiser",
     role: "Associate Product Manager",
     category: "Fintech · Credit Intelligence",
-    metric: "+90%",
+    metric: "90%+",
     metricLabel: "Disbursement Rate",
     readTime: "40 min read",
-    image: "https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?w=1200&q=80&auto=format",
     tagline: "A story about India's lending crisis, bad data, and the credit intelligence layer that changed everything.",
     component: LoanwiserStory,
     toc: [
@@ -66,7 +65,6 @@ const stories: Record<string, {
     metric: "45M+",
     metricLabel: "Monthly Active Users",
     readTime: "45 min read",
-    image: "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=1200&q=80&auto=format",
     tagline: "How a utility app became a growth machine — and what the data said before anyone was ready to listen.",
     component: CarInfoStory,
     toc: [
@@ -98,7 +96,6 @@ const stories: Record<string, {
     metric: "0",
     metricLabel: "Margin for Error",
     readTime: "35 min read",
-    image: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=1200&q=80&auto=format",
     tagline: "Physical systems don't iterate. 6-month lead times. Real costs for wrong decisions. Here's what that discipline builds.",
     component: KnipexStory,
     toc: [
@@ -127,7 +124,6 @@ const stories: Record<string, {
     metric: "50+",
     metricLabel: "Team Members Led",
     readTime: "42 min read",
-    image: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&q=80&auto=format",
     tagline: "The hardest part of leading a 50-person product organization isn't the decisions you make. It's the ones you stop the team from making.",
     component: UpGrowthStory,
     toc: [
@@ -248,20 +244,11 @@ export default function CompanyStoryPage() {
         <Navbar />
 
         {/* Hero */}
-        <div className="relative w-full h-72 md:h-[460px] overflow-hidden mt-16 bg-foreground">
-          <img
-            src={story.image}
-            alt={`${story.company} — ${story.title}`}
-            width={1600}
-            height={500}
-            className="w-full h-full object-cover opacity-30"
-            loading="eager"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-foreground/95 via-foreground/60 to-foreground/20" />
-          <div className="absolute bottom-0 left-0 right-0 p-6 md:p-14">
+        <div className="hero-panel mt-16 px-6 py-12 md:px-14 md:py-20">
+          <div>
             <div className="container mx-auto max-w-5xl">
               <div className="flex items-center gap-3 mb-4">
-                <span className="text-[10px] font-bold tracking-widest uppercase px-3 py-1 rounded-full border border-primary/40 bg-primary/15 text-primary">
+                <span className="text-[10px] font-bold tracking-widest uppercase px-3 py-1 rounded-full border border-white/30 bg-white/10 text-white">
                   {story.category}
                 </span>
                 <span className="text-white/60 text-xs flex items-center gap-1.5">
@@ -274,7 +261,7 @@ export default function CompanyStoryPage() {
               <h1 className="text-2xl md:text-[2.4rem] font-serif font-bold text-white leading-tight max-w-3xl mb-3">
                 {story.title}
               </h1>
-              <p className="text-white/50 text-sm md:text-base max-w-2xl leading-relaxed italic">
+              <p className="text-white/70 text-sm md:text-base max-w-2xl leading-relaxed italic">
                 {story.tagline}
               </p>
             </div>

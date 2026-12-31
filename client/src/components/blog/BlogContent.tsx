@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { ArrowRight, Clock } from "lucide-react";
-import { BLOG_POSTS, getMostPopularPosts, type BlogPost } from "@/lib/blog-data";
+import { BLOG_POSTS, getMostPopularPosts, pictureProps, type BlogPost } from "@/lib/blog-data";
 import { Button } from "@/components/ui/button";
 import { useMemo } from "react";
 
@@ -9,8 +9,7 @@ function BlogCard({ post }: { post: BlogPost }) {
     <Link href={`/blog/${post.slug}`} className="group block h-full flex flex-col" data-testid={`blog-card-${post.id}`}>
       <div className="aspect-[16/9] overflow-hidden rounded-xl mb-4 bg-muted border border-border/50">
         <img 
-          src={post.image} 
-          alt={post.title}
+          {...pictureProps(post, "(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw")}
           loading="lazy"
           decoding="async"
           width={400}
@@ -46,8 +45,7 @@ function PopularCard({ post }: { post: BlogPost }) {
     >
       <div className="aspect-[16/10] overflow-hidden rounded-xl mb-3 bg-muted border border-border/50">
         <img 
-          src={post.image} 
-          alt={post.title}
+          {...pictureProps(post, "320px")}
           loading="lazy"
           decoding="async"
           width={320}

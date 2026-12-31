@@ -2,6 +2,7 @@ import { Helmet } from "react-helmet-async";
 import { SITE_URL, DEFAULT_OG_IMAGE, OG_IMAGE_ALT, ogImageUrl } from "@shared/seo-data";
 import gitDates from "@shared/git-dates.json";
 import { profileSameAs } from "@shared/profiles";
+import { OFFERS } from "@shared/services";
 
 /** Stable @id for the single Person node, referenced as author across the site. */
 export const PERSON_ID = `${SITE_URL}/#person`;
@@ -84,9 +85,9 @@ export function Seo({
   const ogImage =
     image && image.startsWith("http")
       ? image
-      : /^\/(blog|case-studies|work|contact|case-study)(\/|$)/.test(canonicalPath) || canonicalPath === "/"
-        ? ogImageUrl(canonicalPath)
-        : DEFAULT_OG_IMAGE;
+      : noindex
+        ? DEFAULT_OG_IMAGE
+        : ogImageUrl(canonicalPath);
 
   const schemaArray = schema
     ? Array.isArray(schema)
@@ -167,14 +168,15 @@ export function personSchema() {
     alternateName: "PM Yogesh",
     url: `${SITE_URL}${AUTHOR_PROFILE_PATH}`,
     mainEntityOfPage: `${SITE_URL}${AUTHOR_PROFILE_PATH}`,
-    image: DEFAULT_OG_IMAGE,
+    image: `${SITE_URL}/yogesh-yadav.webp`,
     jobTitle: "Product Growth & Monetisation Consultant",
     description:
       "Product growth and monetisation consultant in India with 10+ years of professional experience. Yogesh Yadav works on SaaS, automotive, insurtech, consumer apps, e-commerce and fintech.",
     email: `mailto:${CONTACT_EMAIL}`,
-    nationality: "Indian",
+    nationality: { "@type": "Country", name: "India" },
     knowsAbout: [
       "Product Management",
+      "Fractional product management",
       "Monetisation",
       "Growth",
       "Fintech",
@@ -209,7 +211,7 @@ export function organizationSchema() {
     "@id": `${SITE_URL}/#organization`,
     name: "Yogesh Yadav Consulting",
     url: `${SITE_URL}/`,
-    logo: DEFAULT_OG_IMAGE,
+    logo: `${SITE_URL}/favicon.png`,
     founder: { "@id": PERSON_ID },
   };
 }
@@ -284,10 +286,7 @@ export function articleSchema(opts: {
     url: SITE_URL + opts.path,
     headline: opts.title,
     description: opts.description,
-    image:
-      opts.image && opts.image.startsWith("http")
-        ? opts.image
-        : DEFAULT_OG_IMAGE,
+    image: [...(opts.image ? [SITE_URL + opts.image] : []), ogImageUrl(opts.path)],
     datePublished: toIsoDate(opts.publishedAt),
     dateModified: toIsoDate(opts.modifiedAt || opts.publishedAt),
     articleSection: opts.section,
@@ -338,6 +337,14 @@ export function serviceSchema(path: string, heading: string, description: string
       "@type": "Person", "@id": PERSON_ID,
       name: "Yogesh Yadav", url: SITE_URL + AUTHOR_PROFILE_PATH, sameAs: SAME_AS,
     },
+    offers: OFFERS.filter((o) => o.price).map((o) => ({
+      "@type": "Offer",
+      name: o.name,
+      description: o.outcome,
+      price: o.price!.match(/\$([\d,]+)/)![1].replace(/,/g, ""),
+      priceCurrency: "USD",
+      url,
+    })),
   };
 }
 

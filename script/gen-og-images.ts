@@ -34,6 +34,9 @@ const H = 630;
 const LEFT = 82;
 const RIGHT_EDGE = 1120;
 const FONTS = "Liberation Sans, DejaVu Sans, Arial, Helvetica, sans-serif";
+/** Liberation Sans has no rupee sign, and resvg would set the whole amount in an
+ *  unrelated fallback font. Inter has one. */
+const fontFor = (s: string) => (s.includes("₹") ? "Inter" : FONTS);
 
 function esc(s: string): string {
   return s
@@ -108,7 +111,7 @@ function buildSvg(card: Card): string {
 
   const titleTspans = lines
     .map((l) => {
-      const t = `<text x="${LEFT}" y="${Math.round(y)}" font-family="${FONTS}" font-size="${size}" font-weight="700" fill="#FFFFFF">${esc(l)}</text>`;
+      const t = `<text x="${LEFT}" y="${Math.round(y)}" font-family="${fontFor(l)}" font-size="${size}" font-weight="700" fill="#FFFFFF">${esc(l)}</text>`;
       y += lineHeight;
       return t;
     })
@@ -122,7 +125,7 @@ function buildSvg(card: Card): string {
     const valueWidth = Math.round(value.length * 46 * 0.6);
     metricBlock = `
   <rect x="${LEFT}" y="452" width="8" height="58" rx="4" fill="#2563EB"/>
-  <text x="${LEFT + 26}" y="496" font-family="${FONTS}" font-size="46" font-weight="700" fill="#60A5FA">${value}</text>
+  <text x="${LEFT + 26}" y="496" font-family="${fontFor(value)}" font-size="46" font-weight="700" fill="#60A5FA">${value}</text>
   <text x="${LEFT + 26 + valueWidth + 20}" y="496" font-family="${FONTS}" font-size="27" font-weight="500" fill="#94A3B8">${label}</text>`;
   }
 

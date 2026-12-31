@@ -14,8 +14,7 @@ import {
   BLOG_POSTS,
   getFeaturedPost,
   formatDate,
-  type BlogPost,
-} from "@/lib/blog-data";
+  type BlogPost, pictureProps } from "@/lib/blog-data";
 import { useState, useMemo, useCallback } from "react";
 import { useInView } from "@/hooks/useInView";
 
@@ -54,10 +53,10 @@ function HeroFeaturedCard({ post }: { post: BlogPost }) {
     <Link href={`/blog/${post.slug}`} className="group block h-full" data-testid={`featured-post-${post.id}`}>
       <div className="relative h-full min-h-[340px] rounded-2xl overflow-hidden border border-border shadow-sm bg-muted">
         <img
-          src={post.image}
-          alt={`${post.title} — featured article`}
+          {...pictureProps(post, "(min-width: 1024px) 560px, 100vw")}
           width={800}
           height={600}
+          fetchPriority="high"
           className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           loading="eager"
         />
@@ -96,7 +95,7 @@ function LeadCard({ post }: { post: BlogPost }) {
   return (
     <Link href={`/blog/${post.slug}`} className="group block" data-testid={`blog-card-${post.id}`}>
       <div className="overflow-hidden rounded-2xl bg-muted mb-4 aspect-[16/10] border border-border/40">
-        <img src={post.image} alt={post.title} width={640} height={400} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+        <img {...pictureProps(post, "(min-width: 768px) 50vw, 100vw")} width={640} height={400} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
       </div>
       <CategoryBadge category={post.category} />
       <h3 className="font-serif font-bold text-lg md:text-xl mt-3 mb-2 group-hover:text-primary transition-colors line-clamp-2 leading-snug">
@@ -122,7 +121,7 @@ function GridCard({ post }: { post: BlogPost }) {
   return (
     <Link href={`/blog/${post.slug}`} className="group block" data-testid={`blog-card-${post.id}`}>
       <div className="overflow-hidden rounded-xl bg-muted mb-3 aspect-[16/9] border border-border/30">
-        <img src={post.image} alt={post.title} width={480} height={270} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-400" loading="lazy" />
+        <img {...pictureProps(post, "(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw")} width={480} height={270} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-400" loading="lazy" />
       </div>
       <CategoryBadge category={post.category} />
       <h3 className="font-serif font-bold text-base mt-2.5 mb-2 group-hover:text-primary transition-colors line-clamp-2 leading-snug">
@@ -168,7 +167,6 @@ function ListCard({ post, index }: { post: BlogPost; index: number }) {
 export default function Blog() {
   const [activeCategory, setActiveCategory] = useState("All");
   const [showAll, setShowAll] = useState(false);
-  const { ref: heroRef, inView: heroVisible } = useInView<HTMLDivElement>();
   const { ref: gridRef, inView: gridVisible } = useInView<HTMLDivElement>();
 
   const featuredPost = getFeaturedPost();
@@ -229,10 +227,7 @@ export default function Blog() {
         <section className="relative pt-28 pb-0 overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-br from-primary/[0.04] via-background to-background pointer-events-none" />
 
-          <div
-            ref={heroRef}
-            className={`relative container px-4 md:px-6 mx-auto reveal ${heroVisible ? "in-view" : ""}`}
-          >
+          <div className="relative container px-4 md:px-6 mx-auto">
             <div className="grid lg:grid-cols-[1fr_420px] xl:grid-cols-[1fr_460px] gap-8 xl:gap-14 items-start">
 
               {/* Left: editorial text */}

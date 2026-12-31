@@ -14,6 +14,24 @@ import TopicalLinks from "@/components/TopicalLinks";
 import { getPageSeo } from "@shared/seo-meta";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import { CASE_STUDY_METRICS } from "@/data/case-study-metrics";
+import { CASE_STUDY_FIGURES, figureImage, figureSrc } from "@/data/case-study-figures";
+
+/* ─── Results chart ─── */
+function ResultsChart({ slug }: { slug: string }) {
+  return (
+    <figure data-chart="" className="mb-10">
+      <img
+        {...figureImage(slug, "(min-width: 1024px) 720px, 100vw")}
+        loading="lazy"
+        decoding="async"
+        className="w-full h-auto rounded-2xl border border-border"
+      />
+      <figcaption className="mt-3 text-sm text-muted-foreground">
+        {CASE_STUDY_FIGURES[slug].title}. These are self-reported figures from the case study below.
+      </figcaption>
+    </figure>
+  );
+}
 
 /* ─── Results at a glance ─── */
 function ResultsAtAGlance({ slug }: { slug: string }) {
@@ -392,19 +410,16 @@ function RelatedCaseStudies({ currentSlug }: { currentSlug: string }) {
             {related.map((s) => (
               <Link key={s.slug} href={`/case-study/${s.slug}`}>
                 <div className="group rounded-xl border border-border overflow-hidden hover:border-primary/40 hover-lift cursor-pointer transition-all h-full flex flex-col">
-                  <div className="relative h-36 overflow-hidden bg-muted">
-                    <img
-                      src={s.image}
-                      alt={s.title}
-                      width={400}
-                      height={225}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      loading="lazy"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-foreground/60 to-transparent" />
-                    <span className={`absolute bottom-3 left-3 text-xs font-semibold px-2 py-0.5 rounded-full border ${categoryColors[s.category] ?? "bg-muted text-muted-foreground"}`}>
+                  <div className="border-b border-border bg-muted/40 p-4">
+                    <span className={`inline-block text-xs font-semibold px-2 py-0.5 rounded-full border ${categoryColors[s.category] ?? "bg-muted text-muted-foreground"}`}>
                       {s.category}
                     </span>
+                    {CASE_STUDY_METRICS[s.slug]?.slice(0, 1).map((m) => (
+                      <p key={m.label} className="mt-3 text-xs leading-snug text-muted-foreground">
+                        <span className="block font-serif text-2xl font-bold text-primary">{m.value}</span>
+                        {m.label}
+                      </p>
+                    ))}
                   </div>
                   <div className="p-4 flex-1 flex flex-col">
                     <p className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors leading-snug line-clamp-3 flex-1">
@@ -472,6 +487,7 @@ export default function CaseStudyDetail() {
             title: study.title,
             description: study.description,
             path: `/case-study/${study.slug}`,
+            image: figureSrc(study.slug),
             publishedAt: toIsoDate(study.date),
             modifiedAt,
             author: "Yogesh Yadav",
@@ -489,18 +505,8 @@ export default function CaseStudyDetail() {
         <Navbar />
 
         {/* Hero */}
-        <div className="relative w-full h-64 md:h-[420px] overflow-hidden mt-16 bg-muted">
-          <img
-            src={study.image.replace("w=400&q=65", "w=900&q=75")}
-            alt={study.title}
-            width="1200"
-            height="420"
-            className="w-full h-full object-cover"
-            loading="eager"
-            decoding="async"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-foreground/90 via-foreground/40 to-transparent" />
-          <div className="absolute bottom-0 left-0 right-0 p-6 md:p-12">
+        <div className="hero-panel mt-16 px-6 py-12 md:px-12 md:py-20">
+          <div>
             <div className="container mx-auto max-w-5xl">
               <span className={`text-xs font-semibold px-3 py-1 rounded-full border mb-4 inline-block ${categoryColors[study.category] ?? "bg-muted text-muted-foreground"}`}>
                 {study.category}
@@ -545,6 +551,7 @@ export default function CaseStudyDetail() {
           <div className="flex gap-12 items-start">
             {isFullWriteup && <TableOfContents slug={slug} />}
             <main id="main-content" className="flex-1 min-w-0" style={{ fontSize: "17px", lineHeight: "1.85" }}>
+              <ResultsChart slug={slug} />
               {isFullWriteup ? (
                 <FullWriteup slug={slug} />
               ) : (

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "wouter";
+import { OFFERS } from "@shared/services";
 
 type Guide = {
   summary: string;
@@ -7,7 +8,18 @@ type Guide = {
   proof: [string, string];
 };
 
+const [diagnostic, , , , fractional] = OFFERS;
+
 const offers: Record<string, Guide> = {
+  "fractional-product-manager": {
+    summary: "I’m Yogesh Yadav. I work as a fractional product manager for founders who have engineers and users but no senior product hire. I take over the roadmap, the priorities and the product requirements, and report to you on one agreed metric.",
+    questions: [
+      ["How much does a fractional product manager cost?", `My ongoing work is ${fractional.price}. If you are not sure you need the role, start with the ${diagnostic.name}. It costs ${diagnostic.price}, takes ${diagnostic.timeframe} and shows whether product ownership is the gap.`],
+      ["Should we hire a fractional or a full-time product manager?", "Hire full time when product decisions fill every week and you can wait for the right person. Choose fractional when decisions are already waiting but would not fill a week, or when you need someone to hold the role while you recruit."],
+      ["What is the difference between a fractional CPO and a fractional product manager?", "The titles overlap. A fractional CPO usually sets strategy and leads other product managers. A fractional product manager also writes the requirements and works with engineers every week. If you have no product team yet, you need the second."],
+    ],
+    proof: ["/work/upgrowth", "How I ran four products with a team of 50+"],
+  },
   "fintech-product-consultant": {
     summary: "I’m Yogesh Yadav. I audit KYC drop-off and payment conversion for Indian lending and insurance apps. At Loanwiser, I worked on routing applications to lenders. I trace a lost application from consent through verification and approval to first payment, then identify the team responsible and the first test to run.",
     questions: [
@@ -145,6 +157,11 @@ function ReviewExample({ slug }: { slug: string }) {
     </section>
   );
   return null;
+}
+
+/** The questions shown on a consulting page, for its FAQ schema. */
+export function consultingQuestions(slug: string) {
+  return offers[slug].questions.map(([question, answer]) => ({ question, answer }));
 }
 
 export function ConsultingReview({slug}: {slug:string}) {
