@@ -59,7 +59,11 @@ export async function render(url: string): Promise<RenderResult> {
           </Router>
         </HelmetProvider>
       </body>
-    </html>
+    </html>,
+    // Any Suspense boundary over about 12KB is otherwise streamed out of order:
+    // <main> ships a loading skeleton and the text sits in <div hidden> until an
+    // inline script moves it. Crawlers that do not run JavaScript never see it.
+    { progressiveChunkSize: Number.POSITIVE_INFINITY }
   );
 
   const document = await streamToString(prelude as unknown as Readable);

@@ -76,6 +76,11 @@ export async function prerender() {
   let ok = 0;
   for (const route of routes) {
     const result = await mod.render(route);
+    // Text streamed out of order sits in <div hidden id="S:n"> until a script
+    // moves it, so crawlers that do not run JavaScript miss it.
+    if (/<div hidden[^>]* id="S:/.test(result.html)) {
+      throw new Error(`${route}: page text was prerendered into a hidden block`);
+    }
     const outFile = outputFileFor(route);
     await mkdir(path.dirname(outFile), { recursive: true });
     await writeFile(outFile, buildHtml(template, result), "utf8");
