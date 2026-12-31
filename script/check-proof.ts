@@ -1,11 +1,13 @@
 /**
  * Build-time guard for the proof database (shared/proof.ts).
  *
- * Fails the build on the two mistakes that actually shipped:
+ * Fails the build on the three mistakes that actually shipped:
  *  - two claims meaning the same thing with different numbers
  *    ("250+ Team Size Led" vs "50+ Team Members Led")
  *  - a claim sourced to a case study whose own metrics say something else
  *    ("Reduce CAC by 38%" over metrics recording -31%)
+ *  - a message to the editor in a note that visitors read
+ *    ("If that is the correct career total, update this entry")
  *
  * Unsourced claims do not fail the build — they are real claims about Yogesh's
  * career that simply have no evidence published on the site yet — but they are
@@ -29,6 +31,13 @@ function normalizeLabel(label: string): string {
 function normalizeValue(v: string): string {
   return v.toLowerCase().replace(/[\s,+−\-–—]/g, "").replace(/×/g, "x");
 }
+
+/**
+ * Wording that speaks to whoever edits the proof database. Notes are printed on
+ * the About page, so this belongs in a code comment instead.
+ */
+const EDITOR_WORDING =
+  /\b(?:this entry|previously claimed|do not relabel|confirmed by|source: resume|todo|fixme)\b/i;
 
 export function checkProof() {
   const errors: string[] = [];
@@ -71,6 +80,13 @@ export function checkProof() {
     }
 
     if (src.kind === "unsourced") unsourced.push(`${c.value} ${c.label} — ${src.reason}`);
+
+    const editorWording = c.note?.match(EDITOR_WORDING)?.[0];
+    if (editorWording) {
+      errors.push(
+        `the note on "${c.id}" is public but says "${editorWording}", which reads as a message to an editor; move it to a code comment`
+      );
+    }
   }
 
   for (const [label, claims] of byLabel) {

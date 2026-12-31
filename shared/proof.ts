@@ -30,17 +30,27 @@ export interface ProofClaim {
   value: string;
   label: string;
   source: ProofSource;
-  /** A caveat that must travel with the number wherever it is shown. */
+  /**
+   * A caveat that must travel with the number wherever it is shown. Visitors
+   * read it on the About page, so write it for them: what the number covers and
+   * what it does not.
+   *
+   * Anything meant for whoever edits this file belongs in a code comment. A
+   * separate field would not hide it, because this module ships in the site's
+   * public JavaScript. script/check-proof.ts fails the build on the kind of
+   * wording that has leaked before.
+   */
   note?: string;
 }
 
 export const PROOF: ProofClaim[] = [
   {
+    // Confirmed by Yogesh Yadav in December 2026.
     id: "years-experience",
     value: "10+",
     label: "Years Experience",
     source: { kind: "biographical" },
-    note: "Total professional experience, confirmed by Yogesh Yadav in December 2026.",
+    note: "Total professional experience.",
   },
   {
     id: "industries",
@@ -50,6 +60,8 @@ export const PROOF: ProofClaim[] = [
     note: "SaaS, automotive and mobility, insurtech, consumer apps, e-commerce and marketplaces, fintech.",
   },
   {
+    // Do not relabel this as overall growth. The CarInfo story says explicitly
+    // that it is one revenue line.
     id: "insurance-growth",
     value: "680×",
     label: "Growth in one insurance revenue line",
@@ -59,7 +71,7 @@ export const PROOF: ProofClaim[] = [
       quote:
         "the 680× figure that appears in summary decks refers to a specific insurance revenue line, not the blended total",
     },
-    note: "A single insurance revenue line, not blended revenue — the CarInfo story says so explicitly. Do not relabel this as overall growth.",
+    note: "A single insurance revenue line at CarInfo, not blended revenue.",
   },
   {
     // Was unsourced. Yogesh's resume (seo/sources/resume-2026-09-30.txt,
@@ -75,7 +87,7 @@ export const PROOF: ProofClaim[] = [
       quote:
         "Achieved 90%+ bank/NBFC approval rates by introducing ML-driven risk-based lead routing",
     },
-    note: "Lender approval rate on routed applications, not a disbursement rate. Source: resume, Loanwiser 2019-2021.",
+    note: "Lender approval rate on routed applications at Loanwiser, 2019 to 2021. Not a disbursement rate.",
   },
   {
     // Confirmed separately by Yogesh on 30 Dec 2026. The two windows
@@ -104,7 +116,8 @@ export const PROOF: ProofClaim[] = [
     // The homepage claimed 250+ and /work claimed 50+ for the same thing. 50+ is
     // the only figure the site corroborates ("a team of 50+ people" in the
     // UpGrowth story), so it is used everywhere until Yogesh confirms which is
-    // right. Raising it back is a one-line change once there is a source.
+    // right. If 250+ is the correct career total, update this entry and add the
+    // engagement it refers to.
     value: "50+",
     label: "Team Members Led",
     source: {
@@ -112,7 +125,6 @@ export const PROOF: ProofClaim[] = [
       slug: "upgrowth",
       quote: "The results at UpGrowth were produced by a team of 50+ people",
     },
-    note: "The homepage previously claimed 250+ for the same metric. If that is the correct career total, update this entry and add the engagement it refers to.",
   },
 ];
 
