@@ -200,7 +200,7 @@ export default function Impact() {
         <div className="flex flex-wrap items-center justify-center md:justify-end gap-6 md:gap-10 pt-10">
           {[
             { v: proof("years-experience").value, l: "Years" },
-            { v: proof("industries").value, l: "Industries" },
+            { v: proof("industries").value, l: proof("industries").label },
             { v: String(caseStudies.length), l: "Case Studies" },
           ].map(({ v, l }, i) => (
             <div key={l} className="flex items-center gap-3">
